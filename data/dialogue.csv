@@ -1,0 +1,281 @@
+﻿intent,phrase
+hello,hi
+hello,hello
+hello,hey
+hello,hey there
+hello,good morning
+hello,good evening
+hello,good afternoon
+hello,hello campuscue
+hello,hi there
+hello,hey campus cue
+hello,hi campuscue
+hello,namaste
+hello,नमस्ते
+hello,हैलो
+hello,हाय
+hello,नमस्कार
+hello,hey buddy
+hello,hello there
+well,how are you
+well,how are you doing
+well,how is it going
+well,kaise ho
+well,kya haal hai
+well,आप कैसे हैं
+well,कैसे हो
+thanks,thanks
+thanks,thank you
+thanks,thanks a lot
+thanks,thank you very much
+thanks,that helped
+thanks,thank you so much
+thanks,shukriya
+thanks,dhanyavaad
+thanks,शुक्रिया
+thanks,धन्यवाद
+thanks,बहुत धन्यवाद
+thanks,thanks buddy
+about,what is your name
+about,who are you
+about,tell me about yourself
+about,tum kaun ho
+about,आप कौन हैं
+about,तुम कौन हो
+about,what are you
+about,are you an ai
+help,what can you do
+help,how can you help me
+help,what can i ask you
+help,how does this work
+help,i am lost
+help,i am new here
+help,help me out
+help,mujhe help chahiye
+help,मदद चाहिए
+help,मैं रास्ता भूल गया
+help,help me find my way
+floor,which floor
+floor,which floor is that on
+floor,which floor is it on
+floor,what floor is it
+floor,what floor is that
+floor,uska floor kya hai
+floor,kis floor pe hai
+floor,kaun se floor par hai
+floor,कौन सी मंजिल पर है
+floor,किस फ्लोर पर है
+floor,कौन सी मंज़िल
+nearby,what is nearby
+nearby,what is next to it
+nearby,what is near it
+nearby,whats near there
+nearby,whats close by
+nearby,what else is nearby
+nearby,whats nearby
+nearby,what is around me
+nearby,nearby places
+nearby,what is near me
+nearby,what is close to it
+nearby,aas paas kya hai
+nearby,uske paas kya hai
+nearby,पास में क्या है
+nearby,आसपास क्या है
+nearby,उसके पास क्या है
+start,where am i
+start,where am i standing
+start,what is my starting point
+start,where did i start
+start,meri location
+start,main kahan hoon
+start,मैं कहाँ हूँ
+start,मेरी लोकेशन क्या है
+destination,where am i going
+destination,what is my destination
+destination,where are we going
+destination,where is it
+destination,where is that
+destination,woh kahan hai
+destination,वह कहाँ है
+destination,मेरी मंजिल क्या है
+there,take me there
+there,how do i get there
+there,show me the way
+there,navigate there
+there,guide me there
+there,take me to it
+there,directions please
+there,show me the route
+there,get me there
+there,yes please
+there,yes
+there,haan
+there,ha
+there,हाँ
+there,वहाँ ले चलो
+there,हां
+there,वहाँ कैसे जाऊँ
+there,wahan le chalo
+there,waha kaise jau
+reverse,take me back
+reverse,route back
+reverse,reverse route
+reverse,go back to where i started
+reverse,return to the start
+reverse,wapas jana hai
+reverse,वापस जाना है
+reverse,उल्टा रास्ता
+time,how far is it
+time,how far away is that
+time,how long will it take
+time,how many minutes
+time,is it far
+time,how long is the walk
+time,kitna time lagega
+time,kitni door hai
+time,कितना समय लगेगा
+time,कितनी दूर है
+steps,how many steps
+steps,how many directions
+steps,kitne steps hain
+steps,कितने चरण हैं
+why,why this route
+why,why the lift
+why,why did you choose this route
+why,why are we using stairs
+why,is this the shortest route
+why,why are we taking the lift
+why,ye route kyun
+why,ये रास्ता क्यों
+decline,no
+decline,no thanks
+decline,not now
+decline,nahi
+decline,नहीं
+decline,nope
+joke,tell me a joke
+joke,make me laugh
+joke,tell me something funny
+joke,ek joke sunao
+joke,joke sunao
+joke,चुटकुला सुनाओ
+bye,bye
+bye,see you later
+bye,goodbye
+bye,bye bye
+bye,good night
+bye,phir milenge
+bye,अलविदा
+bye,फिर मिलेंगे
+hello,heyy
+hello,hey there campuscue
+hello,hello again
+hello,hi friend
+hello,hi chat
+hello,hey chat
+hello,hello friend
+well,hello how are you
+well,hey how are you
+well,how are you today
+well,how are u
+well,whats up
+well,sup
+thanks,you are awesome
+thanks,youre awesome
+thanks,great thanks
+thanks,nice thanks
+thanks,thanks for your help
+thanks,awesome
+thanks,nice
+thanks,great
+thanks,cool
+good,im fine
+good,im doing well
+good,im good
+good,good
+good,fine
+good,im great
+good,good thanks
+good,im okay
+good,sab badhiya
+good,main theek hoon
+good,मैं ठीक हूँ
+bad,im not doing great
+bad,im not okay
+bad,i feel lost
+bad,i am confused
+bad,im confused
+bad,im having a bad day
+bad,im nervous
+bad,bad
+bad,not so good
+start,what is my location
+start,where am i right now
+start,where am i now
+start,where did i say i was
+campus,can you tell me about this building
+campus,tell me about mits
+campus,tell me about the building
+campus,which building is this
+campus,what building is this
+campus,what is mits
+campus,where can i go
+campus,which building do you cover
+campus,tell me about your campus
+campus,iss building ke baare mein batao
+campus,इस भवन में क्या है
+floor,what floor is it on
+floor,what floor was that again
+floor,what floor is that on
+floor,what floor is this on
+floor,what is the floor
+floor,floor batao
+same,is that on my floor
+same,is it on my floor
+same,same floor
+same,is it on the same floor
+same,is it upstairs
+same,do i need to change floors
+same,kya same floor hai
+same,क्या मंजिल बदलनी है
+about,are you chatbot
+about,are you a chatbot
+about,what are you called
+about,your name
+about,are you a robot
+help,help me
+help,can you help me
+help,please help me
+help,show me what you can do
+help,i need your help
+help,guide me
+help,i need help
+help,help me please
+there,lets go there
+there,take me there please
+there,how do i reach it
+there,show me directions
+there,lead the way
+there,directions to it
+there,how can i reach there
+there,how to reach there
+there,idhar se wahan kaise jaun
+time,is it far from here
+time,how far is that from here
+time,how long will that take
+time,how long is it going to take
+time,how many meters
+time,is it close by
+other,show me a different route
+other,is there another way
+other,any other way
+other,another route
+other,take another route
+other,a different route
+other,another way
+other,doosra rasta
+other,दूसरा रास्ता
+boo,im bored
+boo,i am bored
+boo,entertain me
+boo,i am getting bored

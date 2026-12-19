@@ -1,0 +1,14 @@
+﻿ref,filename,time,observation,limitation
+G-plan,Screenshot 2026-12-17 005158.webp,—,Entrance and G room numbers M001 through M005 and M007. Two stair positions.,Single preferred door per room. Outer steps excluded.
+F1-plan,Screenshot 2026-12-17 005214.webp,—,M101 through M105 and atrium.,Stair slots aligned with plans above and below.
+F2-plan,Screenshot 2026-12-17 005235.webp,—,M201 through M205 and Pro VC office.,See Walkthrough for lift placement.
+G-video,ground floor.mp4,00:00 / 00:10 / 01:13 / 01:45,"Main entrance, right-hand hall, back across lobby, washroom wing.","Used for orientation, no metric scale."
+F1-video,first floor.mp4,00:00 / 00:16 / 00:38,Starts at ground entrance. Office-side stairs from G to F1.,Project calls this stair B.
+F1-video,first floor.mp4,01:38 / 01:55 / 02:08,M102 door then M104 with lab sign.,Check whether paper lab sign is temporary.
+F2-video,second floor.mp4,00:00 / 00:20 / 00:30,"From staircase at first floor up to second landing, then CST head office.",Confirm office entrance and stair alignment.
+F3-video,third floor.mp4,00:00 / 00:22 / 01:39,Office wing and VC office by glass doors.,"No architectural plan. Schematic floor, orientation inferred."
+F3-video,third floor.mp4,01:50 / 01:53 / 02:05 / 02:17,Lab signs M302 and M301 opposite each other. Other stair and washroom.,"Check sign permanence, stair pairing and actual positioning."
+Walkthrough,Campus user corrections,—,"Lift on each level. F3 women’s washroom, VC office, HPC opposite B, CODE to its right and linked to faculty wing.",Approximate layout and weights. No live lift status.
+F3-video,third floor.mp4,00:26 / 00:43 / 00:53 / 00:59,"CODE Lab, Mausam Chouksey, Pritha Singh Kushwah and Namita Arya nameplates.",Route to shared wing only. Verify names and occupancy locally.
+Spelling,https://web.mitsgwalior.in/images/Departments/Centre%20of%20Artificial%20Intelligence/Time%20Table/Session%20July-Dec.%202025/5thSemTT.pdf#page=2,July–Dec 2025,Reference for faculty spellings only.,Does not establish cabin occupancy.
+G-corrections,Ground floor faculty list provided by campus user,—,Eight named faculty members in the ground-floor wing.,Shared approach near M001 and M007. Listing order does not specify door positions.

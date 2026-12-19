@@ -1,0 +1,43 @@
+CampusCue | MITS Gwalior
+
+Quick preview
+Open CampusCue_MITS.html in a web browser. Use the text box to try
+"M104 to HPC Lab". For the complete offline voice setup, follow the
+steps below. For mobile hosting over HTTPS see README.md, Section 6.
+
+Windows setup
+1. Extract the whole ZIP. Install 64-bit Python 3.12 with its Python launcher.
+2. In the project folder, double-click Setup_Voice.bat. Run it once even
+   when updating an old install to download the new Ryan and Rohan voices.
+   Existing verified downloads are reused. Keep the terminal open.
+3. Use the tab it opens. If port 8765 is busy, CampusCue finds a free port.
+4. Choose English, Hindi or Hinglish. Open the sliders beside Voice to test
+   a voice and adjust its speed. Try 0.90x if directions sound too fast.
+5. For future local sessions run Start.bat. Press Ctrl+C to end the server.
+
+Shubh from Sarvam is the default in all three languages. If Sarvam is
+unavailable, CampusCue tries Google US English (en-US), then another voice.
+You can choose an offline voice in the settings beside Voice.
+
+Optional online conversation and speech
+Choose Start with Speech, then create a key under API Keys at
+https://indus.sarvam.ai/key-management and copy it immediately.
+Close the local terminal and run Start_Online.bat. Enter a Sarvam API key at
+the hidden prompt. Press Enter without a key to stay local. Keep the key
+private. Online speech and chat send text to Sarvam and may incur charges.
+Shubh is already selected. See README.md for details.
+
+Try talking to the guide
+Tap the microphone, speak and tap again. Or type each line and press Enter.
+   Where's the men's loo?
+   M104
+   What about the women's one?
+   Which floor is it on?
+   What's nearby?
+Tap Stop to interrupt or tap a direction to hear that step alone.
+Reset clears the conversation and restores a linked starting room.
+
+The standalone CampusCue_MITS.html uses your browser's available voices.
+The full project provides the additional speech models and online option.
+Ground-floor teachers share a mapped wing entrance. Check the nameplates.
+See README.md for deployment, updating the data and testing.

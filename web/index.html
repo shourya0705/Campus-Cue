@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E5E8CE">
+<title>CampusCue · MITS Gwalior</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+<defs>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18m4-13h3m-3 4h3"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M8 3v18M3 8l5-5 5 5m3-5v18m-5-5 5 5 5-5"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+</defs>
+</svg>
+<header><div class="top">
+<div class="brand"><span class="mark"><svg><use href="#pin"/></svg></span>Campus<span>Cue</span></div>
+<div class="institution">MITS Gwalior</div>
+<nav><button id="openDirectory" aria-label="Directory"><svg><use href="#book"/></svg><span id="dirTitle">Directory</span></button>
+<button id="openHelp" aria-label="About">About</button>
+<select id="language" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mix">Hinglish</option></select></nav>
+</div></header>
+<main>
+<div class="pageTitle"><div><h1 id="headline">Find your way</h1></div>
+<div class="sound"><button id="audioSetup" aria-label="Voice settings"><svg viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></button><button id="quickStop" aria-label="Stop voice" hidden>■ Stop</button><label class="check voiceSwitch"><input class="squash" type="checkbox" role="switch" id="auto" checked><span id="autoLabel">Voice</span></label></div></div>
+<div class="grid">
+<aside>
+<section class="voicePanel">
+<button id="talk"><span class="micIcon"><svg><use href="#mic"/></svg></span><span id="talkLabel">Tap to speak</span><span class="bars" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></button>
+<div id="thread" role="log" aria-label="Conversation" aria-live="polite" hidden></div>
+<div id="sample">Try “M104 to HPC Lab”</div>
+<form id="search"><input id="query" maxlength="300" autocomplete="off" placeholder="Type a room or command" aria-label="Ask CampusCue or enter a route"><button id="go" aria-label="Send message"><svg><use href="#arrow"/></svg></button></form>
+<div id="voiceStatus" aria-live="polite"></div>
+</section>
+<div id="results" hidden></div>
+<section class="planner panel">
+<div class="row"><h2 id="planTitle">Plan a route</h2><button class="link" id="clear">Reset</button></div>
+<div class="placeInputs">
+<label><span id="fromTitle">Start at</span><select id="from" aria-label="Start at"></select></label>
+<button id="swapRoute" aria-label="Reverse route"><svg><use href="#swap"/></svg></button>
+<label><span id="toTitle">Destination</span><select id="to" aria-label="Destination"></select></label>
+</div>
+<label class="check"><input class="squash" type="checkbox" role="switch" id="noStairs"><span id="avoidLabel">Avoid stairs</span></label>
+<label class="check"><input class="squash" type="checkbox" role="switch" id="noLifts"><span id="liftLabel">Avoid lifts</span></label>
+<div class="hint" id="origin"></div>
+</section>
+</aside>
+<article>
+<section class="panel mapPanel">
+<div class="mapheader"><div><div class="eyebrow" id="building">AI / NEW BUILDING</div><h2 id="floorTitle">Ground floor</h2></div><div id="floors" aria-label="Choose floor"></div></div>
+<div id="mapViewport"><svg id="map" viewBox="-20 -15 1240 340" aria-label="Interactive floor diagram"></svg></div>
+<div class="mapfooter"><div class="legend" id="legend"></div><div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button></div></div>
+<div class="mapNote" id="mapNote"></div>
+</section>
+<section class="panel guide">
+<div class="row"><h2 id="routeTitle"></h2><div id="audioTools"><button title="Repeat" id="replay" aria-label="Replay all steps"><svg><use href="#volume"/></svg><span id="readLabel">Replay all</span></button><button id="silence" aria-label="Stop voice"><span aria-hidden="true">■</span><span id="stopLabel">Stop</span></button></div></div>
+<div id="routeInfo" aria-live="polite"></div>
+<div id="steps"></div>
+<div class="controls"><button id="prev">Back</button><span id="progress"></span><button class="fill" id="next">Next step</button></div>
+</section>
+</article>
+</div>
+
+</main>
+<dialog id="modal"><div class="row"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close">×</button></div><div id="dialogBody"></div></dialog>
+<script src="campus.js"></script>
+<script src="engine.js"></script>
+<script src="assistant.js"></script>
+<script src="voice.js"></script>
+<script src="app.js"></script>
+</body></html>

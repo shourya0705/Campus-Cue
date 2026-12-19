@@ -1,0 +1,6 @@
+﻿floor,left,right,side,label
+0,425,565,N,Lobby
+1,425,565,N,Atrium
+1,425,570,S,Atrium
+3,0,182,S,Unsurveyed
+3,414,603,S,Unsurveyed

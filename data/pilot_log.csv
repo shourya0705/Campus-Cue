@@ -1,0 +1,1 @@
+trial_id,anonymous_speaker_id,condition_signs_or_app,trial_order,language,quiet_or_busy,from_id,expected_destination_id,expected_intent,observed_intent,first_match_correct,clarification_needed,wrong_turns,reached_correct_door,seconds,notes

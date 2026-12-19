@@ -1,0 +1,36 @@
+intent,phrase
+route,please guide me
+route,how do I reach
+route,show the route
+route,raasta dikhao
+route,रास्ता दिखाओ
+locate,where could I find it
+locate,which building
+locate,tell me which floor
+locate,kahan milega
+locate,कहाँ मिलेगा
+repeat,can you say that again
+repeat,repeat that
+repeat,phir batao
+repeat,please read again
+repeat,फिर बोलो
+stop,please be quiet
+stop,stop now
+stop,can you mute
+stop,ab band karo
+stop,अब रुको
+help,can you help
+help,list the options
+help,how do you work
+help,madad chahiye
+help,मेरी मदद करो
+next,please continue
+next,aage chalo
+next,अगला बताओ
+next,next please
+next,go ahead please
+back,one step back
+back,previous please
+back,pichla batao
+back,पीछे जाओ
+back,go back please

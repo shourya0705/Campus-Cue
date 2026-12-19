@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E5E8CE">
+<title>CampusCue · MITS Gwalior</title>
+<style>:root{--ink:#243c2f;--soft:#526453;--teal:#42694e;--mint:#E5E8CE;--coral:#bc5b35;--line:#dae1d3;--bg:#f6f7ef;--navy:#33563d;color:var(--ink);font:15px/1.48 'Segoe UI',system-ui,Arial,'Nirmala UI',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg)}[hidden]{display:none!important}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button,select,input{background:white;border:1px solid var(--line);border-radius:11px;padding:9px 12px;min-height:40px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;transition:background .16s}
+button:not(:disabled):hover{background:#f1f5e8;border-color:#789575;color:#315340}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #427b52;outline-offset:2px}
+button svg,.mark svg{height:19px;width:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icons{position:absolute;width:0;height:0}header{background:white;border-bottom:1px solid var(--line)}
+main,.top{width:min(1320px,94%);margin:auto}.top,.pageTitle,.row,.mapheader,.mapfooter,.controls,nav,.brand,.legend,.zoom,.check,#audioTools,.choices{display:flex;align-items:center}
+.top{height:74px;gap:18px}.brand{font-size:24px;font-weight:750;letter-spacing:-1px}.brand span:not(.mark){color:var(--teal)}
+.mark{display:grid;place-items:center;background:var(--teal);color:white;border-radius:13px;width:39px;height:39px;margin-right:10px;transform:rotate(-6deg)}
+.mark svg{width:27px;height:27px;transform:rotate(6deg)}.institution{color:var(--soft);padding:3px 0 3px 18px;border-left:1px solid var(--line)}
+nav{gap:8px;margin-left:auto}nav button,nav select{font-size:14px}
+.pageTitle,.row,.mapheader,.mapfooter,.controls{justify-content:space-between;gap:12px}
+.pageTitle{padding:26px 0 22px}.eyebrow{color:var(--teal);font-weight:700;font-size:11px;letter-spacing:1.45px;margin-bottom:4px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3vw,36px);line-height:1.2;letter-spacing:-1.3px}h2{font-size:20px;line-height:1.26;letter-spacing:-.5px}h3{font-size:16px}
+.grid{display:grid;grid-template-columns:358px minmax(0,1fr);gap:20px;align-items:start}
+aside,article{display:grid;gap:18px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.panel,.voicePanel,#results{border:1px solid var(--line);box-shadow:0 4px 9px #19381006;border-radius:21px;background:white;overflow:hidden}
+.voicePanel,.planner,#results,.guide{padding:21px}
+form{display:flex;padding:5px;background:white;border-radius:13px;color:var(--ink)}
+#query{width:100%;flex:1;min-width:0;padding:6px 7px;border:none;font-size:14px}#go,.fill,.activeFloor,#next{background:var(--teal);color:white;border:none}#go{width:40px;padding:8px;flex-shrink:0}
+#go:hover,#next:hover,button.fill:hover{background:#2e4f39;color:white}#voiceStatus{font-size:13px;color:#674f2e}#voiceStatus:not(:empty){margin-top:11px}
+.link{font-size:13px;font-weight:600;color:var(--teal);border:none;padding:5px;min-height:30px}
+.placeInputs{position:relative;margin:16px 0}.placeInputs label span{display:block;margin-bottom:6px;font-size:13px;font-weight:600;color:var(--soft)}
+.placeInputs label span:before,.legend i{display:inline-block;margin-right:7px;width:9px;height:9px;border-radius:50%;content:'';background:#42734d}
+.placeInputs label:nth-of-type(2) span:before{background:var(--coral)}
+.placeInputs label{display:block}.placeInputs label+button+label{margin-top:19px}
+.placeInputs select{width:100%;padding:12px 7px;background:#fafbf6;font-weight:550;font-size:14px}
+#swapRoute{position:absolute;right:12px;top:calc(50% - 5px);padding:6px;min-height:34px;border-radius:50%;color:var(--teal)}
+.check{padding:12px 0;border-top:1px solid #e9ebdf;font-size:14px;font-weight:550;cursor:pointer;justify-content:space-between;flex-direction:row-reverse}
+.hint,.mapNote,#routeInfo,small,.help p{color:var(--soft);font-size:13px}
+.hint{margin-top:5px}.mapheader{padding:20px 23px 14px}#floors{display:flex;gap:2px;background:#edf0e7;padding:4px;border-radius:13px}
+#floors button{position:relative;border:none;min-height:36px;min-width:44px;padding:6px 10px;border-radius:10px;font-size:14px}
+#floors button:not(.activeFloor){background:transparent}#floors button.onRoute:after{content:'';position:absolute;top:4px;right:5px;width:6px;height:6px;background:#d2744f;border-radius:50%}
+#mapViewport{overflow:auto;background:radial-gradient(#d5dbc9 0.8px,transparent 1px) 0 0 / 17px 17px,#f9faf4;border-block:1px solid #eef0e6;scrollbar-width:thin}
+#map{display:block;width:100%;min-width:635px;max-width:none;user-select:none}
+#map text{font-family:'Segoe UI',system-ui,Arial,sans-serif;pointer-events:none;text-anchor:middle;font-weight:650}
+#map [role=button]{cursor:pointer}#map [role=button]:hover rect.room,#map [role=button]:focus rect.room{stroke:#476751;stroke-width:4}
+.mapfooter{padding:12px 22px}.legend{gap:15px;color:#465e4d;font-size:12px;flex-wrap:wrap}.legend i.dest{background:var(--coral)}.legend i.lab{background:#9e85be;border-radius:2px}.legend i.path{background:#42694e;height:4px;width:14px;border-radius:5px;vertical-align:2px}
+.zoom{gap:4px}.zoom button,#audioTools button{font-size:13px;min-height:33px;padding:5px 10px;border-radius:9px}
+.zoom button:not(#fit){font-size:19px;padding:1px 9px}.mapNote{padding:0 22px 17px}.warn{color:#8e4919!important}
+.guide{padding:19px 22px}.guide h2{font-size:19px}#routeInfo{margin:6px 0 13px}
+#audioTools{gap:4px;color:var(--teal)}
+.step{width:100%;font-weight:normal;text-align:left;margin:1px 0;justify-content:flex-start;gap:11px;border:1px solid transparent;font-size:14px;padding:9px}
+.step .num{display:flex;align-items:center;justify-content:center;flex:0 0 28px;height:28px;border-radius:50%;font-size:13px;background:#f0f3e9;font-weight:600}
+.step.current{background:#edf3e3;border-color:#c4d6b8;font-weight:600}.current .num{background:var(--teal);color:white}
+.step small{margin-left:auto;font-weight:600;white-space:nowrap}.controls{margin-top:14px}.controls button{min-width:95px;font-size:14px}
+#progress{font-size:13px;color:var(--soft)}.message{background:#fff4e9;color:#823d16;border-radius:12px;padding:14px}
+
+dialog{width:min(94%,565px);border:none;box-shadow:0 20px 45px #07292f33;border-radius:22px;color:var(--ink);padding:23px;max-height:88dvh}
+dialog::backdrop{background:#102e3a66;backdrop-filter:blur(3px)}#close{border:none;font-size:23px;padding:0 10px}#dialogBody{margin-top:15px}
+#dirSearch{width:100%;margin:5px 0 12px}.choices{gap:6px;flex-wrap:wrap;margin:3px 0 12px}
+.choices button{font-size:13px;padding:6px 10px;min-height:32px}
+#listing{max-height:52dvh;overflow:auto}#listing .row{padding:12px 2px;border-top:1px solid var(--line)}
+#listing small,#listing strong{display:block}.actions{display:flex;gap:5px}.actions button{font-size:13px;padding:6px 9px}
+#results button{width:100%;justify-content:space-between;font-size:14px;margin-top:7px}
+#results{max-height:325px;overflow:auto}#results .answer{background:#fafbf3}
+.help p{font-size:15px;margin:5px 0 19px}.help code{font-size:14px}
+@media(max-width:1000px){.grid{grid-template-columns:300px minmax(0,1fr);gap:13px}.voicePanel,.planner{padding:17px}.mapheader,.mapfooter{padding-inline:14px}.legend{gap:8px}.mapNote{padding-inline:14px}.mapheader .eyebrow{font-size:10px}.institution{display:none}}
+@media(max-width:830px){
+.grid{display:flex;flex-direction:column;gap:13px}aside,article{width:100%;gap:13px}aside{grid-template-columns:1fr 1fr;align-items:start}
+#results{grid-column:1/-1;grid-row:2}.planner{grid-column:2;grid-row:1}.pageTitle{padding:19px 0}.placeInputs{margin:5px 0}.placeInputs label+button+label{margin-top:10px}.check{padding:8px 0}
+}
+@media(max-width:620px){
+main,.top{width:94%}.top{height:59px;gap:7px}.brand{font-size:19px}.mark{height:30px;width:30px;margin-right:6px;border-radius:10px}.mark svg{width:21px}
+nav{gap:4px}nav button,nav select{font-size:13px;padding:5px 7px;min-height:35px}nav button span{display:none}.pageTitle{align-items:flex-start;flex-direction:row;gap:6px;padding:15px 0}
+aside{display:flex;flex-direction:column;align-items:stretch}aside>*{width:100%}
+.voicePanel{padding:13px 15px}#talk{min-height:36px;font-size:18px}.micIcon{height:38px;width:38px}#talk svg{width:22px}#sample{margin:7px 0 10px;font-size:13px}
+.planner{padding:13px 15px}.placeInputs{display:flex;align-items:end;gap:5px;margin:6px 0 8px}.placeInputs label{flex:1;min-width:0}.placeInputs select{padding:10px 3px;font-size:13px}.placeInputs label+button+label{margin:0}#swapRoute{position:static;transform:rotate(90deg);margin-bottom:3px}
+.check{display:inline-flex;width:49%;font-size:12px;gap:7px;justify-content:flex-end;vertical-align:middle}.check input{flex-shrink:0}.mapheader{padding:14px 12px}.mapheader .eyebrow{font-size:9px;letter-spacing:.8px}
+#floors button{min-width:32px;padding:6px 8px}h2,.guide h2{font-size:17px}.guide{padding:15px}.mapfooter{padding:10px 12px;gap:6px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}.mapNote{font-size:12px;padding-bottom:12px}
+#map{min-width:590px}.step{font-size:14px;padding:7px;gap:8px}.controls button{min-width:70px}
+dialog{padding:16px}.actions{flex-direction:column}.actions button{min-height:34px}
+}
+@media(max-width:380px){#floors button{min-width:29px;padding:5px}.legend{font-size:11px}.mapfooter{flex-wrap:wrap}}
+.sound{display:flex;gap:9px;align-items:center;flex-shrink:0}
+.voiceSwitch{display:flex;width:auto;font-size:15px;gap:12px;flex-direction:row-reverse;justify-content:center;background:white;border:1px solid #d7dfcf;border-radius:24px;padding:10px 16px}
+.voiceSwitch:has(:checked){color:#2e503a;background:#e7edda;border-color:#cddaba}
+#quickStop{font-size:13px;color:#9e4223;background:#fff8f4;border-color:#f4ceb7;border-radius:21px;min-height:36px}
+#voiceStatus:empty{display:none}
+#query{font-size:16px}
+
+
+#routeTitle{overflow-wrap:anywhere}
+#routeInfo{margin-bottom:9px}.guide>.row{flex-wrap:wrap}
+#audioTools{flex-shrink:0}
+#mapViewport{overscroll-behavior-x:contain}
+#map{min-width:780px}
+#map [role=button]:focus-visible{outline:none}
+#map [role=button]:focus-visible rect.room{stroke:#186fc5}
+.mapNote{line-height:1.4}
+#autoLabel{font-weight:650}
+#origin:not(:empty){padding:7px 0 0;color:#216761}
+#steps .step span:nth-child(2){overflow-wrap:anywhere}
+@media(max-width:830px){.pageTitle{align-items:center}.check.voiceSwitch{padding:8px 13px}}
+@media(max-width:620px){
+ .pageTitle{padding:13px 0}.pageTitle .eyebrow{font-size:10px;letter-spacing:.85px}h1{font-size:25px}
+ .top{gap:3px}
+ .pageTitle .sound{gap:3px}
+ .check.voiceSwitch{font-size:14px;padding:8px 10px;gap:8px}
+ .planner .check{justify-content:space-between;width:48%;flex-direction:row-reverse}
+ .planner .check:nth-of-type(2){margin-left:2%}
+ #quickStop{padding:6px 9px;min-height:32px}#readLabel{display:inline}
+ .placeInputs select{font-weight:500}
+ .planner .placeInputs{margin-top:3px}
+ #auto,#noStairs,#noLifts{flex-shrink:0}
+ .legend{gap:4px 10px}
+ .guide>.row{gap:7px}.mapheader{gap:4px}.controls{gap:4px}
+
+ .pageTitle:has(#quickStop:not([hidden])) h1{font-size:21px}
+}
+@media(max-width:380px){
+ .brand{font-size:17px}.mark{height:27px;width:27px;margin-right:4px}
+ nav button,nav select{font-size:12px;padding:5px 6px}#openHelp{min-width:26px}
+ .check.voiceSwitch{gap:5px;padding:7px 8px;font-size:13px}
+ #quickStop{font-size:11px}
+ .planner .check{font-size:12px;gap:3px}
+ .pageTitle:has(#quickStop:not([hidden])) h1{font-size:18px}
+ .pageTitle .eyebrow{font-size:9px}h1{font-size:23px}
+ .placeInputs select{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+/* Light sage canvas and interactive speech controls */
+:root{--ivory:#E5E8CE;--forest:#789575;--deep:#35583e;--paper:#fffffc}
+body{min-height:100vh;background:linear-gradient(165deg,#edf0df 0%,#f7f8f1 45%,#f8f9f3 100%)}
+main{padding-bottom:38px}
+header{background:#fffffcf2}
+.mark{background:var(--deep);box-shadow:0 3px 8px #253b2420}
+.brand{font-weight:750}.brand span:not(.mark){color:#597758}
+h1{font-weight:680;letter-spacing:-1.2px;color:#263e30}
+h2{font-weight:660}.eyebrow{color:#547252}
+.panel,.voicePanel,#results{background:var(--paper);box-shadow:0 6px 24px #41513606}
+.voicePanel{position:relative;isolation:isolate;background:linear-gradient(118deg,var(--ivory),#e1e9cd);border:1px solid #d2dbbf;color:#243c2f}
+.voicePanel:before{position:absolute;content:"";right:-68px;top:-70px;width:172px;height:172px;border-radius:50%;border:1px solid #abc29e60;box-shadow:0 0 0 13px #e4e9d0,0 0 0 14px #adc39e55,0 0 0 27px #e4e9d0,0 0 0 28px #adc39e55;z-index:-1;pointer-events:none}
+#talk{width:100%;justify-content:flex-start;text-align:left;font-size:20px;font-weight:680;letter-spacing:-.45px;gap:13px;padding:0;min-height:48px;background:none;border:none;color:#243e2c}
+#talk:hover{color:#3e6444}
+.micIcon{width:50px;height:50px;border-radius:50%;background:var(--deep);color:white;display:grid;place-items:center;flex:none;box-shadow:0 3px 7px #39584217}
+#talk:hover .micIcon{background:#4a714f}
+#talk svg{height:25px;width:25px}
+#talk.record .micIcon{background:#a54e33;color:white}
+.bars{display:flex;align-items:center;gap:4px;margin-left:auto;padding-right:5px}
+.bars b{width:3px;height:10px;border-radius:4px;background:#587b57}
+.bars b:nth-child(2),.bars b:nth-child(6){height:20px;animation-delay:-.35s}
+.bars b:nth-child(3),.bars b:nth-child(5){height:29px;animation-delay:-.15s}
+.bars b:nth-child(4){height:17px;animation-delay:-.55s}
+@keyframes listen{from{transform:scaleY(.42)}to{transform:scaleY(1.2)}}
+.record .bars b{animation-name:listen;animation-duration:.55s;animation-iteration-count:infinite;animation-direction:alternate}
+#sample{color:#3f563f;font-size:14px;line-height:1.55;margin:13px 0 16px}
+#search{border:1px solid #d3ddc5;box-shadow:0 2px 5px #35583e05}
+#search:focus-within{box-shadow:0 0 0 3px #78957550;border-color:#789575}
+#query:focus-visible{outline:none}
+#query::placeholder{color:#677465}
+#thread{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-height:205px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin:12px 0;padding-right:3px}
+#thread>div{padding:9px 12px;max-width:94%;border-radius:14px 14px 14px 4px;font-size:14px;background:#fffff6;white-space:pre-line;overflow-wrap:anywhere;line-height:1.5}
+#thread .user{align-self:flex-end;background:#41664b;color:white;border-radius:14px 14px 4px 14px}
+#results{display:flex;flex-wrap:wrap;gap:7px;padding:13px;max-height:185px}
+#results button{width:auto;min-height:35px;margin:0;padding:7px 10px}
+#results button:last-child{color:var(--soft);border:0}
+#mapNote{padding-bottom:15px}
+#floors .activeFloor,#floors .activeFloor:hover{background:var(--deep);color:white}
+#floors .activeFloor:after{background:#e9d1a8}
+#map text{font-family:'Segoe UI',Arial,sans-serif}
+#origin:not(:empty){color:#465f44}
+#voiceStatus:not(:empty){margin-top:8px}
+#quickStop,#audioSetup{border-radius:50px}
+#audioSetup{padding:0;min-width:38px;height:38px;min-height:38px;color:#46684b}
+.tuning label{display:block;margin:20px 0;font-weight:600}
+.tuning select,.tuning input{display:block;width:100%;margin-top:6px;accent-color:var(--forest);font-weight:400}
+.tuning output{float:right}.tuning p{font-size:14px;line-height:1.55;color:var(--soft);margin:12px 0}
+.tuning input{padding:0;cursor:pointer}
+.check .squash{--width:46px;--height:26px;--inset:3px;--diam:calc(var(--height) - 2 * var(--inset));--slide:calc(var(--width) - var(--height));appearance:none;-webkit-appearance:none;position:relative;display:block;flex:none;width:var(--width);height:var(--height);min-height:0;margin:0;padding:0;border:0;border-radius:100px;cursor:pointer;background:#b6bfae;box-shadow:inset 0 1px 2px #2b3e2f20;transition:background .24s}
+.check .squash:before{content:"";display:block;position:absolute;inset:var(--inset) auto auto var(--inset);width:var(--diam);height:var(--diam);background:white;border-radius:60px;box-shadow:0 1px 3px #2d402a48;transform-origin:left center;transition:transform .4s cubic-bezier(.34,1.5,.64,1),width .2s ease}
+.check .squash:checked{background:var(--forest)}
+.check .squash:checked:before{transform:translateX(var(--slide));transform-origin:right center}
+.check:active .squash:before{width:calc(var(--diam) + 8px)}
+.check:active .squash:checked:before{transform:translateX(calc(var(--slide) - 8px))}
+@keyframes squashOn{0%{transform:translateX(0) scale(1)}45%{transform:translateX(calc(var(--slide) * .44)) scale(1.42,.78)}75%{transform:translateX(var(--slide)) scale(.85,1.08)}100%{transform:translateX(var(--slide)) scale(1)}}
+@keyframes squashOff{0%{transform:translateX(var(--slide)) scale(1)}45%{transform:translateX(calc(var(--slide) * .56)) scale(1.42,.78)}75%{transform:translateX(0) scale(.85,1.08)}100%{transform:translateX(0) scale(1)}}
+.squash.touched:before{animation:squashOff .36s ease-out;transform-origin:center}
+.squash.touched:checked:before{animation:squashOn .36s ease-out;transform-origin:center}
+@media(max-width:620px){
+ .pageTitle{gap:4px}.pageTitle .sound{gap:6px}
+ .check .squash{--width:39px;--height:23px}
+ #audioSetup{height:33px;min-width:33px;min-height:33px}
+ .voicePanel{padding:14px}
+ #talk{font-size:18px;min-height:40px}
+ .micIcon{width:41px;height:41px}#talk svg{width:22px;height:22px}
+ #sample{font-size:13px;margin:9px 0 12px}
+ #thread{max-height:156px}#thread>div{font-size:13px;padding:8px 11px}
+ #mapNote{padding-bottom:12px}
+ .pageTitle:has(#quickStop:not([hidden])) #audioSetup{display:none}
+ .planner .check{width:47.5%}.planner .check:nth-of-type(2){margin-left:3%}
+}
+@media(max-width:380px){
+ .check .squash{--width:36px;--height:22px}
+ .pageTitle h1{font-size:21px}.pageTitle .sound{gap:3px}
+ #audioSetup{height:30px;min-height:30px;min-width:30px}
+}
+@media(prefers-reduced-motion:reduce){.check .squash,.check .squash:before,.record .bars b{animation:none!important;transition:none!important}}
+
+/* Let About and the language picker remain readable on small screens. */
+nav{flex-shrink:0}
+.brand{white-space:nowrap}
+nav select{appearance:none;padding-right:29px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2342694e' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") right 10px center no-repeat}
+.tuning #sarvamPanel{border:1px solid var(--line);padding:13px;border-radius:14px;background:var(--bg)}
+.tuning #connectPanel label{margin:0 0 5px}
+.tuning #sarvamKey{cursor:text;padding:8px 11px;font-size:16px}
+#sampleStatus:empty{display:none}
+@media(max-width:620px){
+ nav button,nav select{min-height:39px}
+ nav select{padding-right:22px;background-position:right 6px center}
+ #openDirectory{min-width:36px}
+ .tuning select{font-size:16px}
+ #dialogBody{margin-top:10px}
+ .tuning label{margin:15px 0}
+ .tuning p{margin:9px 0;font-size:13px}
+}
+@media(max-width:394px){
+ .top{gap:4px}.brand{font-size:17px}.mark{width:25px;height:25px;margin-right:4px}
+ nav button,nav select{font-size:12px;padding-left:5px}
+}
+@media(max-width:360px){.brand .mark{display:none}}
+@media(max-width:325px){.brand{font-size:16px}nav{gap:3px}nav button{padding-inline:4px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+<defs>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18m4-13h3m-3 4h3"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M8 3v18M3 8l5-5 5 5m3-5v18m-5-5 5 5 5-5"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+</defs>
+</svg>
+<header><div class="top">
+<div class="brand"><span class="mark"><svg><use href="#pin"/></svg></span>Campus<span>Cue</span></div>
+<div class="institution">MITS Gwalior</div>
+<nav><button id="openDirectory" aria-label="Directory"><svg><use href="#book"/></svg><span id="dirTitle">Directory</span></button>
+<button id="openHelp" aria-label="About">About</button>
+<select id="language" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mix">Hinglish</option></select></nav>
+</div></header>
+<main>
+<div class="pageTitle"><div><h1 id="headline">Find your way</h1></div>
+<div class="sound"><button id="audioSetup" aria-label="Voice settings"><svg viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></button><button id="quickStop" aria-label="Stop voice" hidden>■ Stop</button><label class="check voiceSwitch"><input class="squash" type="checkbox" role="switch" id="auto" checked><span id="autoLabel">Voice</span></label></div></div>
+<div class="grid">
+<aside>
+<section class="voicePanel">
+<button id="talk"><span class="micIcon"><svg><use href="#mic"/></svg></span><span id="talkLabel">Tap to speak</span><span class="bars" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></button>
+<div id="thread" role="log" aria-label="Conversation" aria-live="polite" hidden></div>
+<div id="sample">Try “M104 to HPC Lab”</div>
+<form id="search"><input id="query" maxlength="300" autocomplete="off" placeholder="Type a room or command" aria-label="Ask CampusCue or enter a route"><button id="go" aria-label="Send message"><svg><use href="#arrow"/></svg></button></form>
+<div id="voiceStatus" aria-live="polite"></div>
+</section>
+<div id="results" hidden></div>
+<section class="planner panel">
+<div class="row"><h2 id="planTitle">Plan a route</h2><button class="link" id="clear">Reset</button></div>
+<div class="placeInputs">
+<label><span id="fromTitle">Start at</span><select id="from" aria-label="Start at"></select></label>
+<button id="swapRoute" aria-label="Reverse route"><svg><use href="#swap"/></svg></button>
+<label><span id="toTitle">Destination</span><select id="to" aria-label="Destination"></select></label>
+</div>
+<label class="check"><input class="squash" type="checkbox" role="switch" id="noStairs"><span id="avoidLabel">Avoid stairs</span></label>
+<label class="check"><input class="squash" type="checkbox" role="switch" id="noLifts"><span id="liftLabel">Avoid lifts</span></label>
+<div class="hint" id="origin"></div>
+</section>
+</aside>
+<article>
+<section class="panel mapPanel">
+<div class="mapheader"><div><div class="eyebrow" id="building">AI / NEW BUILDING</div><h2 id="floorTitle">Ground floor</h2></div><div id="floors" aria-label="Choose floor"></div></div>
+<div id="mapViewport"><svg id="map" viewBox="-20 -15 1240 340" aria-label="Interactive floor diagram"></svg></div>
+<div class="mapfooter"><div class="legend" id="legend"></div><div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button></div></div>
+<div class="mapNote" id="mapNote"></div>
+</section>
+<section class="panel guide">
+<div class="row"><h2 id="routeTitle"></h2><div id="audioTools"><button title="Repeat" id="replay" aria-label="Replay all steps"><svg><use href="#volume"/></svg><span id="readLabel">Replay all</span></button><button id="silence" aria-label="Stop voice"><span aria-hidden="true">■</span><span id="stopLabel">Stop</span></button></div></div>
+<div id="routeInfo" aria-live="polite"></div>
+<div id="steps"></div>
+<div class="controls"><button id="prev">Back</button><span id="progress"></span><button class="fill" id="next">Next step</button></div>
+</section>
+</article>
+</div>
+
+</main>
+<dialog id="modal"><div class="row"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close">×</button></div><div id="dialogBody"></div></dialog>
+<script>// Generated by tools/build.py
+globalThis.CAMPUS={"places":{"entry":{"id":"entry","floor":0,"name":"Main entrance","hindi":"मुख्य प्रवेश","category":"Entrance","label":"Main entrance","left":432,"right":566,"x":500,"side":"E","aliases":["entrance","main entrance","front door","lobby","new building","ai building","entry","मुख्य प्रवेश","प्रवेश द्वार","लॉबी","मेन एंट्रेंस","एंट्रेंस"],"evidence":"G-plan + G-video","note":"Inside the entrance doors. Exterior steps and access from outside are excluded."},"wcw0":{"id":"wcw0","floor":0,"name":"Women’s washroom","hindi":"महिला शौचालय","category":"Facility","label":"WC • W","left":0,"right":53,"x":27,"side":"N","aliases":["womens washroom","ladies washroom","female washroom","girls washroom","mahila washroom","महिला शौचालय","लेडीज वाशरूम","female toilet","women washroom","ladies toilet","girls toilet","महिला वॉशरूम","women loo","women toilet","women restroom","women bathroom","women wash room","women rest room","women wc","womens loo","womens toilet","womens restroom","womens bathroom","womens wash room","womens rest room","womens wc","woman loo","woman toilet","woman washroom","woman restroom","woman bathroom","woman wash room","woman rest room","woman wc","ladies loo","ladies restroom","ladies bathroom","ladies wash room","ladies rest room","ladies wc","lady loo","lady toilet","lady washroom","lady restroom","lady bathroom","lady wash room","lady rest room","lady wc","female loo","female restroom","female bathroom","female wash room","female rest room","female wc","girls loo","girls restroom","girls bathroom","girls wash room","girls rest room","girls wc","girl loo","girl toilet","girl washroom","girl restroom","girl bathroom","girl wash room","girl rest room","girl wc","women s loo","ladies room","महिला टॉयलेट","लेडीज टॉयलेट","लड़कियों का शौचालय"],"evidence":"G-plan","note":""},"wcm0":{"id":"wcm0","floor":0,"name":"Men’s washroom","hindi":"पुरुष शौचालय","category":"Facility","label":"WC • M","left":53,"right":109,"x":81,"side":"N","aliases":["mens washroom","gents washroom","male washroom","boys washroom","पुरुष शौचालय","जेंट्स वाशरूम","men washroom","male toilet","boys toilet","पुरुष वॉशरूम","men loo","men toilet","men restroom","men bathroom","men wash room","men rest room","men wc","mens loo","mens toilet","mens restroom","mens bathroom","mens wash room","mens rest room","mens wc","man loo","man toilet","man washroom","man restroom","man bathroom","man wash room","man rest room","man wc","male loo","male restroom","male bathroom","male wash room","male rest room","male wc","gents loo","gents toilet","gents restroom","gents bathroom","gents wash room","gents rest room","gents wc","gent loo","gent toilet","gent washroom","gent restroom","gent bathroom","gent wash room","gent rest room","gent wc","gentlemen loo","gentlemen toilet","gentlemen washroom","gentlemen restroom","gentlemen bathroom","gentlemen wash room","gentlemen rest room","gentlemen wc","guys loo","guys toilet","guys washroom","guys restroom","guys bathroom","guys wash room","guys rest room","guys wc","boys loo","boys restroom","boys bathroom","boys wash room","boys rest room","boys wc","boy loo","boy toilet","boy washroom","boy restroom","boy bathroom","boy wash room","boy rest room","boy wc","lads loo","lads toilet","lads washroom","lads restroom","lads bathroom","lads wash room","lads rest room","lads wc","gentlemen s loo","men s loo","urinal","mens room","पुरुष टॉयलेट","मेंस वॉशरूम","जेंट्स टॉयलेट","लड़कों का शौचालय"],"evidence":"G-plan","note":""},"sa0":{"id":"sa0","floor":0,"name":"Washroom stairs A","hindi":"शौचालय की ओर सीढ़ी A","category":"Stairs","label":"Stair A","left":109,"right":181,"x":145,"side":"N","aliases":["left stairs","left staircase","washroom stairs","stairs a","stair a","सीढ़ी ए"],"evidence":"G-plan","note":"Landing on this floor. A and B are project labels. Verify the vertical link on site."},"sb0":{"id":"sb0","floor":0,"name":"Office stairs B","hindi":"ऑफिस की ओर सीढ़ी B","category":"Stairs","label":"Stair B","left":650,"right":722,"x":686,"side":"N","aliases":["right stairs","right staircase","office stairs","stairs b","stair b","सीढ़ी बी"],"evidence":"G-plan","note":"Landing on this floor. A and B are project labels. Verify the vertical link on site."},"m004":{"id":"m004","floor":0,"name":"M004","hindi":"M004","category":"Classroom","label":"M004","left":181,"right":425,"x":394,"side":"N","aliases":["M004","room 004"],"evidence":"G-plan","note":""},"m001":{"id":"m001","floor":0,"name":"M001","hindi":"M001","category":"Classroom","label":"M001","left":722,"right":905,"x":793,"side":"N","aliases":["M001","room 001"],"evidence":"G-plan","note":""},"m005":{"id":"m005","floor":0,"name":"M005","hindi":"M005","category":"Classroom","label":"M005","left":0,"right":180,"x":159,"side":"S","aliases":["M005","room 005"],"evidence":"G-plan","note":""},"m003":{"id":"m003","floor":0,"name":"M003","hindi":"M003","category":"Classroom","label":"M003","left":180,"right":425,"x":205,"side":"S","aliases":["M003","room 003"],"evidence":"G-plan","note":""},"m002":{"id":"m002","floor":0,"name":"M002","hindi":"M002","category":"Classroom","label":"M002","left":570,"right":755,"x":590,"side":"S","aliases":["M002","room 002"],"evidence":"G-plan","note":""},"m007":{"id":"m007","floor":0,"name":"M007 · CIoT Lab","hindi":"M007 · सी आई ओ टी लैब","category":"Laboratory","label":"M007","left":755,"right":822,"x":790,"side":"S","aliases":["M007","room 007","ciot","ciot lab","iot lab","internet of things lab","c i o t lab","i o t lab","सी आई ओ टी लैब","आई ओ टी लैब","आईओटी लैब"],"evidence":"G-plan","note":"CIoT label on ground plan. Check current lab title."},"lift0":{"id":"lift0","floor":0,"name":"Lifts","hindi":"लिफ्ट","category":"Lift","label":"Lifts","left":565,"right":650,"x":608,"side":"N","aliases":["lift","elevator","elevators","lift lobby","लिफ्ट","लिफ़्ट","लिफ्ट लॉबी"],"evidence":"Walkthrough","note":"Inside landing beside stair B. Confirm availability and clearances before relying on the lift."},"abhisheksharma":{"id":"abhisheksharma","floor":0,"name":"Dr. Abhishek Sharma","hindi":"डॉ. अभिषेक शर्मा","category":"Cabin","label":"Dr. Abhishek Sharma","left":894,"right":1200,"x":894,"side":"C","aliases":["Abhishek Sharma","अभिषेक शर्मा","abhishek sarma","abhishek sharma sir"],"evidence":"G-corrections","note":"Shared ground-floor wing by M001 and M007. Check the nameplate inside."},"dhananjay":{"id":"dhananjay","floor":0,"name":"Dr. Dhananjay Bisen","hindi":"डॉ. धनंजय बिसेन","category":"Cabin","label":"Dr. Dhananjay Bisen","left":894,"right":1200,"x":894,"side":"C","aliases":["Dhananjay Bisen","धनंजय बिसेन","dhananjay","bisen","dhananjay bisen","dhananjay bisan"],"evidence":"G-corrections","note":"Shared ground-floor wing by M001 and M007. Check the nameplate inside."},"soumyajit":{"id":"soumyajit","floor":0,"name":"Dr. Soumyajit Ghosh","hindi":"डॉ. सौम्यजीत घोष","category":"Cabin","label":"Dr. Soumyajit Ghosh","left":894,"right":1200,"x":894,"side":"C","aliases":["Soumyajit Ghosh","सौम्यजीत घोष","soumyajit","ghosh","somyajit ghosh","soumyajit ghosh"],"evidence":"G-corrections","note":"Shared ground-floor wing by M001 and M007. Check the nameplate inside."},"murli":{"id":"murli","floor":0,"name":"Dr. Murli Manohar","hindi":"डॉ. मुरली मनोहर","category":"Cabin","label":"Dr. Murli Manohar","left":894,"right":1200,"x":894,"side":"C","aliases":["Murli Manohar","मुरली मनोहर","murli","manohar","murali manohar"],"evidence":"G-corrections","note":"Shared ground-floor wing by M001 and M007. Check the nameplate inside."},"rupam":{"id":"rupam","floor":0,"name":"Dr. Rupam Srivastava","hindi":"डॉ. रूपम श्रीवास्तव","category":"Cabin","label":"Dr. Rupam Srivastava","left":894,"right":1200,"x":894,"side":"C","aliases":["Rupam Srivastava","रूपम श्रीवास्तव","rupam","roopam srivastava","rupam shrivastava","srivastava"],"evidence":"G-corrections","note":"Shared ground-floor wing by M001 and M007. Check the nameplate inside."},"nookla":{"id":"nookla","floor":0,"name":"Dr. Nookla Venu","hindi":"डॉ. नूकला वेणु","category":"Cabin","label":"Dr. Nookla Venu","left":894,"right":1200,"x":894,"side":"C","aliases":["Nookla Venu","नूकला वेणु","nookla","nukla venu","venu","nookala venu"],"evidence":"G-corrections","note":"Shared ground-floor wing by M001 and M007. Check the nameplate inside."},"aftab":{"id":"aftab","floor":0,"name":"Dr. Aftab Ahmed Ansari","hindi":"डॉ. आफताब अहमद अंसारी","category":"Cabin","label":"Dr. Aftab Ahmed Ansari","left":894,"right":1200,"x":894,"side":"C","aliases":["Aftab Ahmed Ansari","आफताब अहमद अंसारी","aftab","aftab ansari","ansari","aftab ahmad ansari"],"evidence":"G-corrections","note":"Shared ground-floor wing by M001 and M007. Check the nameplate inside."},"kaushal":{"id":"kaushal","floor":0,"name":"Dr. Kaushal Pratap Sengar","hindi":"डॉ. कौशल प्रताप सेंगर","category":"Cabin","label":"Dr. Kaushal Pratap Sengar","left":894,"right":1200,"x":894,"side":"C","aliases":["Kaushal Pratap Sengar","कौशल प्रताप सेंगर","kaushal","kaushal sengar","sengar","kaushal pratap"],"evidence":"G-corrections","note":"Shared ground-floor wing by M001 and M007. Check the nameplate inside."},"wcw1":{"id":"wcw1","floor":1,"name":"Women’s washroom","hindi":"महिला शौचालय","category":"Facility","label":"WC • W","left":0,"right":53,"x":27,"side":"N","aliases":["womens washroom","ladies washroom","female washroom","girls washroom","mahila washroom","महिला शौचालय","लेडीज वाशरूम","female toilet","women washroom","ladies toilet","girls toilet","महिला वॉशरूम","women loo","women toilet","women restroom","women bathroom","women wash room","women rest room","women wc","womens loo","womens toilet","womens restroom","womens bathroom","womens wash room","womens rest room","womens wc","woman loo","woman toilet","woman washroom","woman restroom","woman bathroom","woman wash room","woman rest room","woman wc","ladies loo","ladies restroom","ladies bathroom","ladies wash room","ladies rest room","ladies wc","lady loo","lady toilet","lady washroom","lady restroom","lady bathroom","lady wash room","lady rest room","lady wc","female loo","female restroom","female bathroom","female wash room","female rest room","female wc","girls loo","girls restroom","girls bathroom","girls wash room","girls rest room","girls wc","girl loo","girl toilet","girl washroom","girl restroom","girl bathroom","girl wash room","girl rest room","girl wc","women s loo","ladies room","महिला टॉयलेट","लेडीज टॉयलेट","लड़कियों का शौचालय"],"evidence":"F1-plan","note":""},"wcm1":{"id":"wcm1","floor":1,"name":"Men’s washroom","hindi":"पुरुष शौचालय","category":"Facility","label":"WC • M","left":53,"right":109,"x":81,"side":"N","aliases":["mens washroom","gents washroom","male washroom","boys washroom","पुरुष शौचालय","जेंट्स वाशरूम","men washroom","male toilet","boys toilet","पुरुष वॉशरूम","men loo","men toilet","men restroom","men bathroom","men wash room","men rest room","men wc","mens loo","mens toilet","mens restroom","mens bathroom","mens wash room","mens rest room","mens wc","man loo","man toilet","man washroom","man restroom","man bathroom","man wash room","man rest room","man wc","male loo","male restroom","male bathroom","male wash room","male rest room","male wc","gents loo","gents toilet","gents restroom","gents bathroom","gents wash room","gents rest room","gents wc","gent loo","gent toilet","gent washroom","gent restroom","gent bathroom","gent wash room","gent rest room","gent wc","gentlemen loo","gentlemen toilet","gentlemen washroom","gentlemen restroom","gentlemen bathroom","gentlemen wash room","gentlemen rest room","gentlemen wc","guys loo","guys toilet","guys washroom","guys restroom","guys bathroom","guys wash room","guys rest room","guys wc","boys loo","boys restroom","boys bathroom","boys wash room","boys rest room","boys wc","boy loo","boy toilet","boy washroom","boy restroom","boy bathroom","boy wash room","boy rest room","boy wc","lads loo","lads toilet","lads washroom","lads restroom","lads bathroom","lads wash room","lads rest room","lads wc","gentlemen s loo","men s loo","urinal","mens room","पुरुष टॉयलेट","मेंस वॉशरूम","जेंट्स टॉयलेट","लड़कों का शौचालय"],"evidence":"F1-plan","note":""},"sa1":{"id":"sa1","floor":1,"name":"Washroom stairs A","hindi":"शौचालय की ओर सीढ़ी A","category":"Stairs","label":"Stair A","left":109,"right":181,"x":145,"side":"N","aliases":["left stairs","left staircase","washroom stairs","stairs a","stair a","सीढ़ी ए"],"evidence":"F1-plan","note":"Landing on this floor. A and B are project labels. Verify the vertical link on site."},"sb1":{"id":"sb1","floor":1,"name":"Office stairs B","hindi":"ऑफिस की ओर सीढ़ी B","category":"Stairs","label":"Stair B","left":650,"right":722,"x":686,"side":"N","aliases":["right stairs","right staircase","office stairs","stairs b","stair b","सीढ़ी बी"],"evidence":"F1-plan","note":"Landing on this floor. A and B are project labels. Verify the vertical link on site."},"m104":{"id":"m104","floor":1,"name":"M104","hindi":"M104","category":"Lab sign","label":"M104","left":181,"right":425,"x":394,"side":"N","aliases":["M104","room 104","lab m104"],"evidence":"F1-plan + F1-video","note":"Lab-M104 paper sign in video. Current teaching use needs confirmation."},"m101":{"id":"m101","floor":1,"name":"M101","hindi":"M101","category":"Classroom","label":"M101","left":722,"right":905,"x":793,"side":"N","aliases":["M101","room 101"],"evidence":"F1-plan","note":""},"m105":{"id":"m105","floor":1,"name":"M105","hindi":"M105","category":"Classroom","label":"M105","left":0,"right":180,"x":159,"side":"S","aliases":["M105","room 105"],"evidence":"F1-plan","note":""},"m103":{"id":"m103","floor":1,"name":"M103","hindi":"M103","category":"Classroom","label":"M103","left":180,"right":425,"x":205,"side":"S","aliases":["M103","room 103"],"evidence":"F1-plan","note":""},"m102":{"id":"m102","floor":1,"name":"M102","hindi":"M102","category":"Classroom","label":"M102","left":570,"right":755,"x":590,"side":"S","aliases":["M102","room 102"],"evidence":"F1-plan","note":""},"lift1":{"id":"lift1","floor":1,"name":"Lifts","hindi":"लिफ्ट","category":"Lift","label":"Lifts","left":565,"right":650,"x":608,"side":"N","aliases":["lift","elevator","elevators","lift lobby","लिफ्ट","लिफ़्ट","लिफ्ट लॉबी"],"evidence":"Walkthrough","note":"Inside landing beside stair B. Confirm availability and clearances before relying on the lift."},"shubha":{"id":"shubha","floor":1,"name":"Shubha Mishra","hindi":"शुभा मिश्रा","category":"Cabin","label":"Shubha Mishra","left":905,"right":1200,"x":990,"side":"N","aliases":["Shubha Mishra","शुभा मिश्रा","shubha","shubha mishra"],"evidence":"F1-plan","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"hardev":{"id":"hardev","floor":1,"name":"Hardev Singh Pal","hindi":"हरदेव सिंह पाल","category":"Cabin","label":"Hardev Singh Pal","left":905,"right":1200,"x":990,"side":"N","aliases":["Hardev Singh Pal","हरदेव सिंह पाल","hardev","hardev pal"],"evidence":"F1-plan","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"archana":{"id":"archana","floor":1,"name":"Archana Acharya","hindi":"अर्चना आचार्य","category":"Cabin","label":"Archana Acharya","left":755,"right":978,"x":830,"side":"S","aliases":["Archana Acharya","अर्चना आचार्य","archana"],"evidence":"F1-plan","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"prema":{"id":"prema","floor":1,"name":"Prema Mishra","hindi":"प्रेमा मिश्रा","category":"Cabin","label":"Prema Mishra","left":755,"right":978,"x":830,"side":"S","aliases":["Prema Mishra","प्रेमा मिश्रा","prema"],"evidence":"F1-plan","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"dixit":{"id":"dixit","floor":1,"name":"Abhishek Dixit · CST","hindi":"अभिषेक दीक्षित","category":"Cabin","label":"A. Dixit · CST","left":755,"right":978,"x":830,"side":"S","aliases":["Abhishek Dixit · CST","अभिषेक दीक्षित","abhishek dixit","cst head office","hod cst","cst cabin"],"evidence":"F1-plan","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"neeraj":{"id":"neeraj","floor":1,"name":"Neeraj Mishra","hindi":"नीरज मिश्रा","category":"Cabin","label":"Neeraj Mishra","left":978,"right":1200,"x":1030,"side":"S","aliases":["Neeraj Mishra","नीरज मिश्रा","neeraj"],"evidence":"F1-plan","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"tej":{"id":"tej","floor":1,"name":"Tej Singh","hindi":"तेज सिंह","category":"Cabin","label":"Tej Singh","left":978,"right":1200,"x":1030,"side":"S","aliases":["Tej Singh","तेज सिंह","tej"],"evidence":"F1-plan","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"bhagat":{"id":"bhagat","floor":1,"name":"Bhagat S. Raghuvanshi","hindi":"भगत रघुवंशी","category":"Cabin","label":"B. S. Raghuvanshi","left":978,"right":1200,"x":1030,"side":"S","aliases":["Bhagat S. Raghuvanshi","भगत रघुवंशी","bhagat","bhagat raghuvanshi"],"evidence":"F1-plan","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"pawan":{"id":"pawan","floor":1,"name":"Pawan Dubey","hindi":"पवन दुबे","category":"Cabin","label":"Pawan Dubey","left":978,"right":1200,"x":1030,"side":"S","aliases":["Pawan Dubey","पवन दुबे","pawan","pavan dubey"],"evidence":"F1-plan","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"wcw2":{"id":"wcw2","floor":2,"name":"Women’s washroom","hindi":"महिला शौचालय","category":"Facility","label":"WC • W","left":0,"right":53,"x":27,"side":"N","aliases":["womens washroom","ladies washroom","female washroom","girls washroom","mahila washroom","महिला शौचालय","लेडीज वाशरूम","female toilet","women washroom","ladies toilet","girls toilet","महिला वॉशरूम","women loo","women toilet","women restroom","women bathroom","women wash room","women rest room","women wc","womens loo","womens toilet","womens restroom","womens bathroom","womens wash room","womens rest room","womens wc","woman loo","woman toilet","woman washroom","woman restroom","woman bathroom","woman wash room","woman rest room","woman wc","ladies loo","ladies restroom","ladies bathroom","ladies wash room","ladies rest room","ladies wc","lady loo","lady toilet","lady washroom","lady restroom","lady bathroom","lady wash room","lady rest room","lady wc","female loo","female restroom","female bathroom","female wash room","female rest room","female wc","girls loo","girls restroom","girls bathroom","girls wash room","girls rest room","girls wc","girl loo","girl toilet","girl washroom","girl restroom","girl bathroom","girl wash room","girl rest room","girl wc","women s loo","ladies room","महिला टॉयलेट","लेडीज टॉयलेट","लड़कियों का शौचालय"],"evidence":"F2-plan","note":""},"wcm2":{"id":"wcm2","floor":2,"name":"Men’s washroom","hindi":"पुरुष शौचालय","category":"Facility","label":"WC • M","left":53,"right":109,"x":81,"side":"N","aliases":["mens washroom","gents washroom","male washroom","boys washroom","पुरुष शौचालय","जेंट्स वाशरूम","men washroom","male toilet","boys toilet","पुरुष वॉशरूम","men loo","men toilet","men restroom","men bathroom","men wash room","men rest room","men wc","mens loo","mens toilet","mens restroom","mens bathroom","mens wash room","mens rest room","mens wc","man loo","man toilet","man washroom","man restroom","man bathroom","man wash room","man rest room","man wc","male loo","male restroom","male bathroom","male wash room","male rest room","male wc","gents loo","gents toilet","gents restroom","gents bathroom","gents wash room","gents rest room","gents wc","gent loo","gent toilet","gent washroom","gent restroom","gent bathroom","gent wash room","gent rest room","gent wc","gentlemen loo","gentlemen toilet","gentlemen washroom","gentlemen restroom","gentlemen bathroom","gentlemen wash room","gentlemen rest room","gentlemen wc","guys loo","guys toilet","guys washroom","guys restroom","guys bathroom","guys wash room","guys rest room","guys wc","boys loo","boys restroom","boys bathroom","boys wash room","boys rest room","boys wc","boy loo","boy toilet","boy washroom","boy restroom","boy bathroom","boy wash room","boy rest room","boy wc","lads loo","lads toilet","lads washroom","lads restroom","lads bathroom","lads wash room","lads rest room","lads wc","gentlemen s loo","men s loo","urinal","mens room","पुरुष टॉयलेट","मेंस वॉशरूम","जेंट्स टॉयलेट","लड़कों का शौचालय"],"evidence":"F2-plan","note":""},"sa2":{"id":"sa2","floor":2,"name":"Washroom stairs A","hindi":"शौचालय की ओर सीढ़ी A","category":"Stairs","label":"Stair A","left":109,"right":181,"x":145,"side":"N","aliases":["left stairs","left staircase","washroom stairs","stairs a","stair a","सीढ़ी ए"],"evidence":"F2-plan","note":"Landing on this floor. A and B are project labels. Verify the vertical link on site."},"sb2":{"id":"sb2","floor":2,"name":"Office stairs B","hindi":"ऑफिस की ओर सीढ़ी B","category":"Stairs","label":"Stair B","left":650,"right":722,"x":686,"side":"N","aliases":["right stairs","right staircase","office stairs","stairs b","stair b","सीढ़ी बी"],"evidence":"F2-plan","note":"Landing on this floor. A and B are project labels. Verify the vertical link on site."},"m204":{"id":"m204","floor":2,"name":"M204","hindi":"M204","category":"Classroom","label":"M204","left":181,"right":425,"x":394,"side":"N","aliases":["M204","room 204"],"evidence":"F2-plan","note":""},"m201":{"id":"m201","floor":2,"name":"M201","hindi":"M201","category":"Classroom","label":"M201","left":722,"right":905,"x":793,"side":"N","aliases":["M201","room 201"],"evidence":"F2-plan","note":""},"m205":{"id":"m205","floor":2,"name":"M205","hindi":"M205","category":"Classroom","label":"M205","left":0,"right":180,"x":159,"side":"S","aliases":["M205","room 205"],"evidence":"F2-plan","note":""},"m203":{"id":"m203","floor":2,"name":"M203","hindi":"M203","category":"Classroom","label":"M203","left":180,"right":425,"x":205,"side":"S","aliases":["M203","room 203"],"evidence":"F2-plan","note":""},"m202":{"id":"m202","floor":2,"name":"M202","hindi":"M202","category":"Classroom","label":"M202","left":570,"right":755,"x":590,"side":"S","aliases":["M202","room 202"],"evidence":"F2-plan","note":""},"pvc":{"id":"pvc","floor":2,"name":"Pro VC · Dr Manjree Pandit","hindi":"प्रो कुलपति डॉ मंजरी पंडित","category":"Office","label":"Pro VC / M. Pandit","left":425,"right":570,"x":540,"side":"S","aliases":["pro vice chancellor office","pro vc office","pro v c office","pvc","pro vc","प्रो वीसी","प्रो कुलपति","pro vice chancellor","manjree pandit","manjari pandit","मंजरी पंडित"],"evidence":"F2-plan","note":""},"cst":{"id":"cst","floor":2,"name":"CST head office · Dr Abhishek Dixit","hindi":"सी एस टी मुख्य कार्यालय","category":"Office","label":"CST head / A. Dixit","left":755,"right":885,"x":798,"side":"S","aliases":["cst office","c s t office","cst head office","head office cst","hod cst","सी एस टी ऑफिस","सीएसटी ऑफिस","abhishek dixit","अभिषेक दीक्षित"],"evidence":"F2-plan + F2-video","note":"Office sign on video. Approximate doorway near M202."},"lift2":{"id":"lift2","floor":2,"name":"Lifts","hindi":"लिफ्ट","category":"Lift","label":"Lifts","left":565,"right":650,"x":608,"side":"N","aliases":["lift","elevator","elevators","lift lobby","लिफ्ट","लिफ़्ट","लिफ्ट लॉबी"],"evidence":"Walkthrough","note":"Inside landing beside stair B. Confirm availability and clearances before relying on the lift."},"atul":{"id":"atul","floor":2,"name":"Atul Chauhan","hindi":"अतुल चौहान","category":"Cabin","label":"A. Chauhan","left":425,"right":565,"x":496,"side":"N","aliases":["Atul Chauhan","अतुल चौहान","atul","atul chouhan"],"evidence":"F2-plan","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"priyanka":{"id":"priyanka","floor":2,"name":"Priyanka Garg","hindi":"प्रियंका गर्ग","category":"Cabin","label":"P. Garg","left":425,"right":565,"x":496,"side":"N","aliases":["Priyanka Garg","प्रियंका गर्ग","priyanka"],"evidence":"F2-plan","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"ramnaresh":{"id":"ramnaresh","floor":2,"name":"Ramnaresh Sharma","hindi":"रामनरेश शर्मा","category":"Cabin","label":"Ramnaresh Sharma","left":905,"right":1200,"x":980,"side":"N","aliases":["Ramnaresh Sharma","रामनरेश शर्मा","ram naresh sharma","ramnaresh"],"evidence":"F2-plan","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"tejaswita":{"id":"tejaswita","floor":2,"name":"Tejaswita Mishra","hindi":"तेजस्विता मिश्रा","category":"Cabin","label":"Tejaswita Mishra","left":905,"right":1200,"x":980,"side":"N","aliases":["Tejaswita Mishra","तेजस्विता मिश्रा","tejaswita","tejasvita mishra"],"evidence":"F2-plan","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"vibha":{"id":"vibha","floor":2,"name":"Vibha Tiwari","hindi":"विभा तिवारी","category":"Cabin","label":"Vibha Tiwari","left":905,"right":1200,"x":980,"side":"N","aliases":["Vibha Tiwari","विभा तिवारी","vibha"],"evidence":"F2-plan","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"sumit":{"id":"sumit","floor":2,"name":"Sumit Dharival","hindi":"सुमित धारीवाल","category":"Cabin","label":"Sumit Dharival","left":885,"right":1200,"x":1000,"side":"S","aliases":["Sumit Dharival","सुमित धारीवाल","sumit","sumit dhariwal"],"evidence":"F2-plan","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"sunil":{"id":"sunil","floor":2,"name":"Sunil Kumar Shukla","hindi":"सुनील कुमार शुक्ला","category":"Cabin","label":"Sunil K. Shukla","left":885,"right":1200,"x":1000,"side":"S","aliases":["Sunil Kumar Shukla","सुनील कुमार शुक्ला","sunil","sunil shukla"],"evidence":"F2-plan","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"nandkishor":{"id":"nandkishor","floor":2,"name":"Nandkishor Joshi","hindi":"नंदकिशोर जोशी","category":"Cabin","label":"Nandkishor Joshi","left":885,"right":1200,"x":1000,"side":"S","aliases":["Nandkishor Joshi","नंदकिशोर जोशी","nand kishor joshi","nandkishor"],"evidence":"F2-plan","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"wcm3":{"id":"wcm3","floor":3,"name":"Men’s washroom","hindi":"पुरुष शौचालय","category":"Facility","label":"WC • M","left":53,"right":109,"x":81,"side":"N","aliases":["mens washroom","gents washroom","male washroom","boys washroom","पुरुष शौचालय","जेंट्स वाशरूम","men washroom","male toilet","boys toilet","पुरुष वॉशरूम","men loo","men toilet","men restroom","men bathroom","men wash room","men rest room","men wc","mens loo","mens toilet","mens restroom","mens bathroom","mens wash room","mens rest room","mens wc","man loo","man toilet","man washroom","man restroom","man bathroom","man wash room","man rest room","man wc","male loo","male restroom","male bathroom","male wash room","male rest room","male wc","gents loo","gents toilet","gents restroom","gents bathroom","gents wash room","gents rest room","gents wc","gent loo","gent toilet","gent washroom","gent restroom","gent bathroom","gent wash room","gent rest room","gent wc","gentlemen loo","gentlemen toilet","gentlemen washroom","gentlemen restroom","gentlemen bathroom","gentlemen wash room","gentlemen rest room","gentlemen wc","guys loo","guys toilet","guys washroom","guys restroom","guys bathroom","guys wash room","guys rest room","guys wc","boys loo","boys restroom","boys bathroom","boys wash room","boys rest room","boys wc","boy loo","boy toilet","boy washroom","boy restroom","boy bathroom","boy wash room","boy rest room","boy wc","lads loo","lads toilet","lads washroom","lads restroom","lads bathroom","lads wash room","lads rest room","lads wc","gentlemen s loo","men s loo","urinal","mens room","पुरुष टॉयलेट","मेंस वॉशरूम","जेंट्स टॉयलेट","लड़कों का शौचालय"],"evidence":"F3-video","note":""},"sa3":{"id":"sa3","floor":3,"name":"Washroom stairs A","hindi":"शौचालय की ओर सीढ़ी A","category":"Stairs","label":"Stair A","left":109,"right":181,"x":145,"side":"N","aliases":["left stairs","left staircase","washroom stairs","stairs a","stair a","सीढ़ी ए"],"evidence":"F3-video","note":"Landing on this floor. A and B are project labels. Verify the vertical link on site."},"sb3":{"id":"sb3","floor":3,"name":"Office stairs B","hindi":"ऑफिस की ओर सीढ़ी B","category":"Stairs","label":"Stair B","left":650,"right":722,"x":686,"side":"N","aliases":["right stairs","right staircase","office stairs","stairs b","stair b","सीढ़ी बी"],"evidence":"F3-video","note":"Landing on this floor. A and B are project labels. Verify the vertical link on site."},"m302":{"id":"m302","floor":3,"name":"M302","hindi":"M302","category":"Lab sign","label":"M302","left":181,"right":414,"x":292,"side":"N","aliases":["M302","room 302","lab m302"],"evidence":"F3-video","note":"Paper lab sign at 01:50. Door opposite M301. Temporary use possible."},"m301":{"id":"m301","floor":3,"name":"M301","hindi":"M301","category":"Lab sign","label":"M301","left":182,"right":414,"x":292,"side":"S","aliases":["M301","room 301","lab m301"],"evidence":"F3-video","note":"Paper lab sign at 01:53. Door opposite M302. Temporary use possible."},"vc":{"id":"vc","floor":3,"name":"VC office","hindi":"कुलपति कार्यालय","category":"Office","label":"VC office","left":442,"right":568,"x":505,"side":"N","aliases":["vc","v c office","vice chancellor office","vice chancellor","वीसी","वी सी ऑफिस","कुलपति कार्यालय","वीसी ऑफिस"],"evidence":"F3-video + Walkthrough","note":"Near the glass doors. Check the door on arrival."},"lift3":{"id":"lift3","floor":3,"name":"Lifts","hindi":"लिफ्ट","category":"Lift","label":"Lifts","left":568,"right":650,"x":608,"side":"N","aliases":["lift","elevator","elevators","lift lobby","लिफ्ट","लिफ़्ट","लिफ्ट लॉबी"],"evidence":"Walkthrough","note":"Inside landing beside stair B. Confirm availability and clearances before relying on the lift."},"wcw3":{"id":"wcw3","floor":3,"name":"Women’s washroom","hindi":"महिला शौचालय","category":"Facility","label":"WC • W","left":0,"right":53,"x":27,"side":"N","aliases":["womens washroom","ladies washroom","female washroom","girls washroom","mahila washroom","महिला शौचालय","लेडीज वाशरूम","female toilet","women washroom","ladies toilet","girls toilet","महिला वॉशरूम","women loo","women toilet","women restroom","women bathroom","women wash room","women rest room","women wc","womens loo","womens toilet","womens restroom","womens bathroom","womens wash room","womens rest room","womens wc","woman loo","woman toilet","woman washroom","woman restroom","woman bathroom","woman wash room","woman rest room","woman wc","ladies loo","ladies restroom","ladies bathroom","ladies wash room","ladies rest room","ladies wc","lady loo","lady toilet","lady washroom","lady restroom","lady bathroom","lady wash room","lady rest room","lady wc","female loo","female restroom","female bathroom","female wash room","female rest room","female wc","girls loo","girls restroom","girls bathroom","girls wash room","girls rest room","girls wc","girl loo","girl toilet","girl washroom","girl restroom","girl bathroom","girl wash room","girl rest room","girl wc","women s loo","ladies room","महिला टॉयलेट","लेडीज टॉयलेट","लड़कियों का शौचालय"],"evidence":"Walkthrough","note":""},"hpc":{"id":"hpc","floor":3,"name":"HPC Lab","hindi":"एच पी सी लैब","category":"Laboratory","label":"HPC Lab","left":603,"right":774,"x":686,"side":"S","aliases":["hpc","h p c","h p c lab","high performance computing lab","high performance computing","एचपीसी","एच पी सी","एचपीसी लैब"],"evidence":"Walkthrough","note":"Opposite stair B."},"code":{"id":"code","floor":3,"name":"CODE Lab","hindi":"कोड लैब","category":"Laboratory","label":"CODE Lab","left":774,"right":1200,"x":960,"side":"S","aliases":["code","c o d e","c o d e lab","codelab","coding lab","कोड","कोड लैब","कोड लेब"],"evidence":"Walkthrough + F3-video","note":"To the right of HPC Lab on this diagram. Connected to the faculty wing."},"wing":{"id":"wing","floor":3,"name":"Faculty wing","hindi":"शिक्षक कक्ष","category":"Office","label":"Faculty wing","left":722,"right":1200,"x":960,"side":"N","aliases":["office wing","faculty offices","faculty wing","ऑफिस विंग","फैकल्टी विंग"],"evidence":"Walkthrough + F3-video","note":"Shared entrance connected to CODE Lab."},"mausam":{"id":"mausam","floor":3,"name":"Mausam Chouksey","hindi":"मौसम चौकसे","category":"Cabin","label":"Mausam Chouksey","left":722,"right":1200,"x":960,"side":"N","aliases":["Mausam Chouksey","मौसम चौकसे","mausam","mausam choukse","mausam chouksey"],"evidence":"F3-video","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"pritha":{"id":"pritha","floor":3,"name":"Pritha Singh Kushwah","hindi":"पृथा सिंह कुशवाह","category":"Cabin","label":"Pritha Singh Kushwah","left":722,"right":1200,"x":960,"side":"N","aliases":["Pritha Singh Kushwah","पृथा सिंह कुशवाह","pritha","pritha kushwah","pritha singh","pritha singh kushwaha"],"evidence":"F3-video","note":"Route ends at the cabin group. Check the nameplate for the exact door."},"namita":{"id":"namita","floor":3,"name":"Namita Arya","hindi":"नमिता आर्य","category":"Cabin","label":"Namita Arya","left":722,"right":1200,"x":960,"side":"N","aliases":["Namita Arya","नमिता आर्य","namita","namita arya"],"evidence":"F3-video","note":"Route ends at the cabin group. Check the nameplate for the exact door."}},"nodes":{"entry":{"id":"entry","floor":0,"x":500,"y":279},"wcw0":{"id":"wcw0","floor":0,"x":27,"y":114},"wcm0":{"id":"wcm0","floor":0,"x":81,"y":114},"sa0":{"id":"sa0","floor":0,"x":145,"y":114},"sb0":{"id":"sb0","floor":0,"x":686,"y":114},"m004":{"id":"m004","floor":0,"x":394,"y":114},"m001":{"id":"m001","floor":0,"x":793,"y":114},"m005":{"id":"m005","floor":0,"x":159,"y":186},"m003":{"id":"m003","floor":0,"x":205,"y":186},"m002":{"id":"m002","floor":0,"x":590,"y":186},"m007":{"id":"m007","floor":0,"x":790,"y":186},"lift0":{"id":"lift0","floor":0,"x":608,"y":114},"h0_27":{"id":"h0_27","floor":0,"x":27,"y":150},"h0_81":{"id":"h0_81","floor":0,"x":81,"y":150},"h0_145":{"id":"h0_145","floor":0,"x":145,"y":150},"h0_159":{"id":"h0_159","floor":0,"x":159,"y":150},"h0_205":{"id":"h0_205","floor":0,"x":205,"y":150},"h0_394":{"id":"h0_394","floor":0,"x":394,"y":150},"h0_500":{"id":"h0_500","floor":0,"x":500,"y":150},"h0_590":{"id":"h0_590","floor":0,"x":590,"y":150},"h0_608":{"id":"h0_608","floor":0,"x":608,"y":150},"h0_686":{"id":"h0_686","floor":0,"x":686,"y":150},"h0_790":{"id":"h0_790","floor":0,"x":790,"y":150},"h0_793":{"id":"h0_793","floor":0,"x":793,"y":150},"wcw1":{"id":"wcw1","floor":1,"x":27,"y":114},"wcm1":{"id":"wcm1","floor":1,"x":81,"y":114},"sa1":{"id":"sa1","floor":1,"x":145,"y":114},"sb1":{"id":"sb1","floor":1,"x":686,"y":114},"m104":{"id":"m104","floor":1,"x":394,"y":114},"m101":{"id":"m101","floor":1,"x":793,"y":114},"m105":{"id":"m105","floor":1,"x":159,"y":186},"m103":{"id":"m103","floor":1,"x":205,"y":186},"m102":{"id":"m102","floor":1,"x":590,"y":186},"lift1":{"id":"lift1","floor":1,"x":608,"y":114},"shubha":{"id":"shubha","floor":1,"x":990,"y":114},"hardev":{"id":"hardev","floor":1,"x":990,"y":114},"archana":{"id":"archana","floor":1,"x":830,"y":186},"prema":{"id":"prema","floor":1,"x":830,"y":186},"dixit":{"id":"dixit","floor":1,"x":830,"y":186},"neeraj":{"id":"neeraj","floor":1,"x":1030,"y":186},"tej":{"id":"tej","floor":1,"x":1030,"y":186},"bhagat":{"id":"bhagat","floor":1,"x":1030,"y":186},"pawan":{"id":"pawan","floor":1,"x":1030,"y":186},"h1_27":{"id":"h1_27","floor":1,"x":27,"y":150},"h1_81":{"id":"h1_81","floor":1,"x":81,"y":150},"h1_145":{"id":"h1_145","floor":1,"x":145,"y":150},"h1_159":{"id":"h1_159","floor":1,"x":159,"y":150},"h1_205":{"id":"h1_205","floor":1,"x":205,"y":150},"h1_394":{"id":"h1_394","floor":1,"x":394,"y":150},"h1_590":{"id":"h1_590","floor":1,"x":590,"y":150},"h1_608":{"id":"h1_608","floor":1,"x":608,"y":150},"h1_686":{"id":"h1_686","floor":1,"x":686,"y":150},"h1_793":{"id":"h1_793","floor":1,"x":793,"y":150},"h1_830":{"id":"h1_830","floor":1,"x":830,"y":150},"h1_990":{"id":"h1_990","floor":1,"x":990,"y":150},"h1_1030":{"id":"h1_1030","floor":1,"x":1030,"y":150},"wcw2":{"id":"wcw2","floor":2,"x":27,"y":114},"wcm2":{"id":"wcm2","floor":2,"x":81,"y":114},"sa2":{"id":"sa2","floor":2,"x":145,"y":114},"sb2":{"id":"sb2","floor":2,"x":686,"y":114},"m204":{"id":"m204","floor":2,"x":394,"y":114},"m201":{"id":"m201","floor":2,"x":793,"y":114},"m205":{"id":"m205","floor":2,"x":159,"y":186},"m203":{"id":"m203","floor":2,"x":205,"y":186},"m202":{"id":"m202","floor":2,"x":590,"y":186},"pvc":{"id":"pvc","floor":2,"x":540,"y":186},"cst":{"id":"cst","floor":2,"x":798,"y":186},"lift2":{"id":"lift2","floor":2,"x":608,"y":114},"atul":{"id":"atul","floor":2,"x":496,"y":114},"priyanka":{"id":"priyanka","floor":2,"x":496,"y":114},"ramnaresh":{"id":"ramnaresh","floor":2,"x":980,"y":114},"tejaswita":{"id":"tejaswita","floor":2,"x":980,"y":114},"vibha":{"id":"vibha","floor":2,"x":980,"y":114},"sumit":{"id":"sumit","floor":2,"x":1000,"y":186},"sunil":{"id":"sunil","floor":2,"x":1000,"y":186},"nandkishor":{"id":"nandkishor","floor":2,"x":1000,"y":186},"h2_27":{"id":"h2_27","floor":2,"x":27,"y":150},"h2_81":{"id":"h2_81","floor":2,"x":81,"y":150},"h2_145":{"id":"h2_145","floor":2,"x":145,"y":150},"h2_159":{"id":"h2_159","floor":2,"x":159,"y":150},"h2_205":{"id":"h2_205","floor":2,"x":205,"y":150},"h2_394":{"id":"h2_394","floor":2,"x":394,"y":150},"h2_496":{"id":"h2_496","floor":2,"x":496,"y":150},"h2_540":{"id":"h2_540","floor":2,"x":540,"y":150},"h2_590":{"id":"h2_590","floor":2,"x":590,"y":150},"h2_608":{"id":"h2_608","floor":2,"x":608,"y":150},"h2_686":{"id":"h2_686","floor":2,"x":686,"y":150},"h2_793":{"id":"h2_793","floor":2,"x":793,"y":150},"h2_798":{"id":"h2_798","floor":2,"x":798,"y":150},"h2_980":{"id":"h2_980","floor":2,"x":980,"y":150},"h2_1000":{"id":"h2_1000","floor":2,"x":1000,"y":150},"wcm3":{"id":"wcm3","floor":3,"x":81,"y":114},"sa3":{"id":"sa3","floor":3,"x":145,"y":114},"sb3":{"id":"sb3","floor":3,"x":686,"y":114},"m302":{"id":"m302","floor":3,"x":292,"y":114},"m301":{"id":"m301","floor":3,"x":292,"y":186},"vc":{"id":"vc","floor":3,"x":505,"y":114},"lift3":{"id":"lift3","floor":3,"x":608,"y":114},"wcw3":{"id":"wcw3","floor":3,"x":27,"y":114},"hpc":{"id":"hpc","floor":3,"x":686,"y":186},"code":{"id":"code","floor":3,"x":960,"y":186},"wing":{"id":"wing","floor":3,"x":960,"y":114},"mausam":{"id":"mausam","floor":3,"x":960,"y":114},"pritha":{"id":"pritha","floor":3,"x":960,"y":114},"namita":{"id":"namita","floor":3,"x":960,"y":114},"h3_27":{"id":"h3_27","floor":3,"x":27,"y":150},"h3_81":{"id":"h3_81","floor":3,"x":81,"y":150},"h3_145":{"id":"h3_145","floor":3,"x":145,"y":150},"h3_292":{"id":"h3_292","floor":3,"x":292,"y":150},"h3_505":{"id":"h3_505","floor":3,"x":505,"y":150},"h3_608":{"id":"h3_608","floor":3,"x":608,"y":150},"h3_686":{"id":"h3_686","floor":3,"x":686,"y":150},"h3_960":{"id":"h3_960","floor":3,"x":960,"y":150},"h0_894":{"id":"h0_894","floor":0,"x":894,"y":150},"abhisheksharma":{"id":"abhisheksharma","floor":0,"x":894,"y":150},"dhananjay":{"id":"dhananjay","floor":0,"x":894,"y":150},"soumyajit":{"id":"soumyajit","floor":0,"x":894,"y":150},"murli":{"id":"murli","floor":0,"x":894,"y":150},"rupam":{"id":"rupam","floor":0,"x":894,"y":150},"nookla":{"id":"nookla","floor":0,"x":894,"y":150},"aftab":{"id":"aftab","floor":0,"x":894,"y":150},"kaushal":{"id":"kaushal","floor":0,"x":894,"y":150}},"paths":[{"a":"h0_500","b":"entry","cost":129.0,"kind":"walk","open":true,"evidence":"G-plan + G-video"},{"a":"h0_27","b":"wcw0","cost":36.0,"kind":"walk","open":true,"evidence":"G-plan"},{"a":"h0_81","b":"wcm0","cost":36.0,"kind":"walk","open":true,"evidence":"G-plan"},{"a":"h0_145","b":"sa0","cost":36.0,"kind":"walk","open":true,"evidence":"G-plan"},{"a":"h0_686","b":"sb0","cost":36.0,"kind":"walk","open":true,"evidence":"G-plan"},{"a":"h0_394","b":"m004","cost":36.0,"kind":"walk","open":true,"evidence":"G-plan"},{"a":"h0_793","b":"m001","cost":36.0,"kind":"walk","open":true,"evidence":"G-plan"},{"a":"h0_159","b":"m005","cost":36.0,"kind":"walk","open":true,"evidence":"G-plan"},{"a":"h0_205","b":"m003","cost":36.0,"kind":"walk","open":true,"evidence":"G-plan"},{"a":"h0_590","b":"m002","cost":36.0,"kind":"walk","open":true,"evidence":"G-plan"},{"a":"h0_790","b":"m007","cost":36.0,"kind":"walk","open":true,"evidence":"G-plan"},{"a":"h0_608","b":"lift0","cost":36.0,"kind":"walk","open":true,"evidence":"Walkthrough"},{"a":"h0_27","b":"h0_81","cost":54.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h0_81","b":"h0_145","cost":64.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h0_145","b":"h0_159","cost":14.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h0_159","b":"h0_205","cost":46.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h0_205","b":"h0_394","cost":189.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h0_394","b":"h0_500","cost":106.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h0_500","b":"h0_590","cost":90.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h0_590","b":"h0_608","cost":18.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h0_608","b":"h0_686","cost":78.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h0_686","b":"h0_790","cost":104.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h0_790","b":"h0_793","cost":3.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h1_27","b":"wcw1","cost":36.0,"kind":"walk","open":true,"evidence":"F1-plan"},{"a":"h1_81","b":"wcm1","cost":36.0,"kind":"walk","open":true,"evidence":"F1-plan"},{"a":"h1_145","b":"sa1","cost":36.0,"kind":"walk","open":true,"evidence":"F1-plan"},{"a":"h1_686","b":"sb1","cost":36.0,"kind":"walk","open":true,"evidence":"F1-plan"},{"a":"h1_394","b":"m104","cost":36.0,"kind":"walk","open":true,"evidence":"F1-plan + F1-video"},{"a":"h1_793","b":"m101","cost":36.0,"kind":"walk","open":true,"evidence":"F1-plan"},{"a":"h1_159","b":"m105","cost":36.0,"kind":"walk","open":true,"evidence":"F1-plan"},{"a":"h1_205","b":"m103","cost":36.0,"kind":"walk","open":true,"evidence":"F1-plan"},{"a":"h1_590","b":"m102","cost":36.0,"kind":"walk","open":true,"evidence":"F1-plan"},{"a":"h1_608","b":"lift1","cost":36.0,"kind":"walk","open":true,"evidence":"Walkthrough"},{"a":"h1_990","b":"shubha","cost":36.0,"kind":"walk","open":true,"evidence":"F1-plan"},{"a":"shubha","b":"hardev","cost":1.0,"kind":"walk","open":true,"evidence":"Shared cabin group"},{"a":"h1_830","b":"archana","cost":36.0,"kind":"walk","open":true,"evidence":"F1-plan"},{"a":"archana","b":"prema","cost":1.0,"kind":"walk","open":true,"evidence":"Shared cabin group"},{"a":"archana","b":"dixit","cost":1.0,"kind":"walk","open":true,"evidence":"Shared cabin group"},{"a":"h1_1030","b":"neeraj","cost":36.0,"kind":"walk","open":true,"evidence":"F1-plan"},{"a":"neeraj","b":"tej","cost":1.0,"kind":"walk","open":true,"evidence":"Shared cabin group"},{"a":"neeraj","b":"bhagat","cost":1.0,"kind":"walk","open":true,"evidence":"Shared cabin group"},{"a":"neeraj","b":"pawan","cost":1.0,"kind":"walk","open":true,"evidence":"Shared cabin group"},{"a":"h1_27","b":"h1_81","cost":54.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h1_81","b":"h1_145","cost":64.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h1_145","b":"h1_159","cost":14.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h1_159","b":"h1_205","cost":46.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h1_205","b":"h1_394","cost":189.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h1_394","b":"h1_590","cost":196.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h1_590","b":"h1_608","cost":18.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h1_608","b":"h1_686","cost":78.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h1_686","b":"h1_793","cost":107.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h1_793","b":"h1_830","cost":37.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h1_830","b":"h1_990","cost":160.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h1_990","b":"h1_1030","cost":40.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"sa0","b":"sa1","cost":175.0,"kind":"stairs","open":true,"evidence":"Assumed stair pairing"},{"a":"sb0","b":"sb1","cost":175.0,"kind":"stairs","open":true,"evidence":"Assumed stair pairing"},{"a":"lift0","b":"lift1","cost":140.0,"kind":"lift","open":true,"evidence":"Walkthrough"},{"a":"h2_27","b":"wcw2","cost":36.0,"kind":"walk","open":true,"evidence":"F2-plan"},{"a":"h2_81","b":"wcm2","cost":36.0,"kind":"walk","open":true,"evidence":"F2-plan"},{"a":"h2_145","b":"sa2","cost":36.0,"kind":"walk","open":true,"evidence":"F2-plan"},{"a":"h2_686","b":"sb2","cost":36.0,"kind":"walk","open":true,"evidence":"F2-plan"},{"a":"h2_394","b":"m204","cost":36.0,"kind":"walk","open":true,"evidence":"F2-plan"},{"a":"h2_793","b":"m201","cost":36.0,"kind":"walk","open":true,"evidence":"F2-plan"},{"a":"h2_159","b":"m205","cost":36.0,"kind":"walk","open":true,"evidence":"F2-plan"},{"a":"h2_205","b":"m203","cost":36.0,"kind":"walk","open":true,"evidence":"F2-plan"},{"a":"h2_590","b":"m202","cost":36.0,"kind":"walk","open":true,"evidence":"F2-plan"},{"a":"h2_540","b":"pvc","cost":36.0,"kind":"walk","open":true,"evidence":"F2-plan"},{"a":"h2_798","b":"cst","cost":36.0,"kind":"walk","open":true,"evidence":"F2-plan + F2-video"},{"a":"h2_608","b":"lift2","cost":36.0,"kind":"walk","open":true,"evidence":"Walkthrough"},{"a":"h2_496","b":"atul","cost":36.0,"kind":"walk","open":true,"evidence":"F2-plan"},{"a":"atul","b":"priyanka","cost":1.0,"kind":"walk","open":true,"evidence":"Shared cabin group"},{"a":"h2_980","b":"ramnaresh","cost":36.0,"kind":"walk","open":true,"evidence":"F2-plan"},{"a":"ramnaresh","b":"tejaswita","cost":1.0,"kind":"walk","open":true,"evidence":"Shared cabin group"},{"a":"ramnaresh","b":"vibha","cost":1.0,"kind":"walk","open":true,"evidence":"Shared cabin group"},{"a":"h2_1000","b":"sumit","cost":36.0,"kind":"walk","open":true,"evidence":"F2-plan"},{"a":"sumit","b":"sunil","cost":1.0,"kind":"walk","open":true,"evidence":"Shared cabin group"},{"a":"sumit","b":"nandkishor","cost":1.0,"kind":"walk","open":true,"evidence":"Shared cabin group"},{"a":"h2_27","b":"h2_81","cost":54.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h2_81","b":"h2_145","cost":64.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h2_145","b":"h2_159","cost":14.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h2_159","b":"h2_205","cost":46.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h2_205","b":"h2_394","cost":189.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h2_394","b":"h2_496","cost":102.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h2_496","b":"h2_540","cost":44.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h2_540","b":"h2_590","cost":50.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h2_590","b":"h2_608","cost":18.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h2_608","b":"h2_686","cost":78.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h2_686","b":"h2_793","cost":107.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h2_793","b":"h2_798","cost":5.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h2_798","b":"h2_980","cost":182.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h2_980","b":"h2_1000","cost":20.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"sa1","b":"sa2","cost":175.0,"kind":"stairs","open":true,"evidence":"Assumed stair pairing"},{"a":"sb1","b":"sb2","cost":175.0,"kind":"stairs","open":true,"evidence":"Assumed stair pairing"},{"a":"lift1","b":"lift2","cost":140.0,"kind":"lift","open":true,"evidence":"Walkthrough"},{"a":"h3_81","b":"wcm3","cost":36.0,"kind":"walk","open":true,"evidence":"F3-video"},{"a":"h3_145","b":"sa3","cost":36.0,"kind":"walk","open":true,"evidence":"F3-video"},{"a":"h3_686","b":"sb3","cost":36.0,"kind":"walk","open":true,"evidence":"F3-video"},{"a":"h3_292","b":"m302","cost":36.0,"kind":"walk","open":true,"evidence":"F3-video"},{"a":"h3_292","b":"m301","cost":36.0,"kind":"walk","open":true,"evidence":"F3-video"},{"a":"h3_505","b":"vc","cost":36.0,"kind":"walk","open":true,"evidence":"F3-video + Walkthrough"},{"a":"h3_608","b":"lift3","cost":36.0,"kind":"walk","open":true,"evidence":"Walkthrough"},{"a":"h3_27","b":"wcw3","cost":36.0,"kind":"walk","open":true,"evidence":"Walkthrough"},{"a":"h3_686","b":"hpc","cost":36.0,"kind":"walk","open":true,"evidence":"Walkthrough"},{"a":"h3_960","b":"code","cost":36.0,"kind":"walk","open":true,"evidence":"Walkthrough - CODE / faculty passage"},{"a":"h3_960","b":"wing","cost":36.0,"kind":"walk","open":true,"evidence":"Walkthrough - CODE / faculty passage"},{"a":"wing","b":"mausam","cost":1.0,"kind":"walk","open":true,"evidence":"Shared cabin group"},{"a":"wing","b":"pritha","cost":1.0,"kind":"walk","open":true,"evidence":"Shared cabin group"},{"a":"wing","b":"namita","cost":1.0,"kind":"walk","open":true,"evidence":"Shared cabin group"},{"a":"h3_27","b":"h3_81","cost":54.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h3_81","b":"h3_145","cost":64.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h3_145","b":"h3_292","cost":147.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h3_292","b":"h3_505","cost":213.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h3_505","b":"h3_608","cost":103.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h3_608","b":"h3_686","cost":78.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"h3_686","b":"h3_960","cost":274.0,"kind":"walk","open":true,"evidence":"schematic"},{"a":"sa2","b":"sa3","cost":175.0,"kind":"stairs","open":true,"evidence":"Assumed stair pairing"},{"a":"sb2","b":"sb3","cost":175.0,"kind":"stairs","open":true,"evidence":"Assumed stair pairing"},{"a":"lift2","b":"lift3","cost":140.0,"kind":"lift","open":true,"evidence":"Walkthrough"},{"a":"h0_793","b":"h0_894","cost":101.0,"kind":"walk","open":true,"evidence":"Faculty group approach"},{"a":"h0_894","b":"abhisheksharma","cost":1.0,"kind":"walk","open":true,"evidence":"Shared wing entrance"},{"a":"h0_894","b":"dhananjay","cost":1.0,"kind":"walk","open":true,"evidence":"Shared wing entrance"},{"a":"h0_894","b":"soumyajit","cost":1.0,"kind":"walk","open":true,"evidence":"Shared wing entrance"},{"a":"h0_894","b":"murli","cost":1.0,"kind":"walk","open":true,"evidence":"Shared wing entrance"},{"a":"h0_894","b":"rupam","cost":1.0,"kind":"walk","open":true,"evidence":"Shared wing entrance"},{"a":"h0_894","b":"nookla","cost":1.0,"kind":"walk","open":true,"evidence":"Shared wing entrance"},{"a":"h0_894","b":"aftab","cost":1.0,"kind":"walk","open":true,"evidence":"Shared wing entrance"},{"a":"h0_894","b":"kaushal","cost":1.0,"kind":"walk","open":true,"evidence":"Shared wing entrance"}],"context":[{"floor":"0","left":"425","right":"565","side":"N","label":"Lobby"},{"floor":"1","left":"425","right":"565","side":"N","label":"Atrium"},{"floor":"1","left":"425","right":"570","side":"S","label":"Atrium"},{"floor":"3","left":"0","right":"182","side":"S","label":"Unsurveyed"},{"floor":"3","left":"414","right":"603","side":"S","label":"Unsurveyed"}],"model":{"back":{"a":-5.4889377,"aage":-5.4889377,"abhi":-5.4889377,"again":-5.4889377,"agla":-5.4889377,"ahead":-5.4889377,"all":-5.4889377,"am":-5.4889377,"and":-5.4889377,"are":-5.4889377,"ask":-5.4889377,"at":-5.4889377,"available":-5.4889377,"avoid":-5.4889377,"back":-4.3903254,"band":-5.4889377,"batao":-5.4889377,"bathroom":-5.4889377,"be":-5.4889377,"bina":-5.4889377,"block":-5.4889377,"bolo":-5.4889377,"bolu":-5.4889377,"boys":-5.4889377,"building":-5.4889377,"cabin":-5.4889377,"can":-5.4889377,"cancel":-5.4889377,"chalo":-4.7957905,"chup":-5.4889377,"code":-5.4889377,"continue":-5.4889377,"dikhao":-5.4889377,"directions":-5.4889377,"directory":-5.4889377,"do":-5.4889377,"dobara":-5.4889377,"does":-5.4889377,"exactly":-5.4889377,"faculty":-5.4889377,"find":-5.4889377,"fir":-5.4889377,"floor":-5.4889377,"from":-5.4889377,"front":-5.4889377,"gents":-5.4889377,"get":-5.4889377,"give":-5.4889377,"go":-4.7957905,"guide":-5.4889377,"hai":-5.4889377,"help":-5.4889377,"here":-5.4889377,"how":-5.4889377,"hpc":-5.4889377,"hu":-5.4889377,"hun":-5.4889377,"i":-5.4889377,"im":-5.4889377,"in":-5.4889377,"instruction":-4.7957905,"is":-5.4889377,"it":-5.4889377,"jaana":-5.4889377,"jana":-5.4889377,"jaun":-5.4889377,"kadam":-5.4889377,"kaha":-5.4889377,"kahan":-5.4889377,"kaise":-5.4889377,"karo":-5.4889377,"kaun":-5.4889377,"ke":-5.4889377,"khada":-5.4889377,"kidhar":-5.4889377,"kya":-5.4889377,"lab":-5.4889377,"ladies":-5.4889377,"lift":-5.4889377,"list":-5.4889377,"locate":-5.4889377,"location":-5.4889377,"loo":-5.4889377,"madad":-5.4889377,"manzil":-5.4889377,"me":-5.4889377,"men":-5.4889377,"mens":-5.4889377,"milega":-5.4889377,"more":-5.4889377,"mujhe":-5.4889377,"mute":-5.4889377,"narration":-5.4889377,"navigate":-5.4889377,"near":-5.4889377,"nearest":-5.4889377,"need":-5.4889377,"next":-5.4889377,"of":-5.4889377,"office":-5.4889377,"on":-5.4889377,"one":-5.4889377,"options":-5.4889377,"outside":-5.4889377,"paas":-5.4889377,"pahunchu":-5.4889377,"par":-5.4889377,"path":-5.4889377,"pause":-5.4889377,"peeche":-4.7957905,"phir":-5.4889377,"pichla":-4.3903254,"places":-5.4889377,"please":-5.4889377,"previous":-4.1026434,"quiet":-5.4889377,"raasta":-5.4889377,"rasta":-5.4889377,"reach":-5.4889377,"read":-5.4889377,"reading":-5.4889377,"repeat":-5.4889377,"replay":-5.4889377,"restroom":-5.4889377,"room":-5.4889377,"rooms":-5.4889377,"route":-5.4889377,"ruko":-5.4889377,"s":-5.4889377,"samne":-5.4889377,"sare":-5.4889377,"say":-5.4889377,"se":-5.4889377,"seedhi":-5.4889377,"shortest":-5.4889377,"show":-5.4889377,"si":-5.4889377,"silence":-5.4889377,"speaking":-5.4889377,"stairs":-5.4889377,"standing":-5.4889377,"step":-4.3903254,"steps":-5.4889377,"stop":-5.4889377,"sunao":-5.4889377,"tak":-5.4889377,"take":-5.4889377,"tell":-5.4889377,"that":-5.4889377,"the":-5.4889377,"there":-5.4889377,"this":-5.4889377,"time":-5.4889377,"to":-5.4889377,"toilet":-5.4889377,"two":-5.4889377,"walk":-5.4889377,"want":-5.4889377,"washroom":-5.4889377,"way":-5.4889377,"what":-5.4889377,"where":-5.4889377,"which":-5.4889377,"whole":-5.4889377,"work":-5.4889377,"yahan":-5.4889377,"you":-5.4889377,"अगला":-5.4889377,"आगे":-5.4889377,"कदम":-4.7957905,"करो":-5.4889377,"कहाँ":-5.4889377,"कहां":-5.4889377,"का":-5.4889377,"किधर":-5.4889377,"किस":-5.4889377,"के":-5.4889377,"कैसे":-5.4889377,"क्या":-5.4889377,"खड़ा":-5.4889377,"चुप":-5.4889377,"जाऊं":-5.4889377,"जाओ":-4.7957905,"जाना":-5.4889377,"जेंट्स":-5.4889377,"टॉयलेट":-5.4889377,"तक":-5.4889377,"दिखाओ":-5.4889377,"दूसरा":-5.4889377,"दोबारा":-5.4889377,"दोहराओ":-5.4889377,"निर्देश":-5.4889377,"पर":-5.4889377,"पहुँचूँ":-5.4889377,"पास":-5.4889377,"पिछला":-4.7957905,"पीछे":-4.7957905,"फिर":-5.4889377,"बताओ":-5.4889377,"बस":-5.4889377,"बिना":-5.4889377,"बोलूं":-5.4889377,"बोलो":-5.4889377,"मंजिल":-5.4889377,"मदद":-5.4889377,"मिलेगा":-5.4889377,"मुझे":-5.4889377,"मैं":-5.4889377,"यहाँ":-5.4889377,"रास्ता":-5.4889377,"रुको":-5.4889377,"लड़कियों":-5.4889377,"लिफ्ट":-5.4889377,"वहाँ":-5.4889377,"वापस":-4.7957905,"वॉशरूम":-5.4889377,"सभी":-5.4889377,"सामने":-5.4889377,"सीढ़ी":-5.4889377,"सुनाओ":-5.4889377,"से":-5.4889377,"हूँ":-5.4889377,"है":-5.4889377,"हो":-5.4889377},"help":{"a":-5.5683445,"aage":-5.5683445,"abhi":-5.5683445,"again":-5.5683445,"agla":-5.5683445,"ahead":-5.5683445,"all":-5.5683445,"am":-5.5683445,"and":-5.5683445,"are":-4.8751973,"ask":-4.8751973,"at":-5.5683445,"available":-4.8751973,"avoid":-5.5683445,"back":-5.5683445,"band":-5.5683445,"batao":-5.5683445,"bathroom":-5.5683445,"be":-5.5683445,"bina":-5.5683445,"block":-5.5683445,"bolo":-5.5683445,"bolu":-4.8751973,"boys":-5.5683445,"building":-5.5683445,"cabin":-5.5683445,"can":-4.4697322,"cancel":-5.5683445,"chalo":-5.5683445,"chup":-5.5683445,"code":-5.5683445,"continue":-5.5683445,"dikhao":-5.5683445,"directions":-5.5683445,"directory":-4.8751973,"do":-4.8751973,"dobara":-5.5683445,"does":-4.8751973,"exactly":-5.5683445,"faculty":-5.5683445,"find":-5.5683445,"fir":-5.5683445,"floor":-5.5683445,"from":-5.5683445,"front":-5.5683445,"gents":-5.5683445,"get":-5.5683445,"give":-5.5683445,"go":-5.5683445,"guide":-5.5683445,"hai":-5.5683445,"help":-4.1820501,"here":-5.5683445,"how":-4.8751973,"hpc":-5.5683445,"hu":-5.5683445,"hun":-5.5683445,"i":-4.8751973,"im":-5.5683445,"in":-5.5683445,"instruction":-5.5683445,"is":-5.5683445,"it":-5.5683445,"jaana":-5.5683445,"jana":-5.5683445,"jaun":-5.5683445,"kadam":-5.5683445,"kaha":-5.5683445,"kahan":-5.5683445,"kaise":-5.5683445,"karo":-4.8751973,"kaun":-5.5683445,"ke":-5.5683445,"khada":-5.5683445,"kidhar":-5.5683445,"kya":-4.8751973,"lab":-5.5683445,"ladies":-5.5683445,"lift":-5.5683445,"list":-4.8751973,"locate":-5.5683445,"location":-5.5683445,"loo":-5.5683445,"madad":-4.8751973,"manzil":-5.5683445,"me":-4.4697322,"men":-5.5683445,"mens":-5.5683445,"milega":-5.5683445,"more":-5.5683445,"mujhe":-5.5683445,"mute":-5.5683445,"narration":-5.5683445,"navigate":-5.5683445,"near":-5.5683445,"nearest":-5.5683445,"need":-5.5683445,"next":-5.5683445,"of":-5.5683445,"office":-5.5683445,"on":-5.5683445,"one":-5.5683445,"options":-4.8751973,"outside":-5.5683445,"paas":-5.5683445,"pahunchu":-5.5683445,"par":-5.5683445,"path":-5.5683445,"pause":-5.5683445,"peeche":-5.5683445,"phir":-5.5683445,"pichla":-5.5683445,"places":-4.8751973,"please":-4.4697322,"previous":-5.5683445,"quiet":-5.5683445,"raasta":-5.5683445,"rasta":-5.5683445,"reach":-5.5683445,"read":-5.5683445,"reading":-5.5683445,"repeat":-5.5683445,"replay":-5.5683445,"restroom":-5.5683445,"room":-5.5683445,"rooms":-4.8751973,"route":-5.5683445,"ruko":-5.5683445,"s":-5.5683445,"samne":-5.5683445,"sare":-5.5683445,"say":-5.5683445,"se":-5.5683445,"seedhi":-5.5683445,"shortest":-5.5683445,"show":-4.4697322,"si":-5.5683445,"silence":-5.5683445,"speaking":-5.5683445,"stairs":-5.5683445,"standing":-5.5683445,"step":-5.5683445,"steps":-5.5683445,"stop":-5.5683445,"sunao":-5.5683445,"tak":-5.5683445,"take":-5.5683445,"tell":-5.5683445,"that":-5.5683445,"the":-4.8751973,"there":-5.5683445,"this":-4.8751973,"time":-5.5683445,"to":-5.5683445,"toilet":-5.5683445,"two":-5.5683445,"walk":-5.5683445,"want":-5.5683445,"washroom":-5.5683445,"way":-5.5683445,"what":-4.4697322,"where":-5.5683445,"which":-4.8751973,"whole":-5.5683445,"work":-4.8751973,"yahan":-5.5683445,"you":-4.8751973,"अगला":-5.5683445,"आगे":-5.5683445,"कदम":-5.5683445,"करो":-4.8751973,"कहाँ":-5.5683445,"कहां":-5.5683445,"का":-5.5683445,"किधर":-5.5683445,"किस":-5.5683445,"के":-5.5683445,"कैसे":-5.5683445,"क्या":-4.8751973,"खड़ा":-5.5683445,"चुप":-5.5683445,"जाऊं":-5.5683445,"जाओ":-5.5683445,"जाना":-5.5683445,"जेंट्स":-5.5683445,"टॉयलेट":-5.5683445,"तक":-5.5683445,"दिखाओ":-5.5683445,"दूसरा":-5.5683445,"दोबारा":-5.5683445,"दोहराओ":-5.5683445,"निर्देश":-5.5683445,"पर":-5.5683445,"पहुँचूँ":-5.5683445,"पास":-5.5683445,"पिछला":-5.5683445,"पीछे":-5.5683445,"फिर":-5.5683445,"बताओ":-5.5683445,"बस":-5.5683445,"बिना":-5.5683445,"बोलूं":-4.8751973,"बोलो":-5.5683445,"मंजिल":-5.5683445,"मदद":-4.8751973,"मिलेगा":-5.5683445,"मुझे":-5.5683445,"मैं":-5.5683445,"यहाँ":-5.5683445,"रास्ता":-5.5683445,"रुको":-5.5683445,"लड़कियों":-5.5683445,"लिफ्ट":-5.5683445,"वहाँ":-5.5683445,"वापस":-5.5683445,"वॉशरूम":-5.5683445,"सभी":-5.5683445,"सामने":-5.5683445,"सीढ़ी":-5.5683445,"सुनाओ":-5.5683445,"से":-5.5683445,"हूँ":-5.5683445,"है":-5.5683445,"हो":-5.5683445},"locate":{"a":-5.7462032,"aage":-5.7462032,"abhi":-5.7462032,"again":-5.7462032,"agla":-5.7462032,"ahead":-5.7462032,"all":-5.7462032,"am":-5.7462032,"and":-5.7462032,"are":-5.7462032,"ask":-5.7462032,"at":-5.7462032,"available":-5.7462032,"avoid":-5.7462032,"back":-5.7462032,"band":-5.7462032,"batao":-5.7462032,"bathroom":-5.053056,"be":-5.7462032,"bina":-5.7462032,"block":-5.053056,"bolo":-5.7462032,"bolu":-5.7462032,"boys":-5.053056,"building":-5.053056,"cabin":-5.053056,"can":-5.053056,"cancel":-5.7462032,"chalo":-5.7462032,"chup":-5.7462032,"code":-5.7462032,"continue":-5.7462032,"dikhao":-5.7462032,"directions":-5.7462032,"directory":-5.7462032,"do":-5.7462032,"dobara":-5.7462032,"does":-5.7462032,"exactly":-5.053056,"faculty":-5.7462032,"find":-5.053056,"fir":-5.7462032,"floor":-4.6475909,"from":-5.7462032,"front":-5.7462032,"gents":-5.053056,"get":-5.7462032,"give":-5.7462032,"go":-5.7462032,"guide":-5.7462032,"hai":-3.9544437,"help":-5.7462032,"here":-5.7462032,"how":-5.7462032,"hpc":-5.7462032,"hu":-5.7462032,"hun":-5.7462032,"i":-5.053056,"im":-5.7462032,"in":-5.7462032,"instruction":-5.7462032,"is":-3.6667616,"it":-5.053056,"jaana":-5.7462032,"jana":-5.7462032,"jaun":-5.7462032,"kadam":-5.7462032,"kaha":-4.6475909,"kahan":-5.053056,"kaise":-5.7462032,"karo":-5.7462032,"kaun":-5.053056,"ke":-5.7462032,"khada":-5.7462032,"kidhar":-4.3599088,"kya":-5.7462032,"lab":-5.7462032,"ladies":-5.053056,"lift":-5.7462032,"list":-5.7462032,"locate":-5.053056,"location":-4.6475909,"loo":-5.053056,"madad":-5.7462032,"manzil":-5.053056,"me":-5.053056,"men":-5.053056,"mens":-5.053056,"milega":-5.053056,"more":-5.7462032,"mujhe":-5.7462032,"mute":-5.7462032,"narration":-5.7462032,"navigate":-5.7462032,"near":-5.7462032,"nearest":-5.053056,"need":-5.7462032,"next":-5.7462032,"of":-4.6475909,"office":-5.7462032,"on":-5.053056,"one":-5.7462032,"options":-5.7462032,"outside":-5.7462032,"paas":-5.7462032,"pahunchu":-5.7462032,"par":-5.053056,"path":-5.7462032,"pause":-5.7462032,"peeche":-5.7462032,"phir":-5.7462032,"pichla":-5.7462032,"places":-5.7462032,"please":-5.7462032,"previous":-5.7462032,"quiet":-5.7462032,"raasta":-5.7462032,"rasta":-5.7462032,"reach":-5.7462032,"read":-5.7462032,"reading":-5.7462032,"repeat":-5.7462032,"replay":-5.7462032,"restroom":-5.053056,"room":-4.6475909,"rooms":-5.7462032,"route":-5.7462032,"ruko":-5.7462032,"s":-5.053056,"samne":-5.7462032,"sare":-5.7462032,"say":-5.7462032,"se":-5.7462032,"seedhi":-5.7462032,"shortest":-5.7462032,"show":-5.7462032,"si":-5.053056,"silence":-5.7462032,"speaking":-5.7462032,"stairs":-5.7462032,"standing":-5.7462032,"step":-5.7462032,"steps":-5.7462032,"stop":-5.7462032,"sunao":-5.7462032,"tak":-5.7462032,"take":-5.7462032,"tell":-5.053056,"that":-5.7462032,"the":-4.1367653,"there":-5.7462032,"this":-5.7462032,"time":-5.7462032,"to":-5.7462032,"toilet":-5.053056,"two":-5.7462032,"walk":-5.7462032,"want":-5.7462032,"washroom":-5.053056,"way":-5.7462032,"what":-5.053056,"where":-3.800293,"which":-4.3599088,"whole":-5.7462032,"work":-5.7462032,"yahan":-5.7462032,"you":-5.7462032,"अगला":-5.7462032,"आगे":-5.7462032,"कदम":-5.7462032,"करो":-5.7462032,"कहाँ":-4.3599088,"कहां":-5.053056,"का":-5.053056,"किधर":-5.053056,"किस":-5.053056,"के":-5.7462032,"कैसे":-5.7462032,"क्या":-5.7462032,"खड़ा":-5.7462032,"चुप":-5.7462032,"जाऊं":-5.7462032,"जाओ":-5.7462032,"जाना":-5.7462032,"जेंट्स":-5.053056,"टॉयलेट":-5.053056,"तक":-5.7462032,"दिखाओ":-5.7462032,"दूसरा":-5.7462032,"दोबारा":-5.7462032,"दोहराओ":-5.7462032,"निर्देश":-5.7462032,"पर":-5.053056,"पहुँचूँ":-5.7462032,"पास":-5.7462032,"पिछला":-5.7462032,"पीछे":-5.7462032,"फिर":-5.7462032,"बताओ":-5.7462032,"बस":-5.7462032,"बिना":-5.7462032,"बोलूं":-5.7462032,"बोलो":-5.7462032,"मंजिल":-5.053056,"मदद":-5.7462032,"मिलेगा":-5.053056,"मुझे":-5.053056,"मैं":-5.7462032,"यहाँ":-5.7462032,"रास्ता":-5.7462032,"रुको":-5.7462032,"लड़कियों":-5.053056,"लिफ्ट":-5.7462032,"वहाँ":-5.7462032,"वापस":-5.7462032,"वॉशरूम":-5.053056,"सभी":-5.7462032,"सामने":-5.7462032,"सीढ़ी":-5.7462032,"सुनाओ":-5.7462032,"से":-5.7462032,"हूँ":-5.7462032,"है":-3.9544437,"हो":-5.7462032},"next":{"a":-5.5012582,"aage":-4.4026459,"abhi":-5.5012582,"again":-5.5012582,"agla":-4.808111,"ahead":-4.808111,"all":-5.5012582,"am":-5.5012582,"and":-5.5012582,"are":-5.5012582,"ask":-5.5012582,"at":-5.5012582,"available":-5.5012582,"avoid":-5.5012582,"back":-5.5012582,"band":-5.5012582,"batao":-4.808111,"bathroom":-5.5012582,"be":-5.5012582,"bina":-5.5012582,"block":-5.5012582,"bolo":-5.5012582,"bolu":-5.5012582,"boys":-5.5012582,"building":-5.5012582,"cabin":-5.5012582,"can":-5.5012582,"cancel":-5.5012582,"chalo":-5.5012582,"chup":-5.5012582,"code":-5.5012582,"continue":-4.808111,"dikhao":-5.5012582,"directions":-5.5012582,"directory":-5.5012582,"do":-5.5012582,"dobara":-5.5012582,"does":-5.5012582,"exactly":-5.5012582,"faculty":-5.5012582,"find":-5.5012582,"fir":-5.5012582,"floor":-5.5012582,"from":-5.5012582,"front":-5.5012582,"gents":-5.5012582,"get":-5.5012582,"give":-5.5012582,"go":-4.4026459,"guide":-5.5012582,"hai":-5.5012582,"help":-5.5012582,"here":-5.5012582,"how":-5.5012582,"hpc":-5.5012582,"hu":-5.5012582,"hun":-5.5012582,"i":-5.5012582,"im":-5.5012582,"in":-5.5012582,"instruction":-4.808111,"is":-5.5012582,"it":-5.5012582,"jaana":-5.5012582,"jana":-5.5012582,"jaun":-5.5012582,"kadam":-4.808111,"kaha":-5.5012582,"kahan":-5.5012582,"kaise":-5.5012582,"karo":-5.5012582,"kaun":-5.5012582,"ke":-5.5012582,"khada":-5.5012582,"kidhar":-5.5012582,"kya":-5.5012582,"lab":-5.5012582,"ladies":-5.5012582,"lift":-5.5012582,"list":-5.5012582,"locate":-5.5012582,"location":-5.5012582,"loo":-5.5012582,"madad":-5.5012582,"manzil":-5.5012582,"me":-5.5012582,"men":-5.5012582,"mens":-5.5012582,"milega":-5.5012582,"more":-5.5012582,"mujhe":-5.5012582,"mute":-5.5012582,"narration":-5.5012582,"navigate":-5.5012582,"near":-5.5012582,"nearest":-5.5012582,"need":-5.5012582,"next":-4.1149638,"of":-5.5012582,"office":-5.5012582,"on":-5.5012582,"one":-5.5012582,"options":-5.5012582,"outside":-5.5012582,"paas":-5.5012582,"pahunchu":-5.5012582,"par":-5.5012582,"path":-5.5012582,"pause":-5.5012582,"peeche":-5.5012582,"phir":-5.5012582,"pichla":-5.5012582,"places":-5.5012582,"please":-5.5012582,"previous":-5.5012582,"quiet":-5.5012582,"raasta":-5.5012582,"rasta":-5.5012582,"reach":-5.5012582,"read":-5.5012582,"reading":-5.5012582,"repeat":-5.5012582,"replay":-5.5012582,"restroom":-5.5012582,"room":-5.5012582,"rooms":-5.5012582,"route":-5.5012582,"ruko":-5.5012582,"s":-5.5012582,"samne":-5.5012582,"sare":-5.5012582,"say":-5.5012582,"se":-5.5012582,"seedhi":-5.5012582,"shortest":-5.5012582,"show":-5.5012582,"si":-5.5012582,"silence":-5.5012582,"speaking":-5.5012582,"stairs":-5.5012582,"standing":-5.5012582,"step":-4.808111,"steps":-5.5012582,"stop":-5.5012582,"sunao":-5.5012582,"tak":-5.5012582,"take":-5.5012582,"tell":-5.5012582,"that":-5.5012582,"the":-4.808111,"there":-5.5012582,"this":-5.5012582,"time":-5.5012582,"to":-4.808111,"toilet":-5.5012582,"two":-5.5012582,"walk":-5.5012582,"want":-5.5012582,"washroom":-5.5012582,"way":-5.5012582,"what":-5.5012582,"where":-5.5012582,"which":-5.5012582,"whole":-5.5012582,"work":-5.5012582,"yahan":-5.5012582,"you":-5.5012582,"अगला":-4.808111,"आगे":-4.4026459,"कदम":-4.808111,"करो":-5.5012582,"कहाँ":-5.5012582,"कहां":-5.5012582,"का":-5.5012582,"किधर":-5.5012582,"किस":-5.5012582,"के":-5.5012582,"कैसे":-5.5012582,"क्या":-5.5012582,"खड़ा":-5.5012582,"चुप":-5.5012582,"जाऊं":-5.5012582,"जाओ":-5.5012582,"जाना":-5.5012582,"जेंट्स":-5.5012582,"टॉयलेट":-5.5012582,"तक":-5.5012582,"दिखाओ":-5.5012582,"दूसरा":-5.5012582,"दोबारा":-5.5012582,"दोहराओ":-5.5012582,"निर्देश":-5.5012582,"पर":-5.5012582,"पहुँचूँ":-5.5012582,"पास":-5.5012582,"पिछला":-5.5012582,"पीछे":-5.5012582,"फिर":-5.5012582,"बताओ":-4.808111,"बस":-5.5012582,"बिना":-5.5012582,"बोलूं":-5.5012582,"बोलो":-5.5012582,"मंजिल":-5.5012582,"मदद":-5.5012582,"मिलेगा":-5.5012582,"मुझे":-5.5012582,"मैं":-5.5012582,"यहाँ":-5.5012582,"रास्ता":-5.5012582,"रुको":-5.5012582,"लड़कियों":-5.5012582,"लिफ्ट":-5.5012582,"वहाँ":-5.5012582,"वापस":-5.5012582,"वॉशरूम":-5.5012582,"सभी":-5.5012582,"सामने":-5.5012582,"सीढ़ी":-5.5012582,"सुनाओ":-5.5012582,"से":-5.5012582,"हूँ":-5.5012582,"है":-5.5012582,"हो":-5.5012582},"repeat":{"a":-5.6204009,"aage":-5.6204009,"abhi":-5.6204009,"again":-4.2341065,"agla":-5.6204009,"ahead":-5.6204009,"all":-4.9272537,"am":-5.6204009,"and":-5.6204009,"are":-5.6204009,"ask":-5.6204009,"at":-5.6204009,"available":-5.6204009,"avoid":-5.6204009,"back":-5.6204009,"band":-5.6204009,"batao":-4.9272537,"bathroom":-5.6204009,"be":-5.6204009,"bina":-5.6204009,"block":-5.6204009,"bolo":-4.5217886,"bolu":-5.6204009,"boys":-5.6204009,"building":-5.6204009,"cabin":-5.6204009,"can":-5.6204009,"cancel":-5.6204009,"chalo":-5.6204009,"chup":-5.6204009,"code":-5.6204009,"continue":-5.6204009,"dikhao":-5.6204009,"directions":-4.5217886,"directory":-5.6204009,"do":-5.6204009,"dobara":-4.9272537,"does":-5.6204009,"exactly":-5.6204009,"faculty":-5.6204009,"find":-5.6204009,"fir":-4.9272537,"floor":-5.6204009,"from":-5.6204009,"front":-5.6204009,"gents":-5.6204009,"get":-5.6204009,"give":-5.6204009,"go":-5.6204009,"guide":-5.6204009,"hai":-5.6204009,"help":-5.6204009,"here":-5.6204009,"how":-5.6204009,"hpc":-5.6204009,"hu":-5.6204009,"hun":-5.6204009,"i":-5.6204009,"im":-5.6204009,"in":-5.6204009,"instruction":-5.6204009,"is":-5.6204009,"it":-4.9272537,"jaana":-5.6204009,"jana":-5.6204009,"jaun":-5.6204009,"kadam":-5.6204009,"kaha":-5.6204009,"kahan":-5.6204009,"kaise":-5.6204009,"karo":-5.6204009,"kaun":-5.6204009,"ke":-5.6204009,"khada":-5.6204009,"kidhar":-5.6204009,"kya":-5.6204009,"lab":-5.6204009,"ladies":-5.6204009,"lift":-5.6204009,"list":-5.6204009,"locate":-5.6204009,"location":-5.6204009,"loo":-5.6204009,"madad":-5.6204009,"manzil":-5.6204009,"me":-5.6204009,"men":-5.6204009,"mens":-5.6204009,"milega":-5.6204009,"more":-4.9272537,"mujhe":-5.6204009,"mute":-5.6204009,"narration":-5.6204009,"navigate":-5.6204009,"near":-5.6204009,"nearest":-5.6204009,"need":-5.6204009,"next":-5.6204009,"of":-5.6204009,"office":-5.6204009,"on":-5.6204009,"one":-4.9272537,"options":-5.6204009,"outside":-5.6204009,"paas":-5.6204009,"pahunchu":-5.6204009,"par":-5.6204009,"path":-5.6204009,"pause":-5.6204009,"peeche":-5.6204009,"phir":-4.5217886,"pichla":-5.6204009,"places":-5.6204009,"please":-4.9272537,"previous":-5.6204009,"quiet":-5.6204009,"raasta":-5.6204009,"rasta":-5.6204009,"reach":-5.6204009,"read":-4.9272537,"reading":-5.6204009,"repeat":-3.8286414,"replay":-4.9272537,"restroom":-5.6204009,"room":-5.6204009,"rooms":-5.6204009,"route":-4.9272537,"ruko":-5.6204009,"s":-5.6204009,"samne":-5.6204009,"sare":-4.9272537,"say":-4.5217886,"se":-4.2341065,"seedhi":-5.6204009,"shortest":-5.6204009,"show":-5.6204009,"si":-5.6204009,"silence":-5.6204009,"speaking":-5.6204009,"stairs":-5.6204009,"standing":-5.6204009,"step":-4.9272537,"steps":-4.9272537,"stop":-5.6204009,"sunao":-4.9272537,"tak":-5.6204009,"take":-5.6204009,"tell":-5.6204009,"that":-4.9272537,"the":-4.5217886,"there":-5.6204009,"this":-5.6204009,"time":-4.9272537,"to":-5.6204009,"toilet":-5.6204009,"two":-4.9272537,"walk":-5.6204009,"want":-5.6204009,"washroom":-5.6204009,"way":-5.6204009,"what":-5.6204009,"where":-5.6204009,"which":-5.6204009,"whole":-4.9272537,"work":-5.6204009,"yahan":-5.6204009,"you":-5.6204009,"अगला":-5.6204009,"आगे":-5.6204009,"कदम":-4.9272537,"करो":-5.6204009,"कहाँ":-5.6204009,"कहां":-5.6204009,"का":-5.6204009,"किधर":-5.6204009,"किस":-5.6204009,"के":-5.6204009,"कैसे":-5.6204009,"क्या":-5.6204009,"खड़ा":-5.6204009,"चुप":-5.6204009,"जाऊं":-5.6204009,"जाओ":-5.6204009,"जाना":-5.6204009,"जेंट्स":-5.6204009,"टॉयलेट":-5.6204009,"तक":-5.6204009,"दिखाओ":-5.6204009,"दूसरा":-4.9272537,"दोबारा":-4.9272537,"दोहराओ":-4.9272537,"निर्देश":-4.9272537,"पर":-5.6204009,"पहुँचूँ":-5.6204009,"पास":-5.6204009,"पिछला":-5.6204009,"पीछे":-5.6204009,"फिर":-4.5217886,"बताओ":-4.9272537,"बस":-5.6204009,"बिना":-5.6204009,"बोलूं":-5.6204009,"बोलो":-4.9272537,"मंजिल":-5.6204009,"मदद":-5.6204009,"मिलेगा":-5.6204009,"मुझे":-5.6204009,"मैं":-5.6204009,"यहाँ":-5.6204009,"रास्ता":-5.6204009,"रुको":-5.6204009,"लड़कियों":-5.6204009,"लिफ्ट":-5.6204009,"वहाँ":-5.6204009,"वापस":-5.6204009,"वॉशरूम":-5.6204009,"सभी":-4.9272537,"सामने":-5.6204009,"सीढ़ी":-5.6204009,"सुनाओ":-4.9272537,"से":-4.9272537,"हूँ":-5.6204009,"है":-5.6204009,"हो":-5.6204009},"route":{"a":-5.2781147,"aage":-5.9712618,"abhi":-5.9712618,"again":-5.9712618,"agla":-5.9712618,"ahead":-5.9712618,"all":-5.9712618,"am":-4.8726496,"and":-5.2781147,"are":-5.9712618,"ask":-5.9712618,"at":-5.2781147,"available":-5.9712618,"avoid":-5.2781147,"back":-5.9712618,"band":-5.9712618,"batao":-5.2781147,"bathroom":-5.9712618,"be":-5.9712618,"bina":-4.8726496,"block":-5.9712618,"bolo":-5.9712618,"bolu":-5.9712618,"boys":-5.9712618,"building":-5.9712618,"cabin":-5.2781147,"can":-5.9712618,"cancel":-5.9712618,"chalo":-5.9712618,"chup":-5.9712618,"code":-5.2781147,"continue":-5.9712618,"dikhao":-5.2781147,"directions":-5.2781147,"directory":-5.9712618,"do":-5.2781147,"dobara":-5.9712618,"does":-5.9712618,"exactly":-5.9712618,"faculty":-5.2781147,"find":-4.8726496,"fir":-5.9712618,"floor":-5.9712618,"from":-4.3618239,"front":-5.2781147,"gents":-5.9712618,"get":-4.8726496,"give":-5.2781147,"go":-4.3618239,"guide":-5.2781147,"hai":-4.3618239,"help":-5.9712618,"here":-4.8726496,"how":-4.8726496,"hpc":-5.2781147,"hu":-5.2781147,"hun":-5.2781147,"i":-4.5849675,"im":-5.2781147,"in":-5.2781147,"instruction":-5.9712618,"is":-5.2781147,"it":-5.9712618,"jaana":-5.2781147,"jana":-4.5849675,"jaun":-5.2781147,"kadam":-5.9712618,"kaha":-5.9712618,"kahan":-5.9712618,"kaise":-4.8726496,"karo":-5.2781147,"kaun":-5.9712618,"ke":-4.3618239,"khada":-5.2781147,"kidhar":-5.9712618,"kya":-5.9712618,"lab":-4.8726496,"ladies":-5.9712618,"lift":-4.8726496,"list":-5.9712618,"locate":-5.9712618,"location":-5.9712618,"loo":-5.9712618,"madad":-5.9712618,"manzil":-5.9712618,"me":-4.1795024,"men":-5.9712618,"mens":-5.9712618,"milega":-5.9712618,"more":-5.9712618,"mujhe":-4.5849675,"mute":-5.9712618,"narration":-5.9712618,"navigate":-5.2781147,"near":-5.2781147,"nearest":-5.9712618,"need":-5.2781147,"next":-5.9712618,"of":-5.2781147,"office":-5.2781147,"on":-5.9712618,"one":-5.9712618,"options":-5.9712618,"outside":-5.2781147,"paas":-5.2781147,"pahunchu":-5.2781147,"par":-5.9712618,"path":-5.2781147,"pause":-5.9712618,"peeche":-5.9712618,"phir":-5.9712618,"pichla":-5.9712618,"places":-5.9712618,"please":-5.9712618,"previous":-5.9712618,"quiet":-5.9712618,"raasta":-5.2781147,"rasta":-5.2781147,"reach":-5.2781147,"read":-5.9712618,"reading":-5.9712618,"repeat":-5.9712618,"replay":-5.9712618,"restroom":-5.9712618,"room":-5.9712618,"rooms":-5.9712618,"route":-4.8726496,"ruko":-5.9712618,"s":-5.9712618,"samne":-5.2781147,"sare":-5.9712618,"say":-5.9712618,"se":-4.8726496,"seedhi":-5.2781147,"shortest":-5.2781147,"show":-5.2781147,"si":-5.9712618,"silence":-5.9712618,"speaking":-5.9712618,"stairs":-5.2781147,"standing":-4.8726496,"step":-5.9712618,"steps":-5.9712618,"stop":-5.9712618,"sunao":-5.9712618,"tak":-5.2781147,"take":-4.8726496,"tell":-5.9712618,"that":-5.9712618,"the":-3.7740373,"there":-5.2781147,"this":-5.9712618,"time":-5.9712618,"to":-3.0808901,"toilet":-5.9712618,"two":-5.9712618,"walk":-5.2781147,"want":-5.2781147,"washroom":-5.9712618,"way":-5.2781147,"what":-5.2781147,"where":-5.9712618,"which":-5.9712618,"whole":-5.9712618,"work":-5.9712618,"yahan":-5.2781147,"you":-5.9712618,"अगला":-5.9712618,"आगे":-5.9712618,"कदम":-5.9712618,"करो":-5.9712618,"कहाँ":-5.9712618,"कहां":-5.9712618,"का":-5.9712618,"किधर":-5.9712618,"किस":-5.9712618,"के":-4.8726496,"कैसे":-4.5849675,"क्या":-5.9712618,"खड़ा":-5.2781147,"चुप":-5.9712618,"जाऊं":-4.8726496,"जाओ":-5.9712618,"जाना":-4.5849675,"जेंट्स":-5.9712618,"टॉयलेट":-5.9712618,"तक":-4.8726496,"दिखाओ":-4.8726496,"दूसरा":-5.9712618,"दोबारा":-5.9712618,"दोहराओ":-5.9712618,"निर्देश":-5.9712618,"पर":-5.9712618,"पहुँचूँ":-5.2781147,"पास":-5.2781147,"पिछला":-5.9712618,"पीछे":-5.9712618,"फिर":-5.9712618,"बताओ":-5.2781147,"बस":-5.9712618,"बिना":-5.2781147,"बोलूं":-5.9712618,"बोलो":-5.9712618,"मंजिल":-5.9712618,"मदद":-5.9712618,"मिलेगा":-5.9712618,"मुझे":-4.8726496,"मैं":-5.2781147,"यहाँ":-5.2781147,"रास्ता":-4.5849675,"रुको":-5.9712618,"लड़कियों":-5.9712618,"लिफ्ट":-5.2781147,"वहाँ":-4.8726496,"वापस":-5.9712618,"वॉशरूम":-5.9712618,"सभी":-5.9712618,"सामने":-5.2781147,"सीढ़ी":-5.2781147,"सुनाओ":-5.9712618,"से":-4.5849675,"हूँ":-4.8726496,"है":-4.5849675,"हो":-5.9712618},"stop":{"a":-5.5294291,"aage":-5.5294291,"abhi":-4.8362819,"again":-5.5294291,"agla":-5.5294291,"ahead":-5.5294291,"all":-5.5294291,"am":-5.5294291,"and":-5.5294291,"are":-5.5294291,"ask":-5.5294291,"at":-5.5294291,"available":-5.5294291,"avoid":-5.5294291,"back":-5.5294291,"band":-4.8362819,"batao":-5.5294291,"bathroom":-5.5294291,"be":-4.8362819,"bina":-5.5294291,"block":-5.5294291,"bolo":-5.5294291,"bolu":-5.5294291,"boys":-5.5294291,"building":-5.5294291,"cabin":-5.5294291,"can":-5.5294291,"cancel":-4.8362819,"chalo":-5.5294291,"chup":-4.8362819,"code":-5.5294291,"continue":-5.5294291,"dikhao":-5.5294291,"directions":-4.8362819,"directory":-5.5294291,"do":-5.5294291,"dobara":-5.5294291,"does":-5.5294291,"exactly":-5.5294291,"faculty":-5.5294291,"find":-5.5294291,"fir":-5.5294291,"floor":-5.5294291,"from":-5.5294291,"front":-5.5294291,"gents":-5.5294291,"get":-5.5294291,"give":-5.5294291,"go":-5.5294291,"guide":-5.5294291,"hai":-5.5294291,"help":-5.5294291,"here":-5.5294291,"how":-5.5294291,"hpc":-5.5294291,"hu":-5.5294291,"hun":-5.5294291,"i":-5.5294291,"im":-5.5294291,"in":-5.5294291,"instruction":-5.5294291,"is":-5.5294291,"it":-5.5294291,"jaana":-5.5294291,"jana":-5.5294291,"jaun":-5.5294291,"kadam":-5.5294291,"kaha":-5.5294291,"kahan":-5.5294291,"kaise":-5.5294291,"karo":-4.8362819,"kaun":-5.5294291,"ke":-5.5294291,"khada":-5.5294291,"kidhar":-5.5294291,"kya":-5.5294291,"lab":-5.5294291,"ladies":-5.5294291,"lift":-5.5294291,"list":-5.5294291,"locate":-5.5294291,"location":-5.5294291,"loo":-5.5294291,"madad":-5.5294291,"manzil":-5.5294291,"me":-5.5294291,"men":-5.5294291,"mens":-5.5294291,"milega":-5.5294291,"more":-5.5294291,"mujhe":-5.5294291,"mute":-4.8362819,"narration":-4.8362819,"navigate":-5.5294291,"near":-5.5294291,"nearest":-5.5294291,"need":-5.5294291,"next":-5.5294291,"of":-5.5294291,"office":-5.5294291,"on":-5.5294291,"one":-5.5294291,"options":-5.5294291,"outside":-5.5294291,"paas":-5.5294291,"pahunchu":-5.5294291,"par":-5.5294291,"path":-5.5294291,"pause":-4.8362819,"peeche":-5.5294291,"phir":-5.5294291,"pichla":-5.5294291,"places":-5.5294291,"please":-4.8362819,"previous":-5.5294291,"quiet":-4.8362819,"raasta":-5.5294291,"rasta":-5.5294291,"reach":-5.5294291,"read":-5.5294291,"reading":-4.8362819,"repeat":-5.5294291,"replay":-5.5294291,"restroom":-5.5294291,"room":-5.5294291,"rooms":-5.5294291,"route":-5.5294291,"ruko":-4.4308168,"s":-5.5294291,"samne":-5.5294291,"sare":-5.5294291,"say":-5.5294291,"se":-5.5294291,"seedhi":-5.5294291,"shortest":-5.5294291,"show":-5.5294291,"si":-5.5294291,"silence":-4.8362819,"speaking":-4.8362819,"stairs":-5.5294291,"standing":-5.5294291,"step":-5.5294291,"steps":-5.5294291,"stop":-3.7376696,"sunao":-5.5294291,"tak":-5.5294291,"take":-5.5294291,"tell":-5.5294291,"that":-5.5294291,"the":-5.5294291,"there":-5.5294291,"this":-5.5294291,"time":-5.5294291,"to":-5.5294291,"toilet":-5.5294291,"two":-5.5294291,"walk":-5.5294291,"want":-5.5294291,"washroom":-5.5294291,"way":-5.5294291,"what":-5.5294291,"where":-5.5294291,"which":-5.5294291,"whole":-5.5294291,"work":-5.5294291,"yahan":-5.5294291,"you":-5.5294291,"अगला":-5.5294291,"आगे":-5.5294291,"कदम":-5.5294291,"करो":-4.8362819,"कहाँ":-5.5294291,"कहां":-5.5294291,"का":-5.5294291,"किधर":-5.5294291,"किस":-5.5294291,"के":-5.5294291,"कैसे":-5.5294291,"क्या":-5.5294291,"खड़ा":-5.5294291,"चुप":-4.8362819,"जाऊं":-5.5294291,"जाओ":-4.8362819,"जाना":-5.5294291,"जेंट्स":-5.5294291,"टॉयलेट":-5.5294291,"तक":-5.5294291,"दिखाओ":-5.5294291,"दूसरा":-5.5294291,"दोबारा":-5.5294291,"दोहराओ":-5.5294291,"निर्देश":-5.5294291,"पर":-5.5294291,"पहुँचूँ":-5.5294291,"पास":-5.5294291,"पिछला":-5.5294291,"पीछे":-5.5294291,"फिर":-5.5294291,"बताओ":-5.5294291,"बस":-4.8362819,"बिना":-5.5294291,"बोलूं":-5.5294291,"बोलो":-5.5294291,"मंजिल":-5.5294291,"मदद":-5.5294291,"मिलेगा":-5.5294291,"मुझे":-5.5294291,"मैं":-5.5294291,"यहाँ":-5.5294291,"रास्ता":-5.5294291,"रुको":-4.8362819,"लड़कियों":-5.5294291,"लिफ्ट":-5.5294291,"वहाँ":-5.5294291,"वापस":-5.5294291,"वॉशरूम":-5.5294291,"सभी":-5.5294291,"सामने":-5.5294291,"सीढ़ी":-5.5294291,"सुनाओ":-5.5294291,"से":-5.5294291,"हूँ":-5.5294291,"है":-5.5294291,"हो":-4.8362819}},"examples":145,"dialogue":[{"intent":"hello","phrase":"hi"},{"intent":"hello","phrase":"hello"},{"intent":"hello","phrase":"hey"},{"intent":"hello","phrase":"hey there"},{"intent":"hello","phrase":"good morning"},{"intent":"hello","phrase":"good evening"},{"intent":"hello","phrase":"good afternoon"},{"intent":"hello","phrase":"hello campuscue"},{"intent":"hello","phrase":"hi there"},{"intent":"hello","phrase":"hey campus cue"},{"intent":"hello","phrase":"hi campuscue"},{"intent":"hello","phrase":"namaste"},{"intent":"hello","phrase":"नमस्ते"},{"intent":"hello","phrase":"हैलो"},{"intent":"hello","phrase":"हाय"},{"intent":"hello","phrase":"नमस्कार"},{"intent":"hello","phrase":"hey buddy"},{"intent":"hello","phrase":"hello there"},{"intent":"well","phrase":"how are you"},{"intent":"well","phrase":"how are you doing"},{"intent":"well","phrase":"how is it going"},{"intent":"well","phrase":"kaise ho"},{"intent":"well","phrase":"kya haal hai"},{"intent":"well","phrase":"आप कैसे हैं"},{"intent":"well","phrase":"कैसे हो"},{"intent":"thanks","phrase":"thanks"},{"intent":"thanks","phrase":"thank you"},{"intent":"thanks","phrase":"thanks a lot"},{"intent":"thanks","phrase":"thank you very much"},{"intent":"thanks","phrase":"that helped"},{"intent":"thanks","phrase":"thank you so much"},{"intent":"thanks","phrase":"shukriya"},{"intent":"thanks","phrase":"dhanyavaad"},{"intent":"thanks","phrase":"शुक्रिया"},{"intent":"thanks","phrase":"धन्यवाद"},{"intent":"thanks","phrase":"बहुत धन्यवाद"},{"intent":"thanks","phrase":"thanks buddy"},{"intent":"about","phrase":"what is your name"},{"intent":"about","phrase":"who are you"},{"intent":"about","phrase":"tell me about yourself"},{"intent":"about","phrase":"tum kaun ho"},{"intent":"about","phrase":"आप कौन हैं"},{"intent":"about","phrase":"तुम कौन हो"},{"intent":"about","phrase":"what are you"},{"intent":"about","phrase":"are you an ai"},{"intent":"help","phrase":"what can you do"},{"intent":"help","phrase":"how can you help me"},{"intent":"help","phrase":"what can i ask you"},{"intent":"help","phrase":"how does this work"},{"intent":"help","phrase":"i am lost"},{"intent":"help","phrase":"i am new here"},{"intent":"help","phrase":"help me out"},{"intent":"help","phrase":"mujhe help chahiye"},{"intent":"help","phrase":"मदद चाहिए"},{"intent":"help","phrase":"मैं रास्ता भूल गया"},{"intent":"help","phrase":"help me find my way"},{"intent":"floor","phrase":"which floor"},{"intent":"floor","phrase":"which floor is that on"},{"intent":"floor","phrase":"which floor is it on"},{"intent":"floor","phrase":"what floor is it"},{"intent":"floor","phrase":"what floor is that"},{"intent":"floor","phrase":"uska floor kya hai"},{"intent":"floor","phrase":"kis floor pe hai"},{"intent":"floor","phrase":"kaun se floor par hai"},{"intent":"floor","phrase":"कौन सी मंजिल पर है"},{"intent":"floor","phrase":"किस फ्लोर पर है"},{"intent":"floor","phrase":"कौन सी मंज़िल"},{"intent":"nearby","phrase":"what is nearby"},{"intent":"nearby","phrase":"what is next to it"},{"intent":"nearby","phrase":"what is near it"},{"intent":"nearby","phrase":"whats near there"},{"intent":"nearby","phrase":"whats close by"},{"intent":"nearby","phrase":"what else is nearby"},{"intent":"nearby","phrase":"whats nearby"},{"intent":"nearby","phrase":"what is around me"},{"intent":"nearby","phrase":"nearby places"},{"intent":"nearby","phrase":"what is near me"},{"intent":"nearby","phrase":"what is close to it"},{"intent":"nearby","phrase":"aas paas kya hai"},{"intent":"nearby","phrase":"uske paas kya hai"},{"intent":"nearby","phrase":"पास में क्या है"},{"intent":"nearby","phrase":"आसपास क्या है"},{"intent":"nearby","phrase":"उसके पास क्या है"},{"intent":"start","phrase":"where am i"},{"intent":"start","phrase":"where am i standing"},{"intent":"start","phrase":"what is my starting point"},{"intent":"start","phrase":"where did i start"},{"intent":"start","phrase":"meri location"},{"intent":"start","phrase":"main kahan hoon"},{"intent":"start","phrase":"मैं कहाँ हूँ"},{"intent":"start","phrase":"मेरी लोकेशन क्या है"},{"intent":"destination","phrase":"where am i going"},{"intent":"destination","phrase":"what is my destination"},{"intent":"destination","phrase":"where are we going"},{"intent":"destination","phrase":"where is it"},{"intent":"destination","phrase":"where is that"},{"intent":"destination","phrase":"woh kahan hai"},{"intent":"destination","phrase":"वह कहाँ है"},{"intent":"destination","phrase":"मेरी मंजिल क्या है"},{"intent":"there","phrase":"take me there"},{"intent":"there","phrase":"how do i get there"},{"intent":"there","phrase":"show me the way"},{"intent":"there","phrase":"navigate there"},{"intent":"there","phrase":"guide me there"},{"intent":"there","phrase":"take me to it"},{"intent":"there","phrase":"directions please"},{"intent":"there","phrase":"show me the route"},{"intent":"there","phrase":"get me there"},{"intent":"there","phrase":"yes please"},{"intent":"there","phrase":"yes"},{"intent":"there","phrase":"haan"},{"intent":"there","phrase":"ha"},{"intent":"there","phrase":"हाँ"},{"intent":"there","phrase":"वहाँ ले चलो"},{"intent":"there","phrase":"हां"},{"intent":"there","phrase":"वहाँ कैसे जाऊँ"},{"intent":"there","phrase":"wahan le chalo"},{"intent":"there","phrase":"waha kaise jau"},{"intent":"reverse","phrase":"take me back"},{"intent":"reverse","phrase":"route back"},{"intent":"reverse","phrase":"reverse route"},{"intent":"reverse","phrase":"go back to where i started"},{"intent":"reverse","phrase":"return to the start"},{"intent":"reverse","phrase":"wapas jana hai"},{"intent":"reverse","phrase":"वापस जाना है"},{"intent":"reverse","phrase":"उल्टा रास्ता"},{"intent":"time","phrase":"how far is it"},{"intent":"time","phrase":"how far away is that"},{"intent":"time","phrase":"how long will it take"},{"intent":"time","phrase":"how many minutes"},{"intent":"time","phrase":"is it far"},{"intent":"time","phrase":"how long is the walk"},{"intent":"time","phrase":"kitna time lagega"},{"intent":"time","phrase":"kitni door hai"},{"intent":"time","phrase":"कितना समय लगेगा"},{"intent":"time","phrase":"कितनी दूर है"},{"intent":"steps","phrase":"how many steps"},{"intent":"steps","phrase":"how many directions"},{"intent":"steps","phrase":"kitne steps hain"},{"intent":"steps","phrase":"कितने चरण हैं"},{"intent":"why","phrase":"why this route"},{"intent":"why","phrase":"why the lift"},{"intent":"why","phrase":"why did you choose this route"},{"intent":"why","phrase":"why are we using stairs"},{"intent":"why","phrase":"is this the shortest route"},{"intent":"why","phrase":"why are we taking the lift"},{"intent":"why","phrase":"ye route kyun"},{"intent":"why","phrase":"ये रास्ता क्यों"},{"intent":"decline","phrase":"no"},{"intent":"decline","phrase":"no thanks"},{"intent":"decline","phrase":"not now"},{"intent":"decline","phrase":"nahi"},{"intent":"decline","phrase":"नहीं"},{"intent":"decline","phrase":"nope"},{"intent":"joke","phrase":"tell me a joke"},{"intent":"joke","phrase":"make me laugh"},{"intent":"joke","phrase":"tell me something funny"},{"intent":"joke","phrase":"ek joke sunao"},{"intent":"joke","phrase":"joke sunao"},{"intent":"joke","phrase":"चुटकुला सुनाओ"},{"intent":"bye","phrase":"bye"},{"intent":"bye","phrase":"see you later"},{"intent":"bye","phrase":"goodbye"},{"intent":"bye","phrase":"bye bye"},{"intent":"bye","phrase":"good night"},{"intent":"bye","phrase":"phir milenge"},{"intent":"bye","phrase":"अलविदा"},{"intent":"bye","phrase":"फिर मिलेंगे"},{"intent":"hello","phrase":"heyy"},{"intent":"hello","phrase":"hey there campuscue"},{"intent":"hello","phrase":"hello again"},{"intent":"hello","phrase":"hi friend"},{"intent":"hello","phrase":"hi chat"},{"intent":"hello","phrase":"hey chat"},{"intent":"hello","phrase":"hello friend"},{"intent":"well","phrase":"hello how are you"},{"intent":"well","phrase":"hey how are you"},{"intent":"well","phrase":"how are you today"},{"intent":"well","phrase":"how are u"},{"intent":"well","phrase":"whats up"},{"intent":"well","phrase":"sup"},{"intent":"thanks","phrase":"you are awesome"},{"intent":"thanks","phrase":"youre awesome"},{"intent":"thanks","phrase":"great thanks"},{"intent":"thanks","phrase":"nice thanks"},{"intent":"thanks","phrase":"thanks for your help"},{"intent":"thanks","phrase":"awesome"},{"intent":"thanks","phrase":"nice"},{"intent":"thanks","phrase":"great"},{"intent":"thanks","phrase":"cool"},{"intent":"good","phrase":"im fine"},{"intent":"good","phrase":"im doing well"},{"intent":"good","phrase":"im good"},{"intent":"good","phrase":"good"},{"intent":"good","phrase":"fine"},{"intent":"good","phrase":"im great"},{"intent":"good","phrase":"good thanks"},{"intent":"good","phrase":"im okay"},{"intent":"good","phrase":"sab badhiya"},{"intent":"good","phrase":"main theek hoon"},{"intent":"good","phrase":"मैं ठीक हूँ"},{"intent":"bad","phrase":"im not doing great"},{"intent":"bad","phrase":"im not okay"},{"intent":"bad","phrase":"i feel lost"},{"intent":"bad","phrase":"i am confused"},{"intent":"bad","phrase":"im confused"},{"intent":"bad","phrase":"im having a bad day"},{"intent":"bad","phrase":"im nervous"},{"intent":"bad","phrase":"bad"},{"intent":"bad","phrase":"not so good"},{"intent":"start","phrase":"what is my location"},{"intent":"start","phrase":"where am i right now"},{"intent":"start","phrase":"where am i now"},{"intent":"start","phrase":"where did i say i was"},{"intent":"campus","phrase":"can you tell me about this building"},{"intent":"campus","phrase":"tell me about mits"},{"intent":"campus","phrase":"tell me about the building"},{"intent":"campus","phrase":"which building is this"},{"intent":"campus","phrase":"what building is this"},{"intent":"campus","phrase":"what is mits"},{"intent":"campus","phrase":"where can i go"},{"intent":"campus","phrase":"which building do you cover"},{"intent":"campus","phrase":"tell me about your campus"},{"intent":"campus","phrase":"iss building ke baare mein batao"},{"intent":"campus","phrase":"इस भवन में क्या है"},{"intent":"floor","phrase":"what floor is it on"},{"intent":"floor","phrase":"what floor was that again"},{"intent":"floor","phrase":"what floor is that on"},{"intent":"floor","phrase":"what floor is this on"},{"intent":"floor","phrase":"what is the floor"},{"intent":"floor","phrase":"floor batao"},{"intent":"same","phrase":"is that on my floor"},{"intent":"same","phrase":"is it on my floor"},{"intent":"same","phrase":"same floor"},{"intent":"same","phrase":"is it on the same floor"},{"intent":"same","phrase":"is it upstairs"},{"intent":"same","phrase":"do i need to change floors"},{"intent":"same","phrase":"kya same floor hai"},{"intent":"same","phrase":"क्या मंजिल बदलनी है"},{"intent":"about","phrase":"are you chatbot"},{"intent":"about","phrase":"are you a chatbot"},{"intent":"about","phrase":"what are you called"},{"intent":"about","phrase":"your name"},{"intent":"about","phrase":"are you a robot"},{"intent":"help","phrase":"help me"},{"intent":"help","phrase":"can you help me"},{"intent":"help","phrase":"please help me"},{"intent":"help","phrase":"show me what you can do"},{"intent":"help","phrase":"i need your help"},{"intent":"help","phrase":"guide me"},{"intent":"help","phrase":"i need help"},{"intent":"help","phrase":"help me please"},{"intent":"there","phrase":"lets go there"},{"intent":"there","phrase":"take me there please"},{"intent":"there","phrase":"how do i reach it"},{"intent":"there","phrase":"show me directions"},{"intent":"there","phrase":"lead the way"},{"intent":"there","phrase":"directions to it"},{"intent":"there","phrase":"how can i reach there"},{"intent":"there","phrase":"how to reach there"},{"intent":"there","phrase":"idhar se wahan kaise jaun"},{"intent":"time","phrase":"is it far from here"},{"intent":"time","phrase":"how far is that from here"},{"intent":"time","phrase":"how long will that take"},{"intent":"time","phrase":"how long is it going to take"},{"intent":"time","phrase":"how many meters"},{"intent":"time","phrase":"is it close by"},{"intent":"other","phrase":"show me a different route"},{"intent":"other","phrase":"is there another way"},{"intent":"other","phrase":"any other way"},{"intent":"other","phrase":"another route"},{"intent":"other","phrase":"take another route"},{"intent":"other","phrase":"a different route"},{"intent":"other","phrase":"another way"},{"intent":"other","phrase":"doosra rasta"},{"intent":"other","phrase":"दूसरा रास्ता"},{"intent":"boo","phrase":"im bored"},{"intent":"boo","phrase":"i am bored"},{"intent":"boo","phrase":"entertain me"},{"intent":"boo","phrase":"i am getting bored"}]};
+</script>
+<script>/* Pure functions shared by browser and Node tests. */
+globalThis.Nav=(()=>{
+'use strict';
+const {nodes,places,model,paths}=CAMPUS, all=Object.values(places);
+const floor=(f,l='en')=>(l==='hi'?['भूतल','पहली मंज़िल','दूसरी मंज़िल','तीसरी मंज़िल']:['Ground floor','First floor','Second floor','Third floor'])[f];
+const label=(p,l)=>l==='hi'?p.hindi:p.name;
+function clean(t){
+ return String(t).toLowerCase().replace(/[०-९]/g,z=>String('०१२३४५६७८९'.indexOf(z)))
+ .replace(/['’]s(?=\s+(?:cabin|office|chamber|desk|lab)\b)/g,'').replace(/['’]/g,'').replace(/[।॥]/g,' ').replace(/[^a-z0-9\u0900-\u097f]+/g,' ').trim().replace(/\s+/g,' ');
+}
+function classify(text){
+ const words=clean(text).split(' ').filter(w=>!['please','can','you','me'].includes(w)&&Object.hasOwn(model.route,w));
+ if(!words.length)return {intent:'unknown',score:0};
+ const scores=Object.entries(model).map(([intent,w])=>[intent,words.reduce((s,x)=>s+w[x],0)]).sort((a,b)=>b[1]-a[1]);
+ const score=1/scores.reduce((s,x)=>s+Math.exp(x[1]-scores[0][1]),0);
+ return {intent:scores[0][0],score};
+}
+const digit={};
+['zero oh o ओ shunya sunya शून्य जीरो ज़ीरो जीरो','one ek एक वन','two do दो टू','three teen tin तीन थ्री','four char chaar चार फोर','five panch paanch पांच पाँच फाइव','six chhe छह सिक्स','seven saat सात सेवन','eight aath आठ एट','nine nau नौ नाइन'].forEach((col,i)=>col.split(' ').forEach(x=>digit[x]=String(i)));
+function numbers(text){
+ let q=clean(text).replace(/(एम|ऐम|एं|एम्|ऍम|ऐन|एन|कमरा|रूम)(?=[0-9])/g,'$1 ').replace(/([a-z])(\d)/g,'$1 $2').replace(/(\d)([a-z])/g,'$1 $2');
+ q=q.replace(/(ground|first|second|third|1 st|2 nd|3 rd|[0-3]) floor|floor (?:[0-3]|one|two|three|zero)|f [0-3]/g,' ');
+ const arr=q.split(/\s+/),nums=[];
+ for(let i=0;i<arr.length;i++){
+   let t=arr[i], prev=arr[i-1]||'', raw=/^\d+$/.test(t)?t:digit[t];
+   if(raw==null|| (t==='do' && !['m','em','room','एम'].includes(prev) && !['sau','so','zero','hundred','oh'].includes(arr[i+1])))continue;
+   if(['hundred','sau','सौ','सो'].includes(arr[i+1])){
+     i++; if(arr[i+1]==='and')i++;
+     const last=digit[arr[i+1]]??(/^\d{1,2}$/.test(arr[i+1])?arr[i+1]:'');
+     if(last)i++;
+     raw+=last.padStart(2,'0');
+   } else {
+     while(i+1<arr.length&&(Object.hasOwn(digit,arr[i+1])||/^\d+$/.test(arr[i+1]))){
+       const x=arr[++i];raw+=(digit[x]??x);
+     }
+   }
+   if(raw.length===1&&q.split(/\s+/).length>1&&!['m','em','एम','room','number','कमरा','रूम','कक्ष','lab','to','से','se'].includes(prev)&& !/^\d+$/.test(t))continue;
+   nums.push({raw,uncertain:/^[a-z]$/.test(prev)&&prev!=='m'||['एन','ऐन'].includes(prev)});
+ }
+ return nums;
+}
+const has=(q,k)=>(' '+q+' ').includes(' '+clean(k)+' ');
+function match(text,current=0){
+ let q=clean(text).replace(/\b(men|women|lady|gent|boy|girl) s\b/g,'$1s')
+ .replace(/\b(mens?|womens?|boys?|girls?|gents?|ladies|male|female) (?:public )?(?:loos?|rest rooms?|restrooms?|toilets?|bathrooms?|wash rooms?|washrooms?|wc|lu|loo room)\b/g,'$1 washroom')
+ .replace(/\b(dr|doctor|professor|prof)\b/g,' ').replace(/\s+/g,' ').trim(),requested=null;
+ const ord=[['ground floor','ground','f0','floor zero','भूतल','ग्राउंड फ्लोर'],['first floor','1st floor','f1','floor one','पहली मंजिल','पहली मंज़िल','फर्स्ट फ्लोर'],['second floor','2nd floor','f2','floor two','दूसरी मंजिल','दूसरी मंज़िल','सेकंड फ्लोर'],['third floor','3rd floor','f3','floor three','तीसरी मंजिल','तीसरी मंज़िल','थर्ड फ्लोर']];
+ ord.forEach((a,i)=>{if(a.some(x=>has(q,x)||has(q,'floor '+i)))requested=i});
+ // Some Hindi audio loses the room prefix or changes consonants. Suggest only,
+ // and keep the original transcript visible for explicit confirmation.
+ const noisy=/तीम (सौ|सो)|(सौ|सो) डो/.test(q);
+ const nums=numbers(noisy?q.replace(/तीम (सौ|सो)/g,'तीन $1').replace(/(सौ|सो) डो/g,'$1 दो'):q);
+ if(nums.length>0){
+    const found=nums.flatMap(({raw})=> all.filter(p=> /^m\d{3}$/.test(p.id)&&(raw.length===3?p.id==='m'+raw:raw.length<3&&p.id.endsWith(raw))));
+    const choices=Array.from(new Set(found)).filter(p=>requested===null||p.floor===requested);
+    return {choices,uncertain:noisy||nums.length!==1||nums.some(n=>n.uncertain||n.raw.length!==3)||choices.length!==1};
+ }
+ if(!q)return {choices:[],uncertain:true};
+ let hits=all.map(p=>[p,Math.max(0,...[p.name,p.hindi,...p.aliases].filter(x=>has(q,x)).map(x=>clean(x).length))]);
+ const best=Math.max(0,...hits.map(x=>x[1]));
+ let choices=best?hits.filter(x=>x[1]===best).map(x=>x[0]):[];
+ if(!best){
+    if(/(?:^| )(?:faculty|cabins?|teachers?|शिक्षक|केबिन)(?= |$)/.test(q))choices=all.filter(p=>p.category==='Cabin');
+    else if(/wash ?rooms?|rest ?rooms?|bath ?rooms?|toilet|\bloos?\b|\bwc\b|शौचालय|वॉशरूम|वाशरूम|टॉयलेट|लू कहाँ/.test(q))choices=all.filter(p=>p.category==='Facility');
+    else if(/laborator|labs?\b|लैब/.test(q)) choices=all.filter(p=>p.category.startsWith('Lab'));
+    else if(/stairs?|सीढ़ी|सीढी/.test(q)&&!avoid(q))choices=all.filter(p=>p.category==='Stairs');
+    else if(/classroom|lecture hall|कक्षा/.test(q))choices=all.filter(p=>p.category==='Classroom');
+ }
+ if(requested!==null)choices=choices.filter(p=>p.floor===requested);
+ else if(choices.length>1&&choices.every(p=>['Facility','Stairs','Lift'].includes(p.category)))choices=choices.filter(p=>p.floor===current);
+ return {choices,uncertain:choices.length!==1};
+}
+function avoid(q){return /no stairs|stair free|avoid (the )?stairs|without (using )?(the )?(stairs|staircase)|step free|lift only|stairs (avoid|nahi)|bina (stairs|seedhi|seedhiyon|sidhi|sidhiyon)|बिना सी|सीढ़ि?य?ों? के बिना|सीढ़ी नहीं|सीढ़ियों से बच|सीढियों से बच|सीढ़ियों का उपयोग न|सीढ़ियों के बिना|सीढियों के बिना|लिफ्ट से|lift se|via (the )?lift|use (the )?lift|via elevator|use (the )?elevator|without stairs|avoid staircase/.test(clean(q))}
+function avoidLifts(text){
+ return /(?:^| )(?:avoid|no|without(?: using)?|skip|bina) (?:the )?(?:lifts?|elevators?|लिफ्ट)|(?:lifts?|elevators?) (?:avoid|nahi|mat|free|band|out of service)|stairs? only|via (?:the )?stairs|use (?:the )?stairs|stairs se|सीढ़ियों से जाना|लिफ्ट (?:बंद|नहीं|मत|के बिना|से बच)|बिना लिफ्ट/.test(clean(text));
+}
+function parse(text,from,view=0){
+ const q=clean(text).replace(/infront/g,'in front')
+   .replace(/\b(?:wash ?room|rest ?room|loo|toilet|bathroom)s? (?:for|used by) (?:the )?(men|boys|women|girls|ladies|gents|guys)\b/g,'$1 washroom')
+   .replace(/\b(?:need to pee|need to take a leak|nature calls|washroom please)\b/g,'washroom')
+   .replace(/\b(loo|toilet|wash ?room|bathroom|rest ?room) (?:near|closest to|close to|next to) ((?:room )?m ?\d{3})\b/g,'$1 from $2')
+   .replace(/\b(men|women|ladies|gents|boys|girls) (?:ka|ki|ke) (?:loo|toilet|washroom|restroom)\b/g,'$1 washroom').replace(/लिफ़्ट/g,'लिफ्ट')
+   .replace(/(?:^| )(?:avoid|without|no) (?:the )?(?:stairs? (?:and|or) lifts?|lifts? (?:and|or) stairs?)(?= |$)/g,' avoid stairs avoid lifts')
+   .replace(/(?:^| )(?:dont|do not|don t) (?:use|take) (?:the )?/g,' avoid ')
+   .replace(/ (?:from here|from my current location|from my location)$/,'')
+   .replace(/\b(?:i m|im)\b/g,'i am').trim();
+ const result={...classify(q),choices:[],source:null,cmd:null,avoid:avoid(q),noLifts:avoidLifts(q)};
+ const current=places[from]?.floor??view;
+ if(/^(?:all steps|all directions|read the steps|read all steps|replay route|repeat the route|सभी चरण सुनाओ|सारे स्टेप बताओ|पूरा रास्ता बताओ)$/.test(q))return {...result,cmd:'all'};
+ const repeat=/(?:^| )(?:repeat|replay|reread|read again|phir se|fir se|dobara|दोबारा|फिर से|दोहराओ|दोहराएं|दोहराएँ|पुनः)(?= |$)/.test(q);
+ const stepNum=q.match(/(?:step|instruction|kadam|स्टेप|चरण|कदम) (?:number )?([^ ]+)/);
+ const ordinal=['first|pehla|पहला','second|dusra|doosra|दूसरा','third|teesra|तीसरा','fourth|chautha|चौथा','fifth|panchwa|पाँचवाँ','sixth|छठा'].findIndex(w=>new RegExp('(?:^| )('+w+') (step|instruction|कदम|चरण|स्टेप)').test(q));
+ if((repeat||/^(?:read |play |speak |step |स्टेप )/.test(q))&&(stepNum||ordinal>=0)){
+   const n=ordinal>=0?ordinal+1:Number(digit[stepNum[1]]??stepNum[1]);
+   if(Number.isInteger(n))return {...result,cmd:'step',step:n};
+ }
+ if((repeat||/^(?:read|play|speak|सभी|सारे|sare)/.test(q))&&/(?:^| )(?:all|whole|everything|full|सभी|सारे|पूरे|sare|saare|poora|pura)(?= |$)/.test(q))return {...result,cmd:'all'};
+ if(/^(?:stop|pause|stop speaking|stop voice|quiet|रुको|बस|चुप|band karo|बस करो|रुक जाओ)$/.test(q))return {...result,cmd:'stop'};
+ if(repeat&&!/\d/.test(q))return {...result,cmd:'repeat'};
+ // Drop travel constraints before extracting the two places. Otherwise "lift se"
+ // can be misread as "from the lift" and a preference can become a destination.
+ let request=q.replace(/(?:^| )(?:(?:without(?: using)?|no|avoid|skip|via|use|bina) (?:the )?(?:stairs?|staircase|lifts?|elevators?|seedhi(?:yon)?)|(?:lift|stairs?) (?:se|only|avoid|nahi|mat|band|free)|step free|(?:लिफ्ट|सीढ़ियों|सीढियों|सीढ़ी) (?:के बिना|से बचकर|से बच|नहीं|मत|बंद)|बिना (?:सीढ़ियों|सीढियों|सीढ़ी|लिफ्ट)(?: के)?)(?= |$)/g,' ').replace(/\s+/g,' ').trim();
+ if(/^(?:(?:ground|first|second|third) floor |f[0-3] )?(?:lift|लिफ्ट) (?:se|से) (?:hpc|code|m ?\d|एम|vc|main entrance|कोड|एच)/.test(q)){
+   request=q;result.avoid=false;
+ }
+ const matchAt=(t,f)=>match(t.trim(),f);
+ const meaningful=t=>numbers(t).length>0||matchAt(t,current).choices.length>0;
+ let a='',b=request;
+ // Sentences with the destination first, e.g. "Take me to M101 from the CODE lab".
+ const reverse=request.match(/^(.+?) (?:le chalo|jana hai|jaana hai|ले चलो|जाना है) (?:abhi |अभी )?(?:main|mai|mein|मैं|मै) (.+)$/)||
+   request.match(/^(.+?) (?:from|starting from|i am (?:currently )?(?:at|near|in front of)|im (?:at|near|in front of)) (.+)$/);
+ if(reverse&&meaningful(reverse[1])&&meaningful(reverse[2])){
+    a=reverse[2];b=reverse[1];
+ }else{
+   const src=request.replace(/^(?:.*? )?(?:from|starting at|standing at|in front of|outside of|outside|beside|im at|i am at|im near|i am near|standing near|currently at|start at|start is|start position is|my location is|मेरी जगह|शुरुआत) /,'');
+   const sep=/(?:^| )(?:and i (?:want|need|would like) to (?:go to|reach|get to)|i (?:want|need|would like) to (?:go to|reach|get to)|(?:please )?(?:take|guide|direct|navigate) me to|go to|heading to|(?:my )?destination(?: is)?|where is|how (?:can|do) i get to|how to get to|how to reach|directions to|i need|navigate to|show me|towards?|to|se|से|ke (?:saamne|samne|paas|pas|bahar|aage)|के (?:सामने|पास|आगे|बाहर)|mujhe|mujko|mujhko|मुझे|अब|and|और|aur|तक जाना है)(?= |$)/g;
+   for(const m of src.matchAll(sep)){
+     const left=src.slice(0,m.index).trim(),right=src.slice(m.index+m[0].length).trim();
+     if(left&&meaningful(left)&&meaningful(right)){
+       a=left;b=right;break;
+     }
+   }
+   const markedStart=/^(?:from|start at|starting|start is|start position|my location|i am at|i am in |i am by |im at|im near|i am near|at |standing|i am standing|im standing|currently|i am currently|im currently|मैं अभी)|(?:in front of|outside|standing near|ke (?:saamne|samne|paas|pas|bahar)|के (?:सामने|पास|बाहर)|पर हूँ|में हूँ|pe hu|par hu)(?: |$)/.test(request);
+   if(!a&&markedStart&&/(?: take me to | go to | get to | want to | need to | destination is )/.test(request)){
+     return {...result,error:'place'};
+   }
+   if(!a&&markedStart&&!/(?:take me|go to|want to|get to|need to|from here|from my|जाना है|jana hai|jaana hai|yahan se)/.test(request)){
+     a=src;b='';
+   }
+   // Reject incomplete or invalid two-slot requests instead of using a stale origin.
+   if(!a&&/^(?:from |starting at )/.test(request)&&!/^from (?:here|there|my location|current location) /.test(request)&&/ (?:to|towards) /.test(request)){
+     return {...result,error:'start'};
+   }
+ }
+ if(a){
+   const origin=matchAt(a,current);
+   if(origin.uncertain||origin.choices.length!==1)return {...result,error:'start',starts:origin.choices,pending:b};
+   result.source=origin.choices[0].id;
+   if(!b)return {...result,onlyStart:true};
+ }
+ const dest=matchAt(b,places[result.source]?.floor??current);
+ if(!a&&numbers(b).length>1&&dest.choices.length>1)
+   return {...result,error:'pair'};
+ const found=dest.choices.length||numbers(b).length;
+ const cmd=!found&&!a&&!result.avoid&&!result.noLifts&&['next','back','repeat','stop','help'].includes(result.intent)&&result.score>.23?result.intent:null;
+ return {...result,...dest,cmd,intent:a?'route':result.intent};
+}
+// Nonnegative costs. Removing closed edges happens before shortest-path search.
+function route(from,to,noStairs=false,noLifts=false,edges=paths){
+ if(Array.isArray(noLifts)){edges=noLifts;noLifts=false}
+ if(!Object.hasOwn(places,from)||!Object.hasOwn(places,to))return null;
+ const graph=new Map(Object.keys(nodes).map(id=>[id,[]]));
+ for(const e of edges)if(e.open&&!(noStairs&&e.kind==='stairs')&&!(noLifts&&e.kind==='lift')){
+   graph.get(e.a).push([e.b,e]);graph.get(e.b).push([e.a,e]);
+ }
+ const todo=new Set(graph.keys()),dist={[from]:0},parent={};
+ while(todo.size){
+   let u=null;
+   for(const v of todo)if(dist[v]!=null&&(u===null||dist[v]<dist[u]))u=v;
+   if(u===null)break;
+   if(u===to){
+     const ids=[u],used=[];
+     while(u!==from){const [prev,e]=parent[u];ids.unshift(prev);used.unshift(e);u=prev}
+     return {ids,edges:used,cost:dist[to],from,to};
+   }
+   todo.delete(u);
+   for(const [v,e] of graph.get(u)){
+     const alt=dist[u]+e.cost;
+     if(todo.has(v)&&alt<(dist[v]??Infinity)){dist[v]=alt;parent[v]=[u,e]}
+   }
+ }
+ return null;
+}
+function guide(r,l){
+ const spoken=p=>l==='en'&&p.category==='Lift'?'the lift':l==='en'&&p.id==='entry'?'the main entrance':label(p,l);
+ const list=[],a=places[r.from],b=places[r.to],ids=r.ids,steps=r.edges;
+ const say=(f,en,hi,mix,focus)=>list.push({floor:f,text:l==='hi'?hi:l==='mix'?mix:en,focus});
+ const dest=spoken(b);
+ if(a.id===b.id){say(b.floor,'You are already at '+dest+'.','आप पहले से '+dest+' पर हैं।','Aap '+dest+' par hain.',b.id);return list}
+ let i=0;
+ while(i<steps.length){
+   const kind=steps[i].kind,first=nodes[ids[i]],f=first.floor;
+   let j=i+1;
+   while(j<steps.length&&steps[j].kind===kind)j++;
+   const last=nodes[ids[j]],target=places[last.id],goal=spoken(target);
+   if(kind!=='walk'){
+     const fl=floor(last.floor,l),up=last.floor>f;
+     say(f,'Take '+spoken(places[first.id])+(up?' up to the ':' down to the ')+fl.toLowerCase()+'.',label(places[first.id],l)+' से '+fl+' तक '+(up?'ऊपर':'नीचे')+' जाएँ।',(kind==='lift'?'Lift se ':label(places[first.id],l)+' se ')+fl.toLowerCase()+' par jao.',first.id);
+   }else{
+     if(first.id==='entry')say(f,'Walk into the lobby to the main corridor.','लॉबी में सीधे मुख्य गलियारे तक जाएँ।','Lobby mein seedha main corridor tak jao.',first.id);
+     const dx=last.x-first.x,wing=dx<0?['the washrooms','शौचालय','washroom']:['the faculty wing','शिक्षक कक्षों','faculty wing'];
+     if(places[first.id].side==='C'&&dx){
+       say(f,'Leave the cabin wing and walk toward the washrooms. Continue to '+(target.id==='entry'?'the central lobby':goal)+'.','केबिन से शौचालय की तरफ़ चलें और '+(target.id==='entry'?'लॉबी':goal)+' तक जाएँ।','Cabin wing se washrooms ki taraf walk karo. '+(target.id==='entry'?'Lobby':goal)+' tak jao.',last.id);
+     } else if(dx){       const left=(dx<0)===(first.y>150),turn=left?'left':'right',tr=left?'बाएँ':'दाएँ';
+       const prep=first.id==='entry'?'Turn ':('Face the corridor from '+spoken(places[first.id])+'. Turn ');
+       const direction=first.id==='entry'?'':label(places[first.id],l)+(l==='hi'?' से गलियारे की ओर देखकर ':' se corridor ki taraf face karo. Phir ');
+       const mixStart=first.id==='entry'?'':(places[first.id].category==='Lift'?'Lift':label(places[first.id],l))+' se corridor ki taraf dekho. ';
+       const endpoint=target.side==='C'?(l==='hi'?'शिक्षक कक्षों के प्रवेश':l==='mix'?'cabin wing':'the cabin wing beside M001'):goal;
+       say(f,prep+turn+' toward '+wing[0]+'. Continue to '+(target.id==='entry'?'the central lobby':endpoint)+'.',direction+tr+' मुड़ें और '+wing[1]+' की दिशा में '+(target.id==='entry'?'लॉबी':endpoint)+' तक जाएँ।',mixStart+(turn==='left'?'Left':'Right')+' turn lo aur '+(target.id==='entry'?'lobby':target.category==='Lift'?'lift':endpoint)+' tak seedha chalo.',last.id);
+     } else if(first.y===last.y){
+       say(f,'Stay at the same cabin group. Look for '+goal+'.','इसी समूह में '+goal+' की नामपट्टी देखें।','Isi group mein '+goal+' ki nameplate dekho.',last.id);
+     } else if([first.id,last.id].includes('code')&&steps.slice(i,j).some(edge=>edge.evidence.includes('passage'))){
+       say(f,'Use the connecting passage to '+goal+'.','जुड़े हुए रास्ते से '+goal+' तक जाएँ।','Connecting passage se '+goal+' tak jao.',last.id);
+     } else if(target.id!=='entry'){
+       say(f,'Cross the corridor to '+goal+'.','सामने गलियारा पार करके '+goal+' तक जाएँ।','Corridor cross karke '+goal+' tak jao.',last.id);
+     }
+     if(target.id==='entry')say(f,'Follow the lobby to the inside of the entrance doors.','लॉबी से मुख्य प्रवेश के दरवाज़े तक जाएँ।','Lobby se main entrance ke doors tak jao.',last.id);
+     if(j===steps.length&&target.id!=='entry'&&target.side!=='C'&&dx){
+       const isLeft=(dx>0)===(target.side==='N');
+       say(f,'Look for '+dest+' on your '+(isLeft?'left':'right')+'.',dest+' आपके '+(isLeft?'बाईं':'दाईं')+' ओर है।',dest+' aapki '+(isLeft?'left':'right')+' side par hai.',b.id);
+     }
+   }
+   i=j;
+ }
+ if(steps.at(-1).kind!=='walk')say(b.floor,'Stop at '+dest+'.',dest+' पर रुकें।',dest+' par ruko.',b.id);
+ if(b.category==='Cabin'&&!(a.side===b.side&&a.x===b.x&&a.floor===b.floor))
+   say(b.floor,'At the cabin group, check the nameplate for '+dest+'.','शिक्षक कक्षों में '+dest+' की नामपट्टी देखें।','Cabin group mein '+dest+' ki nameplate dekho.',b.id);
+ return list;
+}
+return {floor,label,clean,classify,match,parse,route,guide,all,avoid,numbers};
+})();
+</script>
+<script>/* Small offline dialogue model. Character n-grams tolerate spelling variations.
+   Explicit places always come from the directory, never a similarity score. */
+globalThis.GuideBot=(()=>{
+'use strict';
+const {all,clean}=Nav,P=CAMPUS.places;
+function grams(s){
+ const g=new Set();
+ for(const word of clean(s).split(' ')){
+   const v='^'+word+'$';
+   g.add(v);
+   for(let i=0;i<v.length-2;i++)g.add(v.slice(i,i+3));
+ }
+ return g;
+}
+const examples=CAMPUS.dialogue.map(row=>({...row,tokens:grams(row.phrase)}));
+const df=new Map();
+for(const e of examples)for(const t of e.tokens)df.set(t,(df.get(t)||0)+1);
+const weight=t=>Math.log(1+examples.length/(1+(df.get(t)||0)))**2;
+const mass=set=>Array.from(set).reduce((s,t)=>s+weight(t),0);
+for(const e of examples)e.norm=Math.sqrt(mass(e.tokens));
+function predict(raw){
+ const q=clean(raw).replace(/^hey+ /,'').replace(/^hows it going$/,'how is it going').replace(/^(?:please |can you |could you )/,'').replace(/ please$/,'');
+ if(!q)return '';
+ const tokens=grams(q),norm=Math.sqrt(mass(tokens));
+ let best='',score=0,second=0;
+ for(const e of examples){
+   if(q===e.phrase)return e.intent;
+   let dot=0;
+   for(const t of e.tokens)if(tokens.has(t))dot+=weight(t);
+   const sim=dot/(norm*e.norm);
+   if(sim>score){if(best!==e.intent)second=score;best=e.intent;score=sim}
+   else if(e.intent!==best)second=Math.max(second,sim);
+ }
+ return score>.74&&score-second>.055?best:'';
+}
+function floorIn(q){
+ const patterns=[/\bground\b|\bf0\b|भूतल|ग्राउंड/,/\b(first|1st|f1|floor 1|floor one)\b|पहली|फर्स्ट/,/\b(second|2nd|f2|floor 2|floor two)\b|दूसरी|सेकंड/,/\b(third|3rd|f3|floor 3|floor three)\b|तीसरी|थर्ड/];
+ return patterns.findIndex(re=>re.test(clean(q)));
+}
+function label(p,l){return Nav.label(p,l)}
+function details(p,l){
+ const place=label(p,l),fl=Nav.floor(p.floor,l);
+ let en=place+(p.category==='Cabin'?'’s cabin':'')+' is on the '+fl.toLowerCase()+'.',hi=place+' '+fl+' पर है।',mix=place+' '+fl.toLowerCase()+' par hai.';
+ function extra(a,b,c){en+=' '+a;hi+=' '+b;mix+=' '+c}
+ if(p.category==='Facility')extra('Look beside Stair A.','सीढ़ी ए के पास देखें।','Stair A ke paas dekho.');
+ if(p.category==='Lift')extra('It’s next to Stair B.','यह सीढ़ी बी के पास है।','Stair B ke paas dekho.');
+ if(p.id==='hpc')extra('It’s opposite Stair B.','यह सीढ़ी बी के सामने है।','Stair B ke opposite hai.');
+ if(p.id==='code')extra('It connects to the faculty wing, beside HPC Lab.','यह एच पी सी लैब के पास है और शिक्षक कक्षों से जुड़ी है।','HPC Lab ke paas hai aur faculty wing se connected hai.');
+ if(p.category==='Cabin'){
+   if(p.side==='C')extra('Look for the cabin wing by M001 and M007.','एम 001 और एम 007 के पास केबिन देखें।','M001 aur M007 ke paas cabin wing mein dekho.');
+   else if(p.floor===3)extra('Use the wing connected to CODE Lab.','कोड लैब के पास शिक्षक कक्षों में देखें।','CODE Lab se connected wing mein dekho.');
+   else extra('Check the cabin nameplate in the marked group.','केबिन की नामपट्टी देखें।','Marked group mein nameplate dekho.');
+ }
+ return l==='hi'?hi:l==='mix'?mix:en;
+}
+function interpret(text,r,state){
+ const {from,to,focus,view,lang:l,steps,path}=state;
+ const q=clean(text),named=r.choices.length===1&&!r.uncertain?r.choices[0]:null;
+ const prev=P[focus]||P[to]||P[from];
+ const f=floorIn(q),floor=f<0?(P[from]?.floor??view):f;
+ const L=(en,hi,mix)=>l==='hi'?hi:l==='mix'?mix:en;
+ const F=n=>Nav.floor(n,l),name=p=>label(p,l);
+ const answer=(msg,point,extra={})=>({msg,point:point?.id,...extra});
+ const ask=()=>answer(L('Which place do you mean? You can give me the room number or a name.','कौन सी जगह? कमरे का नंबर या नाम बताइए।','Kaunsi jagah? Room number ya naam batao.'));
+ const intent=predict(q);
+ if(f>=0&&prev&&!named&&/^(is it|is that|was that|was it|kya wo|क्या वो)/.test(q)){
+   const yes=prev.floor===f;
+   return answer((yes?L('Yes. ','हाँ। ','Haan. '):L('No. ','नहीं। ','Nahi. '))+details(prev,l),prev);
+ }
+ if(prev&&/^(?:how .*|take me |directions |navigate |guide me |go )?(?:there|to it|to that room) from /.test(q)&&named)return {action:'route',start:named.id,end:prev.id};
+ if(prev&&named&&/^(?:from |starting at ).*(?:to there|to it|to that room)$/.test(q))return {action:'route',start:named.id,end:prev.id};
+ const missing=()=>answer(L('Tell me the room you’re near and where you want to go.','आप कहाँ हैं और कहाँ जाना है?','Abhi kis room ke paas ho aur kahan jaana hai?'));
+ if(r.source||r.onlyStart||r.error)return null;
+ if(/(?:is|are|kya|abhi|क्या).*(?:open|closed|working|available|free now|in service|khula|chalu|खुला|चालू|मौजूद)|(?:office hours|opening hours|timings|when does)/.test(q))
+  return answer(L('I don’t have live opening hours, occupancy or lift status. I can still help you find the location.','मेरे पास अभी खुलने या लिफ्ट की स्थिति की जानकारी नहीं है। मैं रास्ता बता सकता हूँ।','Mere paas live timings ya lift status nahi hai. Location find karne mein help kar sakta hoon.'));
+ if(/^(?:from there|from that room|wahan se|वहाँ से) /.test(q)&&prev&&named)return {action:'route',start:prev.id,end:named.id};
+ const facility=/\b(loos?|toilets?|rest ?rooms?|wash ?rooms?|bathrooms?|wc|urinal)\b|शौचालय|टॉयलेट|वॉशरूम/.test(q);
+ const aboutPlace=/\b(which floor|what floor|where is|which level|on which floor|tell me about|where can i find|kis floor|kahan hai|kidhar hai)\b|किस (मंजिल|फ्लोर)|कहाँ है/.test(q);
+ if(!facility&&(!named||prev?.category==='Facility')&&/^(?:(?:no |actually |i meant |i mean |what about |the |no the |and |sorry )+)?(?:men|man|mens|gents|boys|male|ladies|women|womens|girls|female|लड़कों|पुरुष|महिला)(?: one| please| का)?$/.test(q)){
+    const id=/\b(women|womens|girls|ladies|female)\b|महिला/.test(q)?'wcw':'wcm';
+    return {action:'route',end:id+(prev?.category==='Facility'?prev.floor:floor),correct:true,relative:true};
+ }
+ if(prev&&f>=0&&!named&&/^(?:what about |on |and |no |i meant |the |actually |show |how about |i am on |im on |the one on )*(?:the )?(?:first|second|third|ground|f[0-3]|[123](?:st|nd|rd)|पहली|दूसरी|तीसरी|भूतल)(?: floor| मंजिल| मंज़िल)?$/.test(q)){
+   if(['Facility','Lift','Stairs'].includes(prev.category))return {action:'route',end:prev.id.slice(0,-1)+f,correct:true};
+ }
+ if(/(?:nearest|closest|nearby|सबसे पास|nazdeek)/.test(q)&&/(?:labs?\b|laborator|classroom|lecture hall|लैब|कक्षा)/.test(q)&&!named){
+   if(!from)return missing();
+   const labs=/labs?\b|laborator|लैब/.test(q);
+   const reachable=all.filter(p=>p.id!==from&&(f<0||p.floor===f)&&(labs?p.category.startsWith('Lab'):p.category==='Classroom'))
+    .map(p=>({p,r:Nav.route(from,p.id,state.avoidStairs,state.avoidLifts)})).filter(x=>x.r).sort((a,b)=>a.r.cost-b.r.cost);
+   const place=reachable[0]?.p;
+   if(!place)return answer(L('No matching room is reachable with both filters.','चुने विकल्पों से कमरा नहीं मिला।','Current filters mein koi room nahi mila.'));
+   return answer(L('The nearest mapped option is ','सबसे पास है ','Nearest option hai ')+name(place)+' · '+F(place.floor)+'. '+L('Want directions?','रास्ता चाहिए?','Route dikhaun?'),place);
+ }
+ if(/^(?:what|which|list|show|tell|how many|all|kaun|kitne|कितने|कौन|सभी)|\b(?:labs|classrooms|teachers|cabins|facilities)\b/.test(q)&&!named&&!facility){
+   let rows=all.filter(p=>f<0||p.floor===f);
+   if(/\blabs?\b|laborator|लैब/.test(q))rows=rows.filter(p=>p.category.startsWith('Lab'));
+   else if(/classroom|lecture hall|rooms|कक्षा/.test(q))rows=rows.filter(p=>p.category==='Classroom');
+   else if(/teacher|faculty|cabin|professor|शिक्षक|केबिन/.test(q))rows=rows.filter(p=>p.category==='Cabin');
+   else if(/how many floors|kitne floor|कितनी मंजिल/.test(q))return answer(L('The map covers four floors, from ground to third. Which one do you need?','नक्शे में भूतल से तीसरी मंज़िल तक चार तल हैं। कौन सा देखना है?','Ground se third floor tak four floors hain. Kaunsa dekhna hai?'));
+   else if(f<0||!/(?:what|show|list|which|कौन)/.test(q))rows=null;
+   if(rows?.length){
+     const excerpt=rows.slice(0,8).map(name).join(', '),where=f<0?'AI Building':F(f);
+     return answer(where+' · '+excerpt+(rows.length>8?L(' and '+(rows.length-8)+' more.',' और '+(rows.length-8)+' जगहें।',' aur '+(rows.length-8)+' more.') :'.')+' '+L('Which one should I show you?','कौन सा दिखाऊँ?','Kaunsa dikhaun?'),null,{options:rows,floor:f});
+   }
+ }
+ if(named&&aboutPlace&&(!from||/which floor|what floor|kis floor|किस फ्लोर|किस मंजिल|tell me about/.test(q))){
+    if(!from&&!/which floor|what floor|kis floor|किस फ्लोर|किस मंजिल|tell me about/.test(q))return null;
+    return answer(details(named,l),named);
+ }
+ if(/\b(nearby|next to|near me|close to|near it|near there|near that|around me|close by|near the|near m\d+|near hpc|near code)\b|के आसपास/.test(q)&&!facility&&!/^(?:i am|im|standing|take me|go to)/.test(q)||intent==='nearby'){
+    const p=named||(/near me|around me/.test(q)?P[from]:prev);
+    if(!p)return ask();
+    const near=all.filter(z=>z.floor===p.floor&&z.id!==p.id&&z.x!==p.x&&z.category!=='Cabin')
+      .sort((a,b)=>Nav.route(p.id,a.id)?.cost-Nav.route(p.id,b.id)?.cost).slice(0,3);
+    const list=near.map(name).join(', ');
+    return answer(L('Near '+name(p)+' you’ll find '+list+'.',''+name(p)+' के पास हैं '+list+'।',name(p)+' ke paas '+list+' hain.'),p,{options:near});
+ }
+ if(/(?:use|take|via|prefer) (?:the )?(?:stairs?|lift|elevator)(?: instead)?$/.test(q)&&!Nav.numbers(q).length&&/^(?:can (?:we|i) |please |lets |)(use|take|via|prefer)/.test(q))return {action:'prefer',lift:!/stair/.test(q)};
+ if(/^(?:allow both|remove filters|clear filters|any route|both are fine)$/.test(q))return {action:'prefer',lift:null};
+ if(r.avoid||r.noLifts||named||r.choices.length||Nav.numbers(q).length)return null;
+ if(intent==='floor'||intent==='destination'||/^(?:what about it|tell me more|and where is that|what floor is that on)$/.test(q))return prev?answer(details(prev,l),prev):ask();
+ if(intent==='there')return prev&&prev.id!==from?{action:'route',end:prev.id,correct:true}:ask();
+ if(intent==='start')return from?answer(L('Your selected start is '+name(P[from])+' on the '+F(P[from].floor).toLowerCase()+'. I can’t track your movement.', 'आपने शुरुआत '+name(P[from])+' से चुनी है। मैं आपकी चाल ट्रैक नहीं करता।','Start '+name(P[from])+' hai. Live tracking nahi hai.'),P[from]):missing();
+ if(intent==='other'){
+   if(!path)return missing();
+   if(!path.edges.some(e=>e.kind!=='walk'))return answer(L('This route uses the same corridor. I don’t have a second mapped path here.','इस तल पर एक ही गलियारा दर्ज है।','Is floor par ek hi corridor mapped hai.'));
+   const useLift=path.edges.some(e=>e.kind==='stairs');
+   return answer(useLift?L('We can take the lift. Say “use the lift” to switch.','लिफ्ट का विकल्प है। लिफ्ट चुनें।','Lift bhi hai. Switch karne ke liye bolo, use the lift.'):L('We can use stairs. Say “use stairs” to switch.','सीढ़ियों का विकल्प है। सीढ़ियाँ चुनें।','Stairs bhi hain. Switch karne ke liye bolo, use stairs.'));
+ }
+ if(intent==='same'){
+   if(!from||!prev||prev.id===from)return missing();
+   const same=prev.floor===P[from].floor;
+   return answer((same?L('Yes. ','हाँ। ','Haan. '):L('No. ','नहीं। ','Nahi. '))+details(prev,l),prev);
+ }
+ if(intent==='reverse')return from&&to?{action:'route',start:to,end:from}:missing();
+ if(intent==='steps')return steps.length?answer(L('There are '+steps.length+' steps. Say “repeat step two” to hear one again.','कुल '+steps.length+' चरण हैं।','Total '+steps.length+' steps hain.')):missing();
+ if(intent==='why')return path?answer(L('I used the shortest mapped path with your current filters. I can switch between the lift and stairs.','मैंने आपके चुने विकल्पों से नक्शे का सबसे छोटा रास्ता चुना है।','Tumhare filters ke hisaab se shortest mapped route choose kiya hai.')):missing();
+ if(intent==='time')return answer(L('I don’t have measured distances or walking times.'+(steps.length?' Your current route has '+steps.length+' steps.':''),'मेरे पास दूरी या समय का पक्का माप नहीं है।','Exact distance ya walking time ka data nahi hai.'));
+ const social={
+ good:['Glad to hear it. Are you headed to class or exploring the building?','अच्छा लगा! कक्षा जा रहे हैं या भवन देख रहे हैं?','Good to hear! Class ja rahe ho ya building explore kar rahe ho?'],
+ bad:['That sounds frustrating. Let’s take it one step at a time. Is there a room number or sign near you?','आइए एक बार में एक कदम चलें। पास में कौन सा संकेत है?','Chalo step by step chalte hain. Paas mein koi room number ya sign hai?'],
+ campus:['I cover the AI / New Building at MITS Gwalior. There are four mapped floors, two staircases and lifts. Would you like to explore the labs or find a teacher?','मैं एम आई टी एस ग्वालियर के एआई भवन के चार तल दिखा सकता हूँ। लैब या शिक्षक खोजें?','Main MITS Gwalior ki AI Building ke four floors cover karta hoon. Lab ya teacher find karna hai?'],
+ boo:['Want a campus joke or a quick tour of the labs?','चुटकुला सुनें या लैब की सूची देखें?','Joke sunoge ya labs ka quick tour chahiye?'],
+ hello:['Hi! I’m CampusCue. What are you looking for today?','नमस्ते! मैं कैंपस क्यू हूँ। आप क्या ढूँढ रहे हैं?','Hey! Main CampusCue hoon. Aaj kya dhundh rahe ho?'],
+ well:['Doing well, thanks! How’s your day on campus going?','मैं ठीक हूँ! आपका दिन कैसा जा रहा है?','Main badhiya hoon! Campus mein aaj ka din kaisa ja raha hai?'],
+ about:['I’m CampusCue, your guide to the AI Building at MITS. Ask me about a lab, teacher, room or facility.','मैं कैंपस क्यू हूँ। एआई भवन में लैब, शिक्षक या कमरा खोजने में मदद करता हूँ।','Main CampusCue hoon. AI Building mein room, teacher ya lab find karne mein help karunga.'],
+ help:['Tell me a room you can see, and I’ll help you get oriented. You can also ask “Which labs are on the third floor?”','अपने पास का कमरा बताएं। आप किसी भी तल की लैब भी पूछ सकते हैं।','Koi nearby room batao. Ya poochho, third floor par kaun si labs hain?'],
+ thanks:['You’re welcome! Need help finding anything else?','खुशी हुई! और कुछ ढूँढना है?','Welcome! Aur kuch find karna hai?'],
+ bye:['See you around campus!','फिर मिलेंगे!','Bye! Campus mein phir milenge.'],
+ decline:['Okay. I’ll keep your current map here.','ठीक है। नक्शा यहीं रहेगा।','Okay, map yahin rahega.'],
+ joke:['Why did the student bring a ladder to college? To get into higher education.','कंप्यूटर को ठंड क्यों लगी? उसकी विंडोज़ खुली थीं।','Computer ko thand kyun lagi? Uski Windows open thi.']
+ };
+ if(social[intent])return answer(L(...social[intent]));
+ return null;
+}
+return {predict,interpret,details,floorIn};
+})();
+</script>
+<script>globalThis.Voice=(()=>{
+'use strict';
+let request=null,rate=1,preference='online',speaker='shubh';
+const cache=new Map();
+let state={whisper:false,en:false,hi:false,cloud:false},playing=null,url='',serial=0,recorder=null,browser=null,writing=false,stream,timeout;
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+async function init(){
+ window.speechSynthesis?.getVoices();
+ if(location.protocol!=='file:'){
+   try{const r=await fetch('/api/status',{signal:AbortSignal.timeout(2500)});if(r.ok){const t=await r.json(); if(typeof t.whisper==='boolean')state=t}}catch{}
+ }
+ return state;
+}
+function stop(){
+ serial++;request?.abort();request=null;
+ window.speechSynthesis?.cancel();
+ releaseAudio();
+}
+function releaseAudio(){
+ if(playing){playing.onended=playing.onerror=null;playing.pause();playing=null}
+ if(url){URL.revokeObjectURL(url);url=''}
+}
+function configure(prefs){
+ if(prefs?.rate)rate=Math.min(1.25,Math.max(.75,Number(prefs.rate)));
+ if(prefs?.voice){preference=prefs.voice;retryAfter=0}
+ if(prefs?.speaker)speaker=prefs.speaker;
+ return {rate,voice:preference,speaker};
+}
+function pronounce(text,l){
+ const hi=l==='hi';
+ const words=hi?'शून्य एक दो तीन चार पाँच छह सात आठ नौ'.split(' '):'zero one two three four five six seven eight nine'.split(' ');
+ return text.replace(/M\s?(\d{3})/gi,(_,n)=>(hi?'एम ':'M ')+Array.from(n,d=>words[+d]).join(' '))
+  .replace(/एम\s*(\d{3})/g,(_,n)=>'एम '+Array.from(n,d=>words[+d]).join(' '))
+  .replace(/Dr\.\s/g,'Doctor ').replace(/डॉ\.\s/g,'डॉक्टर ').replace(/\bCIoT\b/gi,'C I O T').replace(/\bHPC\b/g,'H P C').replace(/\bCST\b/g,'C S T')
+  .replace(/\bVC\b/g,'V C').replace(/CODE Lab/g,'Code Lab').replace(/\bMITS\b/g,'M I T S')
+  .replace(/\bF([123])\b/g,(_,d)=>['','first floor','second floor','third floor'][+d])
+  .replace(/\bG\b/g,'ground floor').replace(/·/g,', ').replace(/’/g,"'").replace(/\s+/g,' ').trim();
+}
+// Only change spelling for pronunciation. "Left turn lo" must never become a Hindi translation.
+const particles={main:'मैं',mein:'में',ki:'की',ke:'के',ka:'का',ko:'को',kehte:'कहते',kis:'किस',koi:'कोई',keval:'केवल',toh:'तो',tumhare:'तुम्हारे',dekho:'देखो',dekh:'देख',dekhen:'देखें',phir:'फिर',ab:'अब',abhi:'अभी',aaj:'आज',aap:'आप',aapki:'आपकी',aapka:'आपका',aapko:'आपको',aao:'आओ',kya:'क्या',kyun:'क्यों',kahan:'कहाँ',kaunsa:'कौनसा',kaunsi:'कौनसी',se:'से',seedha:'सीधा',tak:'तक',par:'पर',pe:'पे',dhundh:'ढूँढ',rahe:'रहे',raha:'रहा',rahega:'रहेगा',hain:'हैं',hai:'है',hoon:'हूँ',ho:'हो',tum:'तुम',paas:'पास',neeche:'नीचे',upar:'ऊपर',taraf:'तरफ़',jao:'जाओ',lo:'लो',karo:'करो',chalo:'चलो',kar:'कर',karna:'करना',karoge:'करोगे',karunga:'करूँगा',sakta:'सकता',sahi:'सही',wala:'वाला',wali:'वाली',aur:'और',ya:'या',kaise:'कैसे',kaisa:'कैसा',jana:'जाना',jaana:'जाना',yahin:'यहीं',nahi:'नहीं',nahiin:'नहीं',nahiye:'नहीं',hatao:'हटाओ',liye:'लिए',badalne:'बदलने',ek:'एक',isi:'इसी',is:'इस',ruko:'रुको',milenge:'मिलेंगे',mila:'मिला',batao:'बताओ',bolo:'बोलो',kuch:'कुछ',samajh:'समझ',aaya:'आया',ye:'ये',hisaab:'हिसाब',badhiya:'बढ़िया',din:'दिन',chalte:'चलते',mere:'मेरे',dhundo:'ढूँढो'};
+const phonemes={left:'लेफ्ट',right:'राइट',turn:'टर्न',corridor:'कॉरिडोर',walk:'वॉक',cross:'क्रॉस',entrance:'एंट्रेंस',main:'मेन',lift:'लिफ्ट',lifts:'लिफ्ट्स',floor:'फ्लोर',ground:'ग्राउंड',first:'फ़र्स्ट',second:'सेकंड',third:'थर्ड',wing:'विंग',faculty:'फैकल्टी',cabin:'केबिन',group:'ग्रुप',nameplate:'नेमप्लेट',connecting:'कनेक्टिंग',connected:'कनेक्टेड',passage:'पैसेज',stairs:'स्टेयर्स',stair:'स्टेयर',side:'साइड',lobby:'लॉबी',door:'डोर',doors:'डोर्स',room:'रूम',lab:'लैब',labs:'लैब्स',code:'कोड',use:'यूज़',face:'फेस',office:'ऑफ़िस',washroom:'वॉशरूम',washrooms:'वॉशरूम्स',"men's":'मेन्स',"women's":'विमेन्स',start:'स्टार्ट',route:'रूट',doctor:'डॉक्टर',opposite:'ऑपोज़िट',zero:'ज़ीरो',one:'वन',two:'टू',three:'थ्री',four:'फोर',five:'फ़ाइव',six:'सिक्स',seven:'सेवन',eight:'एट',nine:'नाइन',campuscue:'कैंपस क्यू',campus:'कैंपस',a:'ए',b:'बी',c:'सी',h:'एच',p:'पी',m:'एम',v:'वी',i:'आई',o:'ओ',t:'टी',s:'एस'};
+function mixedScript(input,local=false){
+ let text=input.replace(/\bmain (entrance|corridor)\b/gi,(_,noun)=>(local?'मेन ':'Main ')+noun);
+ if(local)for(const p of Nav.all.filter(p=>p.category==='Cabin'))text=text.replace(p.name.replace('Dr. ','Doctor '),p.hindi.replace('डॉ.','डॉक्टर'));
+ return text.replace(/[A-Za-z]+(?:'[A-Za-z]+)?/g,w=>{
+   const k=w.toLowerCase();
+   if(w==='Main'&&/\bMain (entrance|corridor)\b/i.test(text))return local?'मेन':'Main';
+   return Object.hasOwn(particles,k)?particles[k]:local&&Object.hasOwn(phonemes,k)?phonemes[k]:w;
+ });
+}
+// Match by name and locale because voiceURI varies across browsers.
+function isGoogleUS(v){
+ return /^google us english(?:[ ·-]+en[-_]us)?$/i.test(v.name.trim())&&v.lang.toLowerCase().replace('_','-')==='en-us';
+}
+const defaultVoice=()=> 'online';
+const onlineReady=()=>state.cloud&&Date.now()>=retryAfter;
+let ready;
+function waitForVoices(){
+ const synth=window.speechSynthesis;
+ if(!synth?.addEventListener||synth.getVoices().some(isGoogleUS))return null;
+ if(!ready)ready=new Promise(resolve=>{
+   const finish=()=>{synth.removeEventListener('voiceschanged',changed);clearTimeout(timer);resolve()};
+   const changed=()=>{if(synth.getVoices().some(isGoogleUS))finish()};
+   const timer=setTimeout(finish,700);
+   synth.addEventListener('voiceschanged',changed);
+ });
+ return ready;
+}
+function deviceVoices(l){
+ const voices=window.speechSynthesis?.getVoices()||[];
+ function rank(v){
+  const lang=v.lang.toLowerCase().replace('_','-');
+  return (lang===(l==='hi'?'hi-in':'en-in')?100:lang==='hi-in'?82:40)+(/neural|natural|premium|enhanced|online|google/i.test(v.name)?25:0);
+ }
+ return voices.filter(v=>new RegExp(l==='hi'?'^hi':l==='en'?'^en':'^(hi|en)','i').test(v.lang)).sort((a,b)=>rank(b)-rank(a));
+}
+// A key entered on the private mobile site lives only in this tab. No URL or storage.
+let sessionKey='',retryAfter=0;
+function connect(key){
+ if(!state.allowSessionKey)return;
+ stop();cache.clear();retryAfter=0;
+ sessionKey=key.trim();
+ state.cloud=!!sessionKey;
+ configure({voice:'online',speaker:'shubh'});
+}
+function post(endpoint,l,body,signal){
+ if(!['speak','chat'].includes(endpoint)||!['en','hi','mix'].includes(l))throw Error();
+ return fetch('/api/'+endpoint+'?lang='+l,{
+  method:'POST',mode:'same-origin',redirect:'error',cache:'no-store',signal,
+  headers:{'X-CampusCue':'1','Content-Type':'application/json'},
+  body:JSON.stringify(sessionKey?{...body,sessionKey}:body)
+ });
+}
+// Some English voices silently skip Devanagari. Sound out the same words on fallback.
+function roman(text){
+ const consonants='क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह'.split(' ');
+ const sounds='k kh g gh ng ch chh j jh ny t th d dh n t th d dh n p ph b bh m y r l v sh sh s h'.split(' ');
+ const letters={'अ':'a','आ':'aa','इ':'i','ई':'ee','उ':'u','ऊ':'oo','ए':'ay','ऐ':'ai','ओ':'o','औ':'au','ऋ':'ri','ं':'n','ँ':'n','ा':'aa','ि':'i','ी':'ee','ु':'u','ू':'oo','े':'ay','ै':'ai','ो':'o','ौ':'au','ृ':'ri','्':'','़':'','।':'.'};
+ return text.normalize('NFD').replace(/[\u0900-\u097f]/g,(c,i,s)=>{
+   if(c>='०'&&c<='९')return String(c.charCodeAt(0)-0x966);
+   const k=consonants.indexOf(c);
+   if(k<0)return letters[c]??c;
+   const next=s[i+(s[i+1]==='़'?2:1)];
+   return sounds[k]+(consonants.includes(next)||next==='ं'||next==='ँ'?'a':'');
+ });
+}
+async function say(text,l,notify,done=()=>{}){
+ stop();
+ const run=serial,lang=l==='mix'?'hi':l,msg=pronounce(text,l);
+ const voice=preference,selected=speaker;
+ const choices=voice==='online'||voice==='auto'?['online','google','local','device']:
+    voice==='google-us'?['google','local','device']:voice==='local'?['local','google','device']:['device'];
+ let attempt=0,cloudFailed=false;
+ const advance=async()=>{
+   if(run!==serial)return;
+   const turn=++attempt,engine=choices.shift();
+   const active=()=>run===serial&&attempt===turn;
+   const complete=()=>{if(active()){stop();notify('');done()}};
+   if(!engine){notify(cloudFailed?'Sarvam unavailable. Check your key or connection. No voice available.':'No voice available. Use the written directions.');return}
+   if(engine==='online'&&!onlineReady()){cloudFailed=state.cloud;return advance()}
+   if(engine==='local'&&!state[lang])return advance();
+   if(engine==='device'||engine==='google'){
+     if(!window.speechSynthesis)return advance();
+     if(engine==='google'){
+       const pending=waitForVoices();
+       if(pending)await pending;
+       if(!active())return;
+     }
+     const list=deviceVoices(l);
+     const chosen=engine==='google'?deviceVoices('en').find(isGoogleUS):
+       list.find(v=>v.voiceURI===voice)||list.find(v=>!isGoogleUS(v))||(voice==='device'&&list[0]);
+     if(!chosen&&(engine==='google'||list.length>0))return advance();
+     const line=l==='mix'&&/^hi/i.test(chosen?.lang||'')?mixedScript(msg,true):
+       /^en/i.test(chosen?.lang||'')?roman(msg):msg;
+     try{
+       const read=new SpeechSynthesisUtterance(line);
+       read.lang=chosen?.lang||(l==='hi'?'hi-IN':'en-IN');read.rate=.91*rate;read.pitch=1;
+       if(chosen)read.voice=chosen;
+       read.onend=complete;
+       read.onerror=()=>{if(active())advance()};
+       notify(cloudFailed?'Sarvam unavailable. Using '+(chosen?.name||'browser voice')+'.':'');
+       window.speechSynthesis.speak(read);
+     }catch{if(active())return advance()}
+     return;
+   }
+   const online=engine==='online';
+   const line=l==='mix'?mixedScript(msg,!online):msg;
+   const who=online?selected:voice==='local'?selected:'auto';
+   const key=JSON.stringify([engine,line,l,who]);
+   const fail=()=>{
+     if(!active())return;
+     cache.delete(key);
+     if(online){cloudFailed=true;retryAfter=Date.now()+30000}
+     releaseAudio();
+     return advance();
+   };
+   try{
+     let data=cache.get(key);
+     if(!data){
+       notify(online?'Preparing voice…':'');
+       const controller=request=new AbortController();
+       const timer=setTimeout(()=>controller.abort(),online?8500:30000);
+       try{
+         const response=await post('speak',l,{text:line,engine,speaker:who},controller.signal);
+         if(!response.ok)throw Error();
+         data=await response.blob();
+         if(!active())return;
+         if(!data.size||!data.type.startsWith('audio/'))throw Error();
+         if(cache.size>=28)cache.delete(cache.keys().next().value);
+         cache.set(key,data);
+       }finally{clearTimeout(timer);if(request===controller)request=null}
+     }
+     if(!active())return;
+     url=URL.createObjectURL(data);
+     const player=playing=new Audio(url);
+     player.playbackRate=rate;player.preservesPitch=true;
+     player.onended=complete;player.onerror=fail;
+     await player.play();
+     if(active())notify(cloudFailed?'Sarvam unavailable. Using local voice.':'');
+   }catch{return fail()}
+ };
+ return advance();
+}
+async function listen(lang,done,update){
+ if(writing)return;
+ if(recorder){if(recorder.state==='recording')recorder.stop();return}
+ if(browser){browser.stop();return}
+ stop();
+ const error=()=>update('idle','Microphone unavailable. Check permission or type the room.');
+ if(!state.whisper){
+   if(!Recognition){update('idle','No speech recognizer here. Type a room or run Setup_Voice.bat.');return}
+   try{
+    const b=browser=new Recognition();
+    b.lang=lang==='hi'?'hi-IN':'en-IN';b.continuous=false;b.interimResults=false;b.maxAlternatives=4;
+    let sent=false;
+    b.onresult=e=>{sent=true;update('idle','');done(Array.from(e.results[0],a=>a.transcript))};
+    b.onerror=()=>{sent=true;update('idle','Browser speech unavailable. Try typing or use local Whisper.')};
+    b.onend=()=>{browser=null;if(!sent)update('idle','No speech detected. Type or try again.')};
+    b.start();update('record','Listening in browser…');
+   }catch{browser=null;error()}
+   return;
+ }
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){error();return}
+ const release=()=>{clearTimeout(timeout);stream?.getTracks().forEach(t=>t.stop());stream=null;recorder=null};
+ writing=true;update('busy','Allow microphone access…');
+ try{
+   stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+   const chunks=[],r=recorder=new MediaRecorder(stream);
+   r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+   r.onstop=async()=>{
+     release();writing=true;update('busy','Whisper is transcribing…');
+     try{
+       const result=await fetch('/api/transcribe?lang='+lang,{method:'POST',headers:{'Content-Type':'application/octet-stream','X-CampusCue':'1'},body:new Blob(chunks),signal:AbortSignal.timeout(120000)});
+       if(!result.ok)throw Error();
+       const {text}=await result.json();
+       update('idle',text?'':'No clear speech. Say the room slowly or type it.');
+       if(text)done(text);
+     }catch{update('idle','Whisper could not decode this. Type a room or try again.')}
+     finally{writing=false}
+   };
+   r.start();writing=false;update('record','Tap again to finish · 12 seconds maximum');
+   timeout=setTimeout(()=>{if(r.state==='recording')r.stop()},12000);
+ }catch{release();writing=false;error()}
+}
+return {init,listen,connect,post,onlineReady,say,stop,configure,defaultVoice,isGoogleUS,deviceVoices,pronounce,mixedScript};
+})();
+</script>
+<script>(()=>{
+'use strict';
+const $=id=>document.getElementById(id), {places:P,nodes:N,context}=CAMPUS, {all,guide,route,parse,clean}=Nav;
+const tags=['G','F1','F2','F3'],lang=()=>$('language').value,L=(en,hi,mix=en)=>[en,hi,mix][['en','hi','mix'].indexOf(lang())],
+ name=p=>Nav.label(p,lang()),floor=f=>Nav.floor(f,lang()),code=p=>name(p)+' · '+tags[p.floor],
+ esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+ button=(id,fn)=>$(id).addEventListener('click',fn);
+let from='',to='',view=0,current=0,path=null,steps=[],zoom=1,mode={},linked='',invalid=false,awaitingStart=false;
+const params=new URLSearchParams(location.search),exists=k=>!!k&&Object.hasOwn(P,k);
+function linkedPlace(key){
+ const id=(params.get(key)||'').toLowerCase().trim();
+ if(exists(id))return id;
+ if(params.has(key))invalid=true;
+ return '';
+}
+from=linked=linkedPlace('from');to=linkedPlace('to');
+if(invalid){from=to=linked=''}
+$('noStairs').checked=params.get('avoid')==='1';
+$('noLifts').checked=params.get('avoidLifts')==='1';
+if(['en','hi','mix'].includes(params.get('lang')))$('language').value=params.get('lang');
+Voice.configure({voice:Voice.defaultVoice(lang())});
+function options(id){
+ const groups=tags.map((tag,i)=>`<optgroup label="${floor(i)}">${all.filter(p=>p.floor===i).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value="${p.id}">${esc(code(p))}</option>`).join('')}</optgroup>`).join('');
+ $(id).innerHTML=`<option value="">${L('Select','चुनें','Chuno')}</option>`+groups;
+}
+function localize(){
+ document.documentElement.lang=lang()==='hi'?'hi':'en';
+ for(const [id,words] of Object.entries({
+  headline:['Find your way','रास्ता खोजें','Rasta dhundho'],
+  talkLabel:['Tap to speak','बोलने के लिए दबाएँ','Bolne ke liye tap karo'],
+  planTitle:['Plan a route','रास्ता चुनें','Route chuno'],clear:['Reset','रीसेट'],fromTitle:['Start','शुरुआत','Kahan se'],toTitle:['Destination','मंज़िल','Kahan tak'],
+  avoidLabel:['Avoid stairs','सीढ़ियाँ न लें','Stairs avoid karo'],liftLabel:['Avoid lifts','लिफ्ट न लें','Lift avoid karo'],autoLabel:['Voice','आवाज़','Voice'],dirTitle:['Directory','सूची'],
+  readLabel:['Replay all','सभी सुनें','Sab suno'],stopLabel:['Stop','रोकें','Roko'],
+ }))$(id).textContent=L(...words);
+ $('legend').innerHTML=[['',L('Start','शुरुआत')],['dest',L('Destination','मंज़िल')],['lab',L('Lab','लैब')],['path',L('Route','रास्ता')]].map(([k,t])=>`<span><i class="${k}"></i>${t}</span>`).join('');
+ options('from');options('to');status();
+}
+let focusPlace='',relative='',awaitingChoice=null,cloudJob=null,history=[];
+function getMode(){
+ const p=Voice.configure(),list=Voice.deviceVoices(lang()),hasGoogle=Voice.deviceVoices('en').some(Voice.isGoogleUS);
+ const result=p.voice==='online'&&mode.cloud&&Voice.onlineReady()?(p.speaker==='priya'?'Priya':'Shubh')+' · Sarvam':
+    ['online','google-us'].includes(p.voice)&&hasGoogle?'Google US English (en-US)':
+    p.voice==='local'||(p.voice==='online'||p.voice==='google-us')&&mode[lang()==='en'?'en':'hi']?'Piper':
+    list.find(v=>v.voiceURI===p.voice)?.name||'Browser voice';
+ return (mode.whisper?'Whisper small':'Browser mic')+' · '+result;
+}
+function status(){
+ $('talk').title=getMode();
+ $('audioSetup').title=L('Voice settings','आवाज़ के विकल्प');
+}
+function remember(role,text){
+ if(!text)return;
+ const chat=$('thread'),item=document.createElement('div');
+ item.className=role;item.textContent=text;
+ item.setAttribute('aria-label',role==='user'?'You':'CampusCue');
+ chat.append(item);chat.hidden=false;$('sample').hidden=true;
+ history.push({role,content:text});
+ while(history.length>12){history.shift();chat.firstChild.remove()}
+ chat.scrollTop=chat.scrollHeight;
+}
+function interruptCloud(){
+ if(cloudJob){cloudJob.abort();cloudJob=null}
+}
+function reply(text,speak=true){
+ remember('assistant',text);
+ if(!speak||!$('auto').checked)return;
+ $('quickStop').hidden=false;
+ Voice.say(text,lang(),message=>{
+   notice(message);
+   if(/failed|No voice|No matching/.test(message))$('quickStop').hidden=true;
+ },()=>{$('quickStop').hidden=true});
+}
+const notice=(t='')=>$('voiceStatus').textContent=t;
+function hideResults(){awaitingChoice=null;$('results').hidden=true;$('results').replaceChildren()}
+function stop(){interruptCloud();Voice.stop();notice();$('quickStop').hidden=true;$('silence').disabled=true}
+function instructions(){
+ if(!from&&to)return L('Where are you standing? Say or type your starting room.','आप कहाँ हैं? अपना कमरा बोलें या लिखें।','Abhi kis room ke paas ho?');
+ if(!to)return L('Choose a destination on the map or by name.','नक्शे पर या नाम से मंज़िल चुनें।','Map par ya naam se destination chuno.');
+ if($('noStairs').checked&&$('noLifts').checked&&P[from].floor!==P[to].floor)
+  return L('Changing floors requires stairs or a lift. Turn off one of the two filters.','मंज़िल बदलने के लिए सीढ़ी या लिफ्ट चाहिए। एक विकल्प हटाएँ।','Floor badalne ke liye ek filter hatao.');
+ return L('No open route with these settings. Check with building staff.','कोई खुला रास्ता नहीं मिला। स्टाफ से पूछें।','Open route nahi mila. Staff se poochho.');
+}
+function plan(read=true){
+ stop();hideResults();current=0;
+ $('from').value=from;$('to').value=to;$('swapRoute').disabled=!(to&&from);
+ path=(from&&to)?route(from,to,$('noStairs').checked,$('noLifts').checked):null;
+ steps=path?guide(path,lang()):[];
+ view=P[from]?.floor??P[to]?.floor??view;zoom=1;
+ awaitingStart=!!to&&!from;
+ const hint=$('origin');
+ hint.textContent=invalid?L('Unknown location link. Choose a start.','शुरुआत चुनें।'):awaitingStart?instructions():from===linked&&linked&&!to?L('Start selected. Just say your destination.','अब सिर्फ़ मंज़िल बताएं।','Bas destination bolo.'):from&&to&&!path?instructions():'';
+ hint.hidden=!hint.textContent;
+ $('sample').textContent=awaitingStart?L('Which room are you near?','आप किस कमरे के पास हैं?','Kis room ke paas ho?'):from?
+ L('From '+name(P[from])+' · Try “CODE Lab”',name(P[from])+' से · “कोड लैब” बोलें',name(P[from])+' se · “CODE Lab” bolo'):
+ L('Hi, I’m CampusCue. Try “M104 to HPC Lab” or ask me about a room.','नमस्ते! कमरा या रास्ता पूछें, जैसे “एम 104 से कोड लैब”।','Hi! Mujhse poochho, “M104 se HPC Lab kaise jaun?”');
+ $('query').placeholder=awaitingStart?L('Your starting room','आपका कमरा','Start room'):L('Ask CampusCue…','सवाल पूछें…','CampusCue se poochho…');
+ focusPlace=to||from||'';
+ renderGuide();draw(true);
+ if(read&&(to||from)){
+   reply(routeReply(),!steps.length);
+   if(steps.length&&$('auto').checked)play(0,true);
+ }
+}
+function setTo(id){invalid=false;to=id;if(!id||!id.startsWith(relative))relative='';plan()}
+function setStart(id){
+ invalid=false;from=id;
+ if(id&&relative&&to&&exists(relative+P[id].floor))to=relative+P[id].floor;
+ relative='';plan();
+}
+function renderGuide(){
+ const hasSteps=steps.length>0;
+ $('routeTitle').textContent=to&&from?name(P[from])+' → '+name(P[to]):L('Directions','निर्देश','Directions');
+ $('routeInfo').textContent='';
+ $('steps').replaceChildren();
+ document.querySelector('.controls').hidden=!hasSteps;
+ $('audioTools').hidden=!hasSteps||!$('auto').checked;
+ document.querySelector('.guide').hidden=!to;
+ if(!hasSteps){
+   $('steps').innerHTML=`<p class="message">${esc(instructions())}</p>`;return
+ }
+ const via=path.edges.find(e=>e.kind!=='walk')?.kind;
+ const seq=Array.from(new Set(path.ids.map(x=>tags[N[x].floor]))).join(' → ');
+ const info=[seq,via==='lift'?L('Via lift','लिफ्ट से','Lift se'):via==='stairs'?L('Via stairs','सीढ़ियों से','Stairs se'):'',L('Shortest mapped route','नक्शे का सबसे छोटा रास्ता','Shortest mapped route')];
+ if(P[to].category==='Cabin')info.push(L('Shared cabin entrance','साझा प्रवेश','Shared cabin entrance'));
+ if($('auto').checked)info.push(L('Tap a step to hear it','एक चरण सुनने के लिए उसे दबाएँ','Step sunne ke liye tap karo'));
+ $('routeInfo').textContent=info.filter(Boolean).join(' · ');
+ $('steps').innerHTML=steps.map((s,i)=>`<button data-step="${i}" class="step"><span class="num">${i+1}</span><span>${esc(s.text)}</span><small>${tags[s.floor]}</small></button>`).join('');
+ highlight();
+}
+function highlight(){
+ for(const el of $('steps').querySelectorAll('[data-step]')){
+  const active=+el.dataset.step===current;
+  el.classList.toggle('current',active);el.setAttribute('aria-current',active?'step':'false');
+ }
+ $('prev').disabled=current===0;$('prev').textContent=L('Back','पीछे','Peeche');
+ $('progress').textContent=(current+1)+' / '+steps.length;
+ $('next').textContent=current===steps.length-1?L('First step','पहला चरण','Pehla step'):L('Next step','आगे','Aage');
+}
+function play(i,whole=false){
+ stop();
+ if(!steps.length){notice(instructions());return}
+ if(i<0||i>=steps.length){notice(L('Choose a step from 1 to ','चरण चुनें, 1 से ')+steps.length);return}
+ current=i;view=steps[i].floor;highlight();draw(true);
+ if(!$('auto').checked)return;
+ $('quickStop').hidden=false;$('silence').disabled=false;
+ const out=lang(),items=steps;
+ let msg=items[i].text;
+ if(whole&&!i)msg=Nav.label(P[to],out)+'. '+Nav.floor(P[to].floor,out)+'. '+msg;
+ Voice.say(msg,out,t=>{notice(t);if(/failed|No matching|No voice/.test(t)){$('quickStop').hidden=true;$('silence').disabled=true}},()=>{
+  if(whole&&i+1<steps.length)play(i+1,true);
+  else {$('quickStop').hidden=true;$('silence').disabled=true}
+ });
+}
+function nextStep(){play(current===steps.length-1?0:current+1)}
+function mapText(x,y,label,size=16,color='#2f4b3a'){
+ return `<text x="${x}" y="${y}" font-size="${size}" fill="${color}">${esc(label)}</text>`;
+}
+function draw(recenter=false){
+ $('floorTitle').textContent=floor(view);
+ const active=new Set(path?path.ids.map(id=>N[id].floor):from?[P[from].floor]:[]);
+ if(to)active.add(P[to].floor);
+ $('floors').innerHTML=tags.map((t,i)=>`<button data-floor="${i}" aria-pressed="${i===view}" class="${i===view?'activeFloor ':''}${active.has(i)?'onRoute':''}">${t}</button>`).join('');
+ $('mapNote').className='mapNote'+(view===3?' warn':'');
+ $('mapNote').textContent=view===3?L('F3 is approximate. Cabin names share the faculty wing entrance.','तीसरा तल अनुमानित है। शिक्षक कक्षों का प्रवेश साझा है।','F3 approximate hai. Cabins ka entry common hai.'):L('Tap a place to select it. Swipe to see more of the floor.','जगह चुनें। पूरा तल देखने के लिए नक्शा खिसकाएँ।','Jagah select karo. Map side mein swipe karo.');
+ let svg=`<defs><pattern id="stripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="8" height="8" fill="#f6f6ed"/><path d="M0 0v8" stroke="#e3e7d9" stroke-width="2"/></pattern></defs>
+ <rect x="0" y="14" width="1200" height="272" rx="12" fill="white" stroke="#819579" stroke-width="3"/>
+ <path d="M10 150H1190" stroke="#bcc8af" stroke-width="2" stroke-dasharray="7 10"/>`;
+ for(const e of context.filter(p=>+p.floor===view)){
+   const x=+e.left,y=e.side==='N'?18:186,w=e.right-x;
+   svg+=`<rect x="${x+3}" y="${y}" width="${w-6}" height="96" rx="6" fill="url(#stripe)" stroke="#d9decf"/>`+mapText(x+w/2,y+53,e.label,w<100?13:16,'#586854');
+ }
+ if(view===0)svg+='<rect x="825" y="186" width="66" height="96" rx="5" fill="#f2f4e7"/>';
+ if(view===3)svg+='<path d="M960 114V186" stroke="#95b8b4" stroke-width="16" opacity=".4"/><path d="M960 114V186" stroke="#489692" stroke-width="2" stroke-dasharray="4 5"/>';
+ const rooms=all.filter(p=>p.floor===view);
+ for(const p of rooms){
+   const stack=rooms.filter(r=>p.left===r.left&&p.right===r.right&&p.side===r.side);
+   const h=(p.side==='C'?264:96)/stack.length,offset=stack.indexOf(p)*h;
+   const w=p.right-p.left,c=p.left+w/2,y=(p.side==='S'?186:18)+offset;
+   const start=p.id===from,end=p.id===to||p.id===focusPlace&&focusPlace!==from,isStair=p.category==='Stairs',lab=p.category.startsWith('Lab'),wc=p.category==='Facility',lift=p.category==='Lift';
+   const fill=start?'#b7debc':end?'#ffe0c5':lift?'#d3e8db':lab?'#e7e0f2':isStair?'#faedcd':wc?'#e5eadd':p.category==='Classroom'?'#e5e8ce':'#eff3e7';
+   const stroke=start?'#38664a':end?'#bd552e':lift?'#78a287':lab?'#af9dbe':isStair?'#d1b580':'#b2bea4';
+   const text=start?'#244c35':end?'#873417':lab?'#583f76':'#284635';
+   svg+=`<g data-id="${p.id}" role="button" tabindex="0" aria-label="${esc(code(p))}"><title>${esc(code(p)+' · '+p.category+(p.note?' · '+p.note:''))}</title>`;
+   if(p.side==='E'){
+     svg+=`<rect class="room" x="430" y="183" width="137" height="101" rx="8" fill="${start||end?fill:'#f9faef'}" stroke="${stroke}" stroke-width="2" stroke-dasharray="6 4"/>`+mapText(500,309,'Main entrance',18,text);
+   }else{
+     svg+=`<rect class="room" x="${p.left+3}" y="${y}" width="${w-6}" height="${h-(stack.length>1?1:0)}" rx="${stack.length>1?3:7}" fill="${fill}" stroke="${stroke}" stroke-width="${start||end?3:1.5}"/>`;
+     if(lift){
+       svg+=`<path d="M${c-6} 70V40m-8 9 8-9 8 9m4-9v30m-8-9 8 9 8-9" fill="none" stroke="#3b6044" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>`+mapText(c,96,L('Lifts','लिफ्ट'),18,'#324f37');
+     }else if(isStair){
+       svg+=`<path d="M${c-19} 70h10v-9h10v-9h10v-9h10" fill="none" stroke="#987027" stroke-width="4" stroke-linejoin="round"/>`+mapText(c,96,p.label,15,'#76571a');
+     }else if(wc)svg+=mapText(c,62,'WC',15)+mapText(c,82,p.id.startsWith('wcw')?'W':'M',14);
+     else if(p.category==='Cabin'||stack.length>1){
+       const font=Math.min(p.side==='C'?19:stack.length>1?17:20,(w-18)/(.57*p.label.length));
+       svg+=mapText(c,y+h/2+font*.34,p.label,font,text);
+     }else{
+       const parts=p.label.split(' / '),sub=p.id==='m007'?'CIoT':p.category==='Lab sign'?'Lab':parts[1];
+       svg+=mapText(c,y+(sub?46:56),parts[0],Math.min(w<80?18:23,(w-10)/(.59*parts[0].length)),text);
+       if(sub)svg+=mapText(c,y+70,sub,w<80?14:17,text);
+     }
+     if(p.side!=="C")svg+=`<path d="M${p.x-9} ${N[p.id].y}h18" stroke="#fff" stroke-width="5"/>`;
+   }
+   svg+='</g>';
+ }
+ if(path){
+   let d='',pen=false;
+   for(const id of path.ids){const n=N[id];if(n.floor!==view){pen=false;continue}d+=(pen?' L':' M')+n.x+' '+n.y;pen=true}
+   svg+=`<g fill="none" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"><path d="${d}" stroke="white" stroke-width="14"/><path d="${d}" stroke="#3d684c" stroke-width="8"/><path d="${d}" stroke="#d5edc5" stroke-width="2.2" stroke-dasharray="3 12"/></g>`;
+   for(const id of path.ids.filter(id=>['Stairs','Lift'].includes(P[id]?.category)&&N[id].floor===view)){
+     svg+=`<circle cx="${N[id].x}" cy="114" r="8" fill="${P[id].category==='Lift'?'#3d684c':'#c48b13'}" stroke="white" stroke-width="3" pointer-events="none"/>`;
+   }
+ }
+ for(const id of [from,to])if(P[id]?.floor===view){
+    const n=N[id],col=id===from?'#38674c':'#c25932';
+    svg+=`<g pointer-events="none"><circle cx="${n.x}" cy="${n.y}" r="12" fill="${col}" stroke="white" stroke-width="4"/><circle cx="${n.x}" cy="${n.y}" r="4" fill="white"/></g>`;
+ }
+ $('map').innerHTML=svg;
+ setZoom(zoom,recenter);
+}
+function setZoom(z,recenter){
+ zoom=Math.min(2.5,Math.max(1,z));
+ const box=$('mapViewport'),map=$('map');
+ const old=(box.scrollLeft+box.clientWidth/2)/map.clientWidth;
+ map.style.width=zoom*100+'%';
+ map.style.minWidth=(window.innerWidth<=620?840:780)*zoom+'px';
+ box.style.maxHeight=Math.max(255,box.clientWidth*0.47)+'px';
+ const point=(focusPlace&&focusPlace!==to&&focusPlace!==from?N[focusPlace]:null)||N[steps[current]?.focus]||N[from]||N[to]||{floor:view,x:560,y:150};
+ const focus=point.floor===view?point:P[to]?.floor===view?N[to]:path?.ids.map(id=>N[id]).find(n=>n.floor===view)||{x:500,y:150};
+ box.scrollLeft=(recenter?(focus.x+20)/1240:old)*map.clientWidth-box.clientWidth/2;
+ box.scrollTop=((focus.y??150)+15)/340*map.clientHeight-box.clientHeight/2;
+ $('minus').disabled=zoom===1;$('plus').disabled=zoom>=2.5;
+}
+function modal(title,markup){
+ stop();$('dialogTitle').textContent=title;$('dialogBody').innerHTML=markup;$('modal').showModal();
+}
+function directory(){
+ modal(L('Room directory','कमरों की सूची','Room directory'),`<input id="dirSearch" placeholder="${L('Find a room, lab or teacher','कमरा, लैब या स्थान खोजें')}" aria-label="Filter directory"><div id="filters" class="choices"></div><div id="listing"></div>`);
+ let filter='all';
+ const filters=[['all',L('All','सभी')],['class',L('Classrooms','कक्षाएँ')],['lab',L('Labs / signs','लैब / संकेत')],['faculty',L('Cabins','शिक्षक कक्ष')],['other',L('Other','अन्य')]];
+ function update(){
+  $('filters').innerHTML=filters.map(([id,t])=>`<button class="${filter===id?'fill':''}" data-group="${id}">${t}</button>`).join('');
+  const q=clean($('dirSearch').value).replace(/^(dr|doctor) /,'');
+  const rows=all.filter(p=>{
+    const group=p.category.startsWith('Lab')?'lab':p.category==='Classroom'?'class':['Cabin','Office'].includes(p.category)?'faculty':'other';
+    return (filter==='all'||group===filter)&&clean([p.name,p.hindi,p.category,p.id,tags[p.floor],floor(p.floor),...p.aliases].join(' ')).includes(q);
+  }).sort((a,b)=>a.floor-b.floor||a.name.localeCompare(b.name));
+  $('listing').innerHTML=rows.map(p=>`<div class="row"><div><strong>${esc(name(p))}</strong><small>${floor(p.floor)} · ${esc(p.category)}${p.floor===3?' · Sketch':''}</small>${p.note?'<small>'+esc(p.note)+'</small>':''}</div><div class="actions"><button data-start="${p.id}">${L('Start','यहाँ से')}</button><button class="fill" data-end="${p.id}">${L('Go','जाएँ')}</button></div></div>`).join('')||L('No results','कोई परिणाम नहीं');
+ }
+ $('dirSearch').oninput=update;
+ $('filters').onclick=e=>{if(e.target.dataset.group){filter=e.target.dataset.group;update()}};
+ $('listing').onclick=e=>{
+   const {start,end}=e.target.dataset;if(!start&&!end)return;
+   $('modal').close();if(start){setStart(start)}else setTo(end);
+ };
+ update();$('dirSearch').focus();
+}
+function routeReply(){
+ if(!to&&from)return L('You’re starting at '+code(P[from])+'. Where would you like to go?',code(P[from])+' से कहाँ जाना है?',code(P[from])+' se start karte hain. Kahan jaana hai?');
+ if(to&&!from){
+   if(relative&&P[to].category==='Facility')return L('There’s a '+name(P[to]).toLowerCase()+' beside Stair A on each floor. Which room are you near?','हर मंज़िल पर सीढ़ी ए के पास '+name(P[to])+' है। आप किस कमरे के पास हैं?',name(P[to])+' har floor par Stair A ke paas hai. Kis room ke paas ho?');
+   return GuideBot.details(P[to],lang())+' '+instructions();
+ }
+ if(!path)return instructions();
+ if(from===to)return steps[0].text;
+ const via=path.edges.find(e=>e.kind!=='walk')?.kind;
+ const how=via==='lift'?L('via the lift','लिफ्ट से','lift se'):via==='stairs'?L('via the stairs','सीढ़ियों से','stairs se'):L('on the same floor','इसी मंज़िल पर','same floor par');
+ return L('From '+name(P[from])+', head to '+name(P[to])+' '+how+'.',name(P[from])+' से '+name(P[to])+' तक '+how+' जाएँ।',name(P[from])+' se '+name(P[to])+' chalte hain, '+how+'.');
+}
+function applyAction(action){
+ if(action.action==='prefer'){
+  $('noStairs').checked=action.lift===true;
+  $('noLifts').checked=action.lift===false;
+  plan();
+  if(!path&&!to)reply(L('Route preference updated. Where to?','विकल्प बदल गया। कहाँ जाना है?','Route preference updated. Kahan jaana hai?'));
+ }else if(action.action==='route'){
+  if(action.start)from=action.start;
+  relative=!from&&action.relative?action.end.slice(0,-1):'';setTo(action.end);
+ }else{
+  if(action.point&&exists(action.point)){focusPlace=action.point;view=P[focusPlace].floor;draw(true)}
+  if(action.floor>=0){view=action.floor;draw(true)}
+  if(action.options?.length)showOptions(action.options,false,p=>{relative='';setTo(p.id)},false);
+  reply(action.msg);
+ }
+}
+async function openQuestion(text){
+ const fallback=L('I didn’t catch that. Try asking about a room, a teacher, a lab or a washroom.','मुझे समझ नहीं आया। कमरा, शिक्षक, लैब या शौचालय पूछें।','Samajh nahi aaya. Room, teacher, lab ya washroom ke baare mein poochho.');
+ if(!mode.cloud){reply(fallback);return}
+ const job=cloudJob=new AbortController();
+ const timer=setTimeout(()=>job.abort(),18000);
+ notice(L('Thinking…','सोच रहा हूँ…','Soch raha hoon…'));
+ try{
+  const res=await Voice.post('chat',lang(),{text,history:history.slice(-7,-1),from,to,focus:focusPlace,floor:view},job.signal);
+  if(!res.ok)throw Error();
+  const data=await res.json();
+  if(job!==cloudJob)return;
+  cloudJob=null;notice();
+  if(data.destination&&exists(data.destination)){
+   const p=P[data.destination];
+   showOptions([p],false,place=>{if(exists(data.start))from=data.start;relative='';setTo(place.id)},false);
+   reply(L('Do you mean '+code(p)+'? Select it to confirm.',code(p)+' जाना है? कृपया चुनें।',code(p)+' jaana hai? Confirm karo.'));
+  }else if(data.answer)reply(data.answer);
+  else throw Error();
+ }catch{
+   if(cloudJob===job){cloudJob=null;notice(L('Online chat unavailable.','ऑनलाइन चैट उपलब्ध नहीं है।'));reply(fallback)}
+ }finally{clearTimeout(timer)}
+}
+function lookup(query){
+ stop();
+ const choices=(Array.isArray(query)?query:[query]).filter(t=>t.trim()).map(t=>({t,r:parse(t,from,view)}));
+ if(!choices.length){notice(L('Say or type a place first.','पहले स्थान बताएं।'));return}
+ const usable=({t,r})=>GuideBot.predict(t)||r.cmd||r.onlyStart||r.error||r.choices.length||r.avoid||r.noLifts;
+ const {t,r}=choices.find(usable)||choices[0],q=clean(t);
+ const pending=awaitingChoice;
+ hideResults();$('query').value='';$('query').blur();remember('user',t);
+ if(pending){
+   const n=['first','second','third','fourth','fifth'].findIndex(z=>q===z||q==='the '+z+' one'||q===z+' one');
+   const pick=pending.rows.length===1&&/^(yes|haan|हाँ|correct|yes please)$/.test(q)?pending.rows[0]:pending.rows[n]||
+     (r.choices.length===1&&pending.rows.find(p=>p.id===r.choices[0].id));
+   if(pick&&!r.source&&!r.onlyStart){pending.accept(pick);return}
+   if(pending.rows.every(p=>p.category==='Facility')&&!r.source){
+    const gender=/\b(men|mens|male|gents|boys)\b|पुरुष/.test(q)?'wcm':/\b(women|womens|female|ladies|girls)\b|महिला/.test(q)?'wcw':'';
+    const target=gender&&pending.rows.find(p=>p.id.startsWith(gender));
+    if(target){pending.accept(target);return}
+   }
+ }
+ const action=GuideBot.interpret(t,r,{from,to,focus:focusPlace,view,lang:lang(),steps,path,avoidStairs:$('noStairs').checked,avoidLifts:$('noLifts').checked});
+ if(action){applyAction(action);return}
+ if(r.cmd){
+   if(r.cmd==='help'&&q!=='help'&&!/help|मदद|madad/.test(q)){openQuestion(t);return}
+   const commands={next:nextStep,back:()=>play(current-1),stop,repeat:()=>play(current),step:()=>play(r.step-1),all:()=>play(0,true),help};
+   if(!steps.length&&!['help','stop'].includes(r.cmd)){reply(instructions());return}
+   commands[r.cmd]();
+   if(r.cmd==='stop')reply(L('Paused. Tap a step to hear it again.','रोक दिया। चरण दबाकर फिर सुनें।','Paused. Koi bhi step tap karo.'),false);
+   else if(steps.length&&r.cmd!=='help')reply(steps[current].text,false);
+   return;
+ }
+ if(r.avoid)$('noStairs').checked=true;
+ if(r.noLifts)$('noLifts').checked=true;
+ if(r.error){
+    if(r.error==='pair'||r.error==='place'){
+      reply(L('Please say both places, like “M101 to M204”.','दोनों जगह बोलें, जैसे “एम 101 से एम 204”।','Dono jagah bolo, jaise “M101 se M204”.'));return;
+    }
+    if(r.starts?.length){
+      showOptions(r.starts,true,p=>{
+        from=p.id;invalid=false;
+        if(!r.pending){plan();return}
+        const target=Nav.match(r.pending,p.floor);
+        if(target.choices.length===1&&!target.uncertain)setTo(target.choices[0].id);
+        else if(target.choices.length)showOptions(target.choices,false,d=>setTo(d.id));
+        else setTo('');
+      });return;
+    }
+    reply(L('Which room are you starting from?','किस कमरे से शुरू करें?','Kis room se start karna hai?'));return;
+ }
+ if(r.onlyStart){if(!awaitingStart){to='';relative=''}setStart(r.source);return}
+ if(!r.choices.length){
+    const requestedFloor=GuideBot.floorIn(t);
+    if(requestedFloor>=0&&!Nav.numbers(t).length&&!/\bm ?[0-9]/.test(q)){
+      view=requestedFloor;draw(true);
+      reply(L('Here’s the '+floor(view).toLowerCase()+'. Which room can you see?',floor(view)+' का नक्शा है। पास में कौन सा कमरा है?',floor(view)+' ka map hai. Paas mein kaunsa room hai?'));return;
+    }
+    if((r.avoid||r.noLifts)&&!Nav.numbers(t).length){plan();if(!to)reply(L('Preference saved. Where to?','विकल्प चुना। कहाँ जाना है?','Preference set hai. Kahan jaana hai?'));return}
+    if(Nav.numbers(t).length){reply(L('I can’t find that room number on the map. Could you check the digits?','यह कमरा नक्शे में नहीं है। नंबर जाँचें।','Ye room map mein nahi mila. Number check karoge?'));return}
+    openQuestion(t);return;
+ }
+ const correction=/^(?:no |actually |i meant |instead |what about |change |rather |the other )/.test(q);
+ const startOnly=awaitingStart&&!r.source&&!correction&&!/^(?:to |take me |go to |destination |मुझे |where |find )/.test(q)&&!(P[to]?.category==='Facility'&&r.choices[0]?.category==='Facility');
+ function accept(p){
+   if(startOnly){setStart(p.id);return}
+   if(r.source)from=r.source;
+   relative=!from&&GuideBot.floorIn(q)<0&&['Facility','Stairs','Lift'].includes(p.category)?p.id.slice(0,-1):'';
+   setTo(p.id);
+ }
+ if(!r.uncertain){accept(r.choices[0]);return}
+ showOptions(r.choices,startOnly,accept);
+}
+function showOptions(rows,start,accept,prompt=true){
+ const box=$('results');box.replaceChildren();box.hidden=false;
+ awaitingChoice={rows,accept};
+ const question=rows.every(p=>p.category==='Facility')&&rows.length>1?
+   L('Men’s or women’s washroom?','पुरुष या महिला शौचालय?','Men’s ya women’s washroom?'):
+   rows.length===1?L('Did you mean '+code(rows[0])+'?',code(rows[0])+' सही है?',code(rows[0])+' sahi hai?'):
+   start?L('Which starting place?','कहाँ से?','Kahan se?'):L('Which one do you mean?','कौन सा?','Kaunsa?');
+ if(prompt)reply(question);
+ for(const p of rows){
+   const btn=document.createElement('button');btn.className='answer';btn.textContent=code(p);
+   btn.onclick=()=>{hideResults();remember('user',code(p));accept(p)};box.append(btn);
+ }
+ const cancel=document.createElement('button');cancel.textContent=L('Close','बंद करें');
+ cancel.onclick=()=>{hideResults();stop()};box.append(cancel);
+}
+function settings(){
+ const pref=Voice.configure();
+ modal(L('Voice settings','आवाज़ के विकल्प','Voice settings'),`<div class="tuning">
+ <p id="modeLabel">${esc(getMode())}</p>
+ <label>${L('Voice','आवाज़')}<select id="voiceChoice"></select></label>
+ <p id="voiceFallback" hidden></p>
+ ${mode.allowSessionKey?`<div id="sarvamPanel">
+   <div id="connectPanel">
+   <label for="sarvamKey">Sarvam API key</label>
+   <input id="sarvamKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="512" placeholder="Enter your key for this tab">
+   <p>The key passes through this private site to Sarvam. Reloading clears it. Speech and chat may incur charges.</p>
+   <button id="connectKey">Use Shubh</button>
+   </div>
+   <button id="disconnectKey" hidden>Remove key</button>
+ </div>`:''}
+ <label>${L('Speaking speed','बोलने की गति')}<output id="speedOut">${pref.rate.toFixed(2)}×</output>
+ <input type="range" id="speed" min="0.75" max="1.25" step="0.05" value="${pref.rate}"></label>
+ <button class="fill" id="testVoice">${L('Play a sample','आवाज़ सुनें','Sample suno')}</button>
+ <p id="sampleStatus" role="status"></p>
+ <p>${mode.cloud||mode.allowSessionKey?L('Sarvam receives speech text for its voices and recent chat context for open-ended questions.','सर्वम को बोलने के लिए टेक्स्ट और खुले सवालों के लिए बातचीत भेजी जाती है।'):L('To enable Shubh, run Start_Online.bat with a Sarvam API key on your computer.','शुभ के लिए कंप्यूटर पर सर्वम कुंजी के साथ Start_Online.bat चलाएँ।')} ${L('Browser voices may use the internet.','ब्राउज़र की आवाज़ इंटरनेट इस्तेमाल कर सकती है।')}</p>
+ </div>`);
+ const choice=$('voiceChoice');
+ function refresh(){
+   const pref=Voice.configure(),list=Voice.deviceVoices(lang());
+   choice.replaceChildren();
+   choice.add(new Option('Shubh · Sarvam (default)','shubh'));
+   choice.add(new Option('Google US English · en-US','google-us'));
+   if(mode.cloud)choice.add(new Option('Priya · Sarvam','priya'));
+   for(const v of mode.voices?.[lang()==='en'?'en':'hi']||[]){
+     choice.add(new Option(v[0].toUpperCase()+v.slice(1)+' · offline','local-'+v));
+   }
+   choice.add(new Option(L('Browser default','ब्राउज़र आवाज़'),'device'));
+   for(const v of list)if(!Voice.isGoogleUS(v))choice.add(new Option(v.name+' · '+v.lang,v.voiceURI));
+   choice.value=pref.voice==='online'?pref.speaker:pref.voice==='local'?'local-'+pref.speaker:pref.voice;
+   if(choice.selectedIndex<0)choice.value='shubh';
+   const google=Voice.deviceVoices('en').some(Voice.isGoogleUS),fallback=$('voiceFallback');
+   const backup=google?'Google US English (en-US)':L('an available voice','उपलब्ध आवाज़');
+   fallback.textContent=pref.voice==='online'?(mode.cloud?
+      L('If Sarvam is unavailable, CampusCue will try '+backup+'.','सर्वम उपलब्ध न होने पर '+backup+' का उपयोग होगा।'):
+      L('Shubh needs a key. Without one, CampusCue tries '+backup+'.','शुभ के लिए कुंजी चाहिए। अभी '+backup+' का उपयोग होगा।')):
+      choice.value==='google-us'&&!google?L('Google US English is unavailable on this device. CampusCue will try another voice.','इस डिवाइस पर दूसरी आवाज़ इस्तेमाल होगी।'):'';
+   fallback.hidden=!fallback.textContent;
+   if(mode.allowSessionKey){
+     $('connectPanel').hidden=mode.cloud;
+     $('disconnectKey').hidden=!mode.cloud;
+   }
+   $('modeLabel').textContent=getMode();
+   status();
+ }
+ refresh();
+ window.speechSynthesis?.addEventListener?.('voiceschanged',refresh);
+ $('modal').addEventListener('close',()=>{
+   window.speechSynthesis?.removeEventListener?.('voiceschanged',refresh);
+   if($('sarvamKey'))$('sarvamKey').value='';
+   stop();
+ },{once:true});
+ choice.onchange=()=>{
+   stop();$('sampleStatus').textContent='';
+   if(['priya','shubh'].includes(choice.value))Voice.configure({voice:'online',speaker:choice.value});
+   else if(choice.value.startsWith('local-'))Voice.configure({voice:'local',speaker:choice.value.slice(6)});
+   else Voice.configure({voice:choice.value,speaker:'shubh'});
+   refresh();
+ };
+ if(mode.allowSessionKey){
+   const input=$('sarvamKey');
+   $('connectKey').onclick=()=>{
+     if(!/^[\x21-\x7e]{1,512}$/.test(input.value.trim())){input.focus();$('sampleStatus').textContent='Enter a valid Sarvam API key.';return}
+     stop();Voice.connect(input.value);input.value='';refresh();$('testVoice').click();
+   };
+   input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('connectKey').click()}};
+   $('disconnectKey').onclick=()=>{stop();Voice.connect('');$('sampleStatus').textContent='';refresh()};
+ }
+ $('speed').oninput=e=>{$('speedOut').textContent=Voice.configure({rate:+e.target.value}).rate.toFixed(2)+'×'};
+ $('testVoice').onclick=()=>{
+   const info=$('sampleStatus');info.textContent='';
+   Voice.say(L('Walk to the lift. Take it to the third floor. HPC Lab is opposite Stair B.','लिफ्ट से तीसरी मंज़िल पर जाएँ। एच पी सी लैब सीढ़ी बी के सामने है।','Lift lo aur third floor tak jao. HPC Lab, Stair B ke opposite hai.'),lang(),
+     m=>{if(m||info.textContent==='Preparing voice…')info.textContent=m; if($('modeLabel'))$('modeLabel').textContent=getMode()});
+ };
+}
+function help(){
+ modal(L('About CampusCue','CampusCue के बारे में'),`<div class="help">
+ <h3>${L('Where are you going?','कहाँ जाना है?')}</h3>
+ <p>${L('Say both places together, or select them on the map or in the directory. If the start is already filled in, just name the destination.','दोनों जगह एक साथ बोलें या नक्शे और सूची से चुनें। अगर शुरुआत चुनी है तो सिर्फ़ मंज़िल बताएं।')}</p>
+ <p>“I’m outside M101. Take me to CODE Lab.”<br>“एम १०४ से एच पी सी लैब तक”<br>“M204 ke saamne hoon, mujhe VC office jana hai.”</p>
+ <h3>${L('Listen to directions','निर्देश सुनें')}</h3>
+ <p>${L('Voice reads the entire route. Tap any step to interrupt and repeat just that step. Try “repeat step two”, “stop” or “replay all”. Tap the mic again to end a recording. You can edit the transcript.','आवाज़ चालू होने पर सभी निर्देश सुनाए जाते हैं। एक चरण फिर सुनने के लिए उसे दबाएँ। “दूसरा चरण दोहराओ”, “रुको” या “सभी सुनाओ” कहें। रिकॉर्डिंग रोकने के लिए माइक फिर दबाएँ।')}</p>
+ <h3>${L('Read the map','नक्शा समझें')}</h3>
+ <p>${L('Face the corridor with the room behind you. At the entrance, face inside. Stair A is by the washrooms, B is by the lifts. Check that lifts are working. Cabin labels share approximate entrances. F3 is based on a walkthrough.','कमरे से गलियारे की ओर देखें। प्रवेश पर अंदर देखें। सीढ़ी A शौचालय के पास और B लिफ्ट के पास है। लिफ्ट की स्थिति और केबिन की नामपट्टी जाँचें। तीसरे तल का नक्शा अनुमानित है।')}</p>
+ <p>${CAMPUS.examples} training phrases · ${esc(getMode())}. ${mode.allowSessionKey?'To enable Shubh here, open the sliders beside Voice and enter your Sarvam API key.':'On Windows, use Start_Online.bat for Shubh or Start.bat for local voices.'} Browser voice services may process audio or text online. Hinglish keeps the English and Hindi words in the displayed instructions. Use the sliders beside Voice to choose a voice or adjust speed.</p></div>`);
+}
+$('search').onsubmit=e=>{e.preventDefault();lookup($('query').value)};
+$('query').oninput=stop;
+$('query').onfocus=()=>$('query').select();
+button('talk',()=>{stop();Voice.listen(lang(),lookup,(state,msg)=>{
+ $('talk').classList.toggle('record',state==='record');$('talk').disabled=state==='busy';
+ $('talkLabel').textContent=state==='record'?L('Finish','बोल लिया','Done'):state==='busy'?L('Working…','प्रतीक्षा करें…'):L('Tap to speak','बोलने के लिए दबाएँ','Bolne ke liye tap karo');notice(msg);
+})});
+$('from').onchange=()=>setStart($('from').value);
+$('to').onchange=()=>setTo($('to').value);
+$('noStairs').onchange=$('noLifts').onchange=()=>plan();
+$('auto').onchange=()=>{stop();renderGuide();if($('auto').checked&&steps.length)play(0,true)};
+$('language').onchange=()=>{Voice.configure({voice:Voice.defaultVoice(lang()),speaker:'shubh'});localize();plan(!!to&&!!from)};
+button('swapRoute',()=>{[from,to]=[to,from];invalid=false;plan()});
+button('clear',()=>{history=[];relative='';focusPlace='';$('thread').replaceChildren();$('thread').hidden=true;$('sample').hidden=false;to='';from=linked;view=0;invalid=false;$('query').value='';$('noStairs').checked=$('noLifts').checked=false;plan(false)});
+button('prev',()=>play(current-1));button('next',nextStep);button('replay',()=>play(0,true));button('silence',stop);button('quickStop',stop);
+button('audioSetup',async()=>{await ready;settings()});button('openDirectory',directory);button('openHelp',help);button('close',()=>$('modal').close());
+button('steps',e=>{const step=e.target.closest('[data-step]');if(step)play(+step.dataset.step)});
+button('floors',e=>{if(e.target.dataset.floor!==undefined){view=+e.target.dataset.floor;draw(true)}});
+function tap(e){
+ const target=e.target.closest('[data-id]');if(!target)return;
+ const id=target.dataset.id;
+ if(!from)setStart(id);else {relative='';setTo(id)}
+}
+button('map',tap);$('map').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();tap(e)}};
+button('plus',()=>setZoom(zoom+.5,false));button('minus',()=>setZoom(zoom-.5,false));button('fit',()=>setZoom(1,true));
+window.addEventListener('resize',()=>setZoom(zoom,true));
+for(const el of document.querySelectorAll('.squash'))el.addEventListener('change',()=>el.classList.add('touched'));
+localize();plan(false);const ready=Voice.init().then(t=>{mode=t;status()});
+})();
+</script>
+</body></html>

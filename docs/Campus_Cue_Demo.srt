@@ -1,0 +1,103 @@
+1
+00:00:00,000 --> 00:00:03,000
+Student  |  Hey, how do I get to the HPC Lab?
+
+2
+00:00:04,040 --> 00:00:07,840
+Campus Cue  |  HPC Lab is on the third floor. It’s opposite Stair B.
+
+3
+00:00:07,880 --> 00:00:11,840
+Campus Cue  |  Where are you standing? Say or type your starting room.
+
+4
+00:00:11,880 --> 00:00:14,480
+Student  |  I’m outside room M104.
+
+5
+00:00:15,240 --> 00:00:17,280
+Campus Cue  |  HPC Lab. Third floor.
+
+6
+00:00:17,320 --> 00:00:19,920
+Campus Cue  |  Face the corridor from M104.
+
+7
+00:00:19,960 --> 00:00:23,400
+Campus Cue  |  Turn left toward the faculty wing. Continue to the lift.
+
+8
+00:00:23,440 --> 00:00:25,640
+Campus Cue  |  Take the lift up to the third floor.
+
+9
+00:00:25,680 --> 00:00:27,640
+Campus Cue  |  Face the corridor from the lift.
+
+10
+00:00:27,680 --> 00:00:31,640
+Campus Cue  |  Turn left toward the faculty wing. Continue to HPC Lab.
+
+11
+00:00:31,680 --> 00:00:34,400
+Campus Cue  |  Look for HPC Lab on your right.
+
+12
+00:00:34,440 --> 00:00:36,480
+Student  |  Could you repeat step two?
+
+13
+00:00:37,240 --> 00:00:40,040
+Campus Cue  |  Take the lift up to the third floor.
+
+14
+00:00:40,080 --> 00:00:42,280
+Student  |  Can we take the stairs instead?
+
+15
+00:00:43,040 --> 00:00:45,160
+Campus Cue  |  HPC Lab. Third floor.
+
+16
+00:00:45,200 --> 00:00:47,680
+Campus Cue  |  Face the corridor from M104.
+
+17
+00:00:47,720 --> 00:00:51,640
+Campus Cue  |  Turn left toward the faculty wing. Continue to Office stairs B.
+
+18
+00:00:51,680 --> 00:00:54,520
+Campus Cue  |  Take Office stairs B up to the third floor.
+
+19
+00:00:54,560 --> 00:00:57,640
+Campus Cue  |  Cross the corridor to HPC Lab.
+
+20
+00:00:57,680 --> 00:00:59,080
+Student  |  Thank you!
+
+21
+00:00:59,840 --> 00:01:03,040
+Campus Cue  |  You’re welcome! Need help finding anything else?
+
+22
+00:01:05,920 --> 00:01:09,560
+Student  |  Mujhe M104 se M105 jaana hai.
+
+23
+00:01:10,600 --> 00:01:13,880
+Campus Cue  |  M105. First floor.
+
+24
+00:01:13,920 --> 00:01:17,200
+Campus Cue  |  M104 se corridor ki taraf dekho.
+
+25
+00:01:17,240 --> 00:01:21,160
+Campus Cue  |  Right turn lo aur M105 tak seedha chalo.
+
+26
+00:01:21,200 --> 00:01:25,440
+Campus Cue  |  M105 aapki left side par hai.

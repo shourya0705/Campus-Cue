@@ -1,0 +1,128 @@
+﻿a,b,cost,kind,open,evidence
+h0_500,entry,129,walk,1,G-plan + G-video
+h0_27,wcw0,36,walk,1,G-plan
+h0_81,wcm0,36,walk,1,G-plan
+h0_145,sa0,36,walk,1,G-plan
+h0_686,sb0,36,walk,1,G-plan
+h0_394,m004,36,walk,1,G-plan
+h0_793,m001,36,walk,1,G-plan
+h0_159,m005,36,walk,1,G-plan
+h0_205,m003,36,walk,1,G-plan
+h0_590,m002,36,walk,1,G-plan
+h0_790,m007,36,walk,1,G-plan
+h0_608,lift0,36,walk,1,Walkthrough
+h0_27,h0_81,54,walk,1,schematic
+h0_81,h0_145,64,walk,1,schematic
+h0_145,h0_159,14,walk,1,schematic
+h0_159,h0_205,46,walk,1,schematic
+h0_205,h0_394,189,walk,1,schematic
+h0_394,h0_500,106,walk,1,schematic
+h0_500,h0_590,90,walk,1,schematic
+h0_590,h0_608,18,walk,1,schematic
+h0_608,h0_686,78,walk,1,schematic
+h0_686,h0_790,104,walk,1,schematic
+h0_790,h0_793,3,walk,1,schematic
+h1_27,wcw1,36,walk,1,F1-plan
+h1_81,wcm1,36,walk,1,F1-plan
+h1_145,sa1,36,walk,1,F1-plan
+h1_686,sb1,36,walk,1,F1-plan
+h1_394,m104,36,walk,1,F1-plan + F1-video
+h1_793,m101,36,walk,1,F1-plan
+h1_159,m105,36,walk,1,F1-plan
+h1_205,m103,36,walk,1,F1-plan
+h1_590,m102,36,walk,1,F1-plan
+h1_608,lift1,36,walk,1,Walkthrough
+h1_990,shubha,36,walk,1,F1-plan
+shubha,hardev,1,walk,1,Shared cabin group
+h1_830,archana,36,walk,1,F1-plan
+archana,prema,1,walk,1,Shared cabin group
+archana,dixit,1,walk,1,Shared cabin group
+h1_1030,neeraj,36,walk,1,F1-plan
+neeraj,tej,1,walk,1,Shared cabin group
+neeraj,bhagat,1,walk,1,Shared cabin group
+neeraj,pawan,1,walk,1,Shared cabin group
+h1_27,h1_81,54,walk,1,schematic
+h1_81,h1_145,64,walk,1,schematic
+h1_145,h1_159,14,walk,1,schematic
+h1_159,h1_205,46,walk,1,schematic
+h1_205,h1_394,189,walk,1,schematic
+h1_394,h1_590,196,walk,1,schematic
+h1_590,h1_608,18,walk,1,schematic
+h1_608,h1_686,78,walk,1,schematic
+h1_686,h1_793,107,walk,1,schematic
+h1_793,h1_830,37,walk,1,schematic
+h1_830,h1_990,160,walk,1,schematic
+h1_990,h1_1030,40,walk,1,schematic
+sa0,sa1,175,stairs,1,Assumed stair pairing
+sb0,sb1,175,stairs,1,Assumed stair pairing
+lift0,lift1,140,lift,1,Walkthrough
+h2_27,wcw2,36,walk,1,F2-plan
+h2_81,wcm2,36,walk,1,F2-plan
+h2_145,sa2,36,walk,1,F2-plan
+h2_686,sb2,36,walk,1,F2-plan
+h2_394,m204,36,walk,1,F2-plan
+h2_793,m201,36,walk,1,F2-plan
+h2_159,m205,36,walk,1,F2-plan
+h2_205,m203,36,walk,1,F2-plan
+h2_590,m202,36,walk,1,F2-plan
+h2_540,pvc,36,walk,1,F2-plan
+h2_798,cst,36,walk,1,F2-plan + F2-video
+h2_608,lift2,36,walk,1,Walkthrough
+h2_496,atul,36,walk,1,F2-plan
+atul,priyanka,1,walk,1,Shared cabin group
+h2_980,ramnaresh,36,walk,1,F2-plan
+ramnaresh,tejaswita,1,walk,1,Shared cabin group
+ramnaresh,vibha,1,walk,1,Shared cabin group
+h2_1000,sumit,36,walk,1,F2-plan
+sumit,sunil,1,walk,1,Shared cabin group
+sumit,nandkishor,1,walk,1,Shared cabin group
+h2_27,h2_81,54,walk,1,schematic
+h2_81,h2_145,64,walk,1,schematic
+h2_145,h2_159,14,walk,1,schematic
+h2_159,h2_205,46,walk,1,schematic
+h2_205,h2_394,189,walk,1,schematic
+h2_394,h2_496,102,walk,1,schematic
+h2_496,h2_540,44,walk,1,schematic
+h2_540,h2_590,50,walk,1,schematic
+h2_590,h2_608,18,walk,1,schematic
+h2_608,h2_686,78,walk,1,schematic
+h2_686,h2_793,107,walk,1,schematic
+h2_793,h2_798,5,walk,1,schematic
+h2_798,h2_980,182,walk,1,schematic
+h2_980,h2_1000,20,walk,1,schematic
+sa1,sa2,175,stairs,1,Assumed stair pairing
+sb1,sb2,175,stairs,1,Assumed stair pairing
+lift1,lift2,140,lift,1,Walkthrough
+h3_81,wcm3,36,walk,1,F3-video
+h3_145,sa3,36,walk,1,F3-video
+h3_686,sb3,36,walk,1,F3-video
+h3_292,m302,36,walk,1,F3-video
+h3_292,m301,36,walk,1,F3-video
+h3_505,vc,36,walk,1,F3-video + Walkthrough
+h3_608,lift3,36,walk,1,Walkthrough
+h3_27,wcw3,36,walk,1,Walkthrough
+h3_686,hpc,36,walk,1,Walkthrough
+h3_960,code,36,walk,1,Walkthrough - CODE / faculty passage
+h3_960,wing,36,walk,1,Walkthrough - CODE / faculty passage
+wing,mausam,1,walk,1,Shared cabin group
+wing,pritha,1,walk,1,Shared cabin group
+wing,namita,1,walk,1,Shared cabin group
+h3_27,h3_81,54,walk,1,schematic
+h3_81,h3_145,64,walk,1,schematic
+h3_145,h3_292,147,walk,1,schematic
+h3_292,h3_505,213,walk,1,schematic
+h3_505,h3_608,103,walk,1,schematic
+h3_608,h3_686,78,walk,1,schematic
+h3_686,h3_960,274,walk,1,schematic
+sa2,sa3,175,stairs,1,Assumed stair pairing
+sb2,sb3,175,stairs,1,Assumed stair pairing
+lift2,lift3,140,lift,1,Walkthrough
+h0_793,h0_894,101,walk,1,Faculty group approach
+h0_894,abhisheksharma,1,walk,1,Shared wing entrance
+h0_894,dhananjay,1,walk,1,Shared wing entrance
+h0_894,soumyajit,1,walk,1,Shared wing entrance
+h0_894,murli,1,walk,1,Shared wing entrance
+h0_894,rupam,1,walk,1,Shared wing entrance
+h0_894,nookla,1,walk,1,Shared wing entrance
+h0_894,aftab,1,walk,1,Shared wing entrance
+h0_894,kaushal,1,walk,1,Shared wing entrance

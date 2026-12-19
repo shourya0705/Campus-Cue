@@ -1,0 +1,146 @@
+﻿intent,phrase
+route,take me to
+route,how do I get to
+route,find a route
+route,give me directions
+route,show me the way
+route,guide me to
+route,want to go to
+route,navigate to
+route,from here to
+route,go there
+route,how to reach
+route,what is the route to
+route,raasta batao
+route,rasta dikhao
+route,mujhe jana hai
+route,kaise jaun
+route,kaise pahunchu
+route,रास्ता बताओ
+route,मुझे जाना है
+route,कैसे जाऊं
+route,कैसे पहुँचूँ
+locate,where is
+locate,where can I find
+locate,which floor is
+locate,tell me the location
+locate,where exactly
+locate,what building is
+locate,location of
+locate,which block
+locate,locate
+locate,kahan hai
+locate,kaha hai
+locate,kidhar hai
+locate,kaun si manzil
+locate,कहाँ है
+locate,कहां है
+locate,किधर है
+locate,किस मंजिल पर है
+repeat,repeat
+repeat,please repeat
+repeat,repeat the directions
+repeat,say that again
+repeat,say again
+repeat,read it again
+repeat,one more time
+repeat,phir se bolo
+repeat,dobara batao
+repeat,fir se sunao
+repeat,फिर से बोलो
+repeat,दोबारा बताओ
+stop,stop
+stop,stop speaking
+stop,be quiet
+stop,silence
+stop,stop reading
+stop,mute
+stop,cancel
+stop,chup
+stop,band karo
+stop,ruko
+stop,बस करो
+stop,रुको
+help,help
+help,show options
+help,what can I ask
+help,what can you do
+help,list places
+help,show me the directory
+help,which rooms are available
+help,how does this work
+help,madad karo
+help,kya bolu
+help,मदद करो
+help,क्या बोलूं
+help,help please
+help,please help me
+stop,please stop
+route,from to
+route,se tak
+next,next
+next,next instruction
+next,go to the next step
+next,continue
+next,go ahead
+next,aage
+next,aage batao
+next,agla kadam
+next,अगला कदम
+next,आगे बताओ
+next,आगे
+back,previous
+back,previous step
+back,go back
+back,back
+back,previous instruction
+back,pichla
+back,pichla step
+back,peeche chalo
+back,पीछे
+back,पिछला कदम
+back,वापस जाओ
+route,बिना सीढ़ी के रास्ता दिखाओ
+route,bina seedhi ke
+route,stairs avoid karo
+route,find the shortest path
+route,यहाँ से वहाँ तक
+locate,kidhar milega
+locate,room kaha par hai
+locate,कहाँ मिलेगा मुझे
+route,I am standing in front of
+route,I am outside and need to get to
+route,go from here to
+route,im near take me to
+route,standing at the lift
+route,go to the code lab
+route,from the hpc lab to the office
+route,walk to the faculty cabin
+route,mujhe yahan se jana hai
+route,ke samne hu mujhe jana hai
+route,ke paas khada hun
+route,मैं सामने खड़ा हूँ मुझे जाना है
+route,के पास हूँ वहाँ जाना है
+route,से तक कैसे जाऊं
+route,रास्ता दिखाओ लिफ्ट से
+route,bina lift ke jaana hai
+repeat,replay the whole route
+repeat,repeat all directions
+repeat,repeat step two
+repeat,sare steps phir se bolo
+repeat,सभी निर्देश फिर सुनाओ
+repeat,दूसरा कदम दोहराओ
+stop,pause directions
+stop,stop narration
+stop,चुप हो जाओ
+stop,abhi ruko
+locate,where is the mens loo
+locate,where is the ladies restroom
+locate,nearest toilet
+locate,gents washroom kidhar hai
+locate,boys bathroom
+locate,men s room
+locate,जेंट्स टॉयलेट कहाँ है
+locate,लड़कियों का वॉशरूम
+locate,which floor is it on
+locate,where is the cabin of
