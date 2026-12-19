@@ -1,0 +1,20 @@
+.venv/
+models/
+__pycache__/
+*.pyc
+*.part
+
+# Local configuration and credentials
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.key
+*.pem
+*.log
+.wrangler/
+node_modules/
+*.wav
+*.webm
+.DS_Store
+Thumbs.db
